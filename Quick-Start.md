@@ -6,7 +6,7 @@ The first part contains:
 * optional feature description and label,
 * list of scenario methods with optional label and body with Runner executing scenario steps. 
 
-```C#
+```c#
 [TestFixture]
 [Description(
 @"In order to access personal data
