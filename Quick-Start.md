@@ -105,3 +105,5 @@ I want to login into system</Description>
   </Feature>
 </TestResults>
 ```
+
+_Continue reading: 2. [Conventions](wiki/Conventions)_
