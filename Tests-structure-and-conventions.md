@@ -31,7 +31,11 @@ Steps behavior is interpreted as following:
 * if a given step throws any exception, other steps are not executed and scenario finishes with status **failed**.
 
 **Naming convention**
+
 The **naming convention** for all names used by **LightBDD** is that the `_` character is replaced with *white space* - for more details see [NameFormatter](https://github.com/Suremaker/LightBDD/blob/master/LightBDD/Naming/NameFormatter.cs).
 
 **Partial classes and private step methods**
+
 It is suggested to use partial classes and private step methods over other ways of separating test definition and it's implementation, because it simplifies tests maintenance in future. If after requirements change some of steps become not used anymore, VisualStudio (or Resharper) will help developers with keeping test code clean, by indicating unused methods.
+
+_Continue reading: 3. [Test Progress Notification](Test-Progress-Notification)_
