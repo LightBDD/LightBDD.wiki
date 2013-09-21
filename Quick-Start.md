@@ -34,7 +34,7 @@ public partial class Login_feature //feature name
 The second part contains:
 * implementation of all step methods
 * set up / tear down methods
-* inheritance of FeatureFixture base class (it is strongly recommended, however it is possible also to not have it - please see [5. FeatureFixture](wiki/FeatureFixture) section.).
+* inheritance of FeatureFixture base class (it is strongly recommended, however it is possible also to not have it - please see 5. [FeatureFixture](wiki/FeatureFixture) section).
 
 ```c#
 public partial class Login_feature : FeatureFixture
