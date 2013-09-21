@@ -106,4 +106,4 @@ I want to login into system</Description>
 </TestResults>
 ```
 
-_Continue reading: 2. [Conventions](Conventions)_
+_Continue reading: 2. [Tests structure and conventions](Tests-structure-and-conventions)_
