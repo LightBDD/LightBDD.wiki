@@ -8,7 +8,7 @@ The first part contains:
 
 ```c#
 [TestFixture]
-[Description(
+[FeatureDescription(
 @"In order to access personal data
 As an user
 I want to login into system")] //feature description
