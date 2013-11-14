@@ -4,7 +4,7 @@
 
 TestFixture classes are treated as **Features**, where
 * class name corresponds to feature name,
-* [Description] attribute applied on class corresponds to feature description (narration),
+* [FeatureDescription] attribute (or implementation specific like NUnit/MbUnit [Description] attribute) applied on class corresponds to feature description (narration),
 * [Label] attribute applied on class can be used to correlate feature with ticket number.
 
 Test methods are treated as **Scenarios**, where
