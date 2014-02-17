@@ -25,6 +25,7 @@ To change summary format or location, please instantiate **FeatureSummaryAggrega
 It allows to choose type of **IResultFormatter** which can be one of:
 * XmlResultFormatter,
 * PlainTextResultFormatter,
+* HtmlResultFormatter,
 * or some custom implementation,
 and file location.
 
