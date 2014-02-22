@@ -7,7 +7,7 @@ By default, after all tests are finished, **FeaturesSummary.xml** would be creat
     <Description>In order to access personal data
 As an user
 I want to login into system</Description>
-    <Scenario Status="Failed" Name="Anonymous login name should allow to log in">
+    <Scenario Status="Failed" Name="Anonymous login name should allow to log in" Label="Ticket-1">
       <Step Status="Passed" Number="1" Name="Given user is about to login" />
       <Step Status="Passed" Number="2" Name="Given user entered anonymous login" />
       <Step Status="Passed" Number="3" Name="When user clicked login button" />
