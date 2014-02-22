@@ -30,17 +30,17 @@ Below, an example app.config file is presented (for full example, please check [
   </configSections>
   <lightbdd>
     <summaryWriters>
-      <!-- FeatureSummary.xml is added by default. Use <clear /> to remove it.-->
-      <add formatter="LightBDD.Results.Formatters.PlainTextResultFormatter, LightBDD" output="Reports/FeatureSummary.txt"/>
-      <add formatter="LightBDD.Results.Formatters.HtmlResultFormatter, LightBDD" output="Reports/FeatureSummary.html"/>
+      <!-- FeaturesSummary.xml is added by default. Use <clear /> to remove it.-->
+      <add formatter="LightBDD.Results.Formatters.PlainTextResultFormatter, LightBDD" output="Reports/FeaturesSummary.txt"/>
+      <add formatter="LightBDD.Results.Formatters.HtmlResultFormatter, LightBDD" output="Reports/FeaturesSummary.html"/>
     </summaryWriters>
   </lightbdd>
 </configuration>
 ```
 With this configuration, three summary files would be created:
-* FeatureSumary.xml file in XML format (it is added by default but can be removed)
-* FeatureSummary.txt file in plain format, that would be created in *Reports* sub directory,
-* FeatureSummary.html file in HTML format, that would be created in *Reports* sub directory.
+* FeaturesSumary.xml file in XML format (it is added by default but can be removed)
+* FeaturesSummary.txt file in plain format, that would be created in *Reports* sub directory,
+* FeaturesSummary.html file in HTML format, that would be created in *Reports* sub directory.
 It is also worth to mention that *Reports* folder would be automatically created if does not exist yet.
 
 Currently, **LightBDD** framework offers following types of **IResultFormatter** implementations, that can be used for summary formatting:
