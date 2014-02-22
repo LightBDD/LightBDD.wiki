@@ -105,5 +105,6 @@ I want to login into system</Description>
   </Feature>
 </TestResults>
 ```
+Please note that while creation of *FeaturesSummary.xml* is default behavior, it can be customized in app.config file or code.
 
 _Continue reading: 2. [Tests structure and conventions](Tests-structure-and-conventions)_
