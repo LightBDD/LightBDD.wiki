@@ -1,4 +1,4 @@
-After all tests are finished, **FeaturesSummary.xml** would be created in project bin folder with xml summary like:
+By default, after all tests are finished, **FeaturesSummary.xml** would be created in project bin folder with xml summary like:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -19,16 +19,35 @@ I want to login into system</Description>
 </TestResults>
 ```
 
-It is possible to customize format and location of summary file by changing **FeatureCoordinator.Instance.Aggregator** property value. The best time to do it is before any tests run (like in class with [SetUpFixture] attribute).
+It is possible to alter default behavior and customize format and location of summary file as well as generate multiple summary files, by adding custom configuration to app.config.
 
-To change summary format or location, please instantiate **FeatureSummaryAggregator** and assign it.
-It allows to choose type of **IResultFormatter** which can be one of:
-* XmlResultFormatter,
-* PlainTextResultFormatter,
-* HtmlResultFormatter,
-* or some custom implementation,
-and file location.
+Below, an example app.config file is presented (for full example, please check [LightBDD.Example](https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example) project):
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <configSections>
+    <section name="lightbdd" type="LightBDD.Configuration.LightBDDConfiguration, LightBDD"/>
+  </configSections>
+  <lightbdd>
+    <summaryWriters>
+      <!-- FeatureSummary.xml is added by default. Use <clear /> to remove it.-->
+      <add formatter="LightBDD.Results.Formatters.PlainTextResultFormatter, LightBDD" output="Reports/FeatureSummary.txt"/>
+      <add formatter="LightBDD.Results.Formatters.HtmlResultFormatter, LightBDD" output="Reports/FeatureSummary.html"/>
+    </summaryWriters>
+  </lightbdd>
+</configuration>
+```
+With this configuration, three summary files would be created:
+* FeatureSumary.xml file in XML format (it is added by default but can be removed)
+* FeatureSummary.txt file in plain format, that would be created in *Reports* sub directory,
+* FeatureSummary.html file in HTML format, that would be created in *Reports* sub directory.
+It is also worth to mention that *Reports* folder would be automatically created if does not exist yet.
 
-Finally it is possible to implement custom aggregator, that would collect all feature results, and perform some defined action at the end of test run.
+Currently, **LightBDD** framework offers following types of **IResultFormatter** implementations, that can be used for summary formatting:
+* LightBDD.Results.Formatters.**XmlResultFormatter**,
+* LightBDD.Results.Formatters.**PlainTextResultFormatter**,
+* LightBDD.Results.Formatters.**HtmlResultFormatter**.
+
+Finally it is possible to implement custom feature aggregator, that would collect all feature results, and perform some defined action at the end of test run. The custom aggregator implementation can be assigned to **FeatureCoordinator.Instance.Aggregator** property and the best time to do it is before any tests run.
 
 _Continue reading: 5. [Feature Fixture](Feature-Fixture)_
