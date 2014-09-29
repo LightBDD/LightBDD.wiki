@@ -72,7 +72,8 @@ Runner.RunScenario(
 	and => Invoice_contains_product_with_price_of_AMOUNT_GBP("shelf", 37));
 
 /* ... */
-private void Product_is_available_in_products_storage(string product) { /* ... */ }
+private void Product_is_available_in_products_storage(string product)
+{ /* ... */ }
 ```
 
 Scenario steps are defined as an array of single parameter lambda expressions, where for each expression:
