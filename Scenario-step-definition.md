@@ -63,13 +63,13 @@ An extended step syntax separates action type from step method and allows to def
 ```c#
 Runner.RunScenario(
 
-	given => Product_is_available_in_products_storage("wooden desk"), //steps
-	and => Product_is_available_in_products_storage("wooden shelf"),
-	when => Customer_buys_product("wooden desk"),
-	and => Customer_buys_product("wooden shelf"),
+	given => Product_is_available_in_storage("desk"), //steps
+	and => Product_is_available_in_storage("shelf"),
+	when => Customer_buys_product("desk"),
+	and => Customer_buys_product("shelf"),
 	then => Invoice_is_sent_to_customer(),
-	and => Invoice_contains_product_with_price_of_AMOUNT_pounds("wooden desk", 62),
-	and => Invoice_contains_product_with_price_of_AMOUNT_pounds("wooden shelf", 37));
+	and => Invoice_contains_product_with_price_of_AMOUNT_GBP("desk", 62),
+	and => Invoice_contains_product_with_price_of_AMOUNT_GBP("shelf", 37));
 
 /* ... */
 private void Product_is_available_in_products_storage(string product) { /* ... */ }
@@ -93,8 +93,8 @@ Runner.RunScenario<SpeditionContext>(
     (given, ctx) => ctx.Customer_has_product_in_basket("wooden shelf"),
     (given, ctx) => ctx.Customer_has_product_in_basket("wooden desk"),
     (when, ctx) => ctx.Customer_payment_has_been_finalized(),
-    (then, ctx) => ctx.Product_has_been_dispatched("wooden shelf"),
-    (then, ctx) => ctx.Product_has_been_dispatched("wooden desk"));
+    (then, ctx) => ctx.Product_is_dispatched_to_customer("wooden shelf"),
+    (then, ctx) => ctx.Product_is_dispatched_to_customer("wooden desk"));
 
 /* ... */
 public class SpeditionContext
