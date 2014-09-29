@@ -16,7 +16,8 @@ SCENARIO: [Ticket-1] Successful login
   SCENARIO RESULT: Passed
 ```
 
-Each step name is displayed before given step is being performed, which allows developers to track long running scenarios.
+Before each step execution, a step number and name is printed, which allows developers to track long running scenarios.
+After step execution is finished, a step status and execution time is printed.
 
 A custom implementation of progress notification can be injected to **BDDRunner** class by its constructor.
 If tests are using **FeatureFixture** class, it is possible to customize progress notification by overriding **CreateProgressNotifier()** method.
