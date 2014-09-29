@@ -82,7 +82,9 @@ Scenario steps are defined as an array of single parameter lambda expressions, w
 * step method can accept any amount of parameters of any type, unless they are not **ref** and **out**,
 * action type, step method name and passed parameters forms a step name.
 
-Please note that rules for formatting parameterized step name are described later...
+Please note that action type separation allows to use the same step method as different action types in different scenarios, which is not possible in simplified syntax.
+
+Rules for formatting parameterized step name are described later...
 
 ### Extended step syntax for steps with shared context
 
