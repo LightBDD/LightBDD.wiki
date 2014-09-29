@@ -66,8 +66,10 @@ public partial class Login_feature : FeatureFixture
 Please note that project contains set of templates that can be used with Visual Studio to create Feature tests.
 Please check [Templates](https://github.com/Suremaker/LightBDD/tree/master/Templates) folder for details how to install them.
 
+Please also note that **LightBDD** supports various step method signatures, which are described later...
+
 ### Test running:
-**LightBDD** bases on [NUnit](http://www.nunit.org/), so the tests can be run in the same way as regular NUnit tests.
+**LightBDD** bases on [NUnit](http://www.nunit.org/)/[MbUnit](https://code.google.com/p/mb-unit/) frameworks, so the tests can be run in the same way as regular unit tests.
 
 During run, the test progress would be printed on console, like:
 ```
@@ -78,13 +80,21 @@ FEATURE: [Story-1] Login feature
 
 SCENARIO: [Ticket-1] Successful login
   STEP 1/6: Given user is about to login
+  STEP 1/6: Passed after <1ms
   STEP 2/6: Given user entered valid login
+  STEP 2/6: Passed after <1ms
   STEP 3/6: Given user entered valid password
+  STEP 3/6: Passed after <1ms
   STEP 4/6: When user clicked login button
+  STEP 4/6: Passed after <1ms
   STEP 5/6: Then login is successful
+  STEP 5/6: Passed after <1ms
   STEP 6/6: Then welcome message is returned containing user name
-  SCENARIO RESULT: Passed
+  STEP 6/6: Passed after 8ms
+  SCENARIO RESULT: Passed after 13ms
 ```
+Before each step run, a step number and name is printed, which allows to determine what is exactly being executed and how many steps are going to be executed after.
+After step run, a step status and execution time is printed.
 
 After all tests are finished, *FeaturesSummary.xml* would be created in project bin folder with xml summary like:
 ```xml
@@ -94,14 +104,14 @@ After all tests are finished, *FeaturesSummary.xml* would be created in project 
     <Description>In order to access personal data
 As an user
 I want to login into system</Description>
-    <Scenario Status="Passed" Name="Successful login" Label="Ticket-1">
-      <Step Status="Passed" Number="1" Name="Given user is about to login" />
-      <Step Status="Passed" Number="2" Name="Given user entered valid login" />
-      <Step Status="Passed" Number="3" Name="Given user entered valid password" />
-      <Step Status="Passed" Number="4" Name="When user clicked login button" />
-      <Step Status="Passed" Number="5" Name="Then login is successful" />
-      <Step Status="Passed" Number="6" Name="Then welcome message is returned containing user name" />
-    </Scenario>    
+    <Scenario Status="Passed" Name="Successful login" Label="Ticket-1" ExecutionStart="2014-09-28T19:41:28.7527844Z" ExecutionTime="PT0.0132717S">
+      <Step Status="Passed" Number="1" Name="Given user is about to login" ExecutionStart="2014-09-28T19:41:28.7527844Z" ExecutionTime="PT0.0000083S" />
+      <Step Status="Passed" Number="2" Name="Given user entered valid login" ExecutionStart="2014-09-28T19:41:28.7538126Z" ExecutionTime="PT0.0002164S" />
+      <Step Status="Passed" Number="3" Name="Given user entered valid password" ExecutionStart="2014-09-28T19:41:28.7548179Z" ExecutionTime="PT0.0003335S" />
+      <Step Status="Passed" Number="4" Name="When user clicked login button" ExecutionStart="2014-09-28T19:41:28.7558172Z" ExecutionTime="PT0.0001609S" />
+      <Step Status="Passed" Number="5" Name="Then login is successful" ExecutionStart="2014-09-28T19:41:28.7568179Z" ExecutionTime="PT0.0000065S" />
+      <Step Status="Passed" Number="6" Name="Then welcome message is returned containing user name" ExecutionStart="2014-09-28T19:41:28.7568179Z" ExecutionTime="PT0.0084508S" />
+    </Scenario>   
   </Feature>
 </TestResults>
 ```
