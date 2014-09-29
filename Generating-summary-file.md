@@ -50,4 +50,4 @@ Currently, **LightBDD** framework offers following types of **IResultFormatter**
 
 Finally it is possible to implement custom feature aggregator, that would collect all feature results, and perform some defined action at the end of test run. The custom aggregator implementation can be assigned to **FeatureCoordinator.Instance.Aggregator** property and the best time to do it is before any tests run.
 
-_Continue reading: 5. [Feature Fixture](Feature-Fixture)_
+_Continue reading: 7. [FeatureFixture](Feature-Fixture)_
