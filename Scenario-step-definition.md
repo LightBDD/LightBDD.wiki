@@ -72,7 +72,7 @@ Runner.RunScenario(
 	and => Invoice_contains_product_priced_at_AMOUNT_GBP("shelf", 37));
 
 /* ... */
-private void Product_is_available_in_products_storage(string product)
+private void Product_is_available_in_storage(string product)
 { /* ... */ }
 ```
 
