@@ -93,8 +93,6 @@ SCENARIO: [Ticket-1] Successful login
   STEP 6/6: Passed after 8ms
   SCENARIO RESULT: Passed after 13ms
 ```
-Before each step run, a step number and name is printed, which allows to determine what is exactly being executed and how many steps are going to be executed after.
-After step run, a step status and execution time is printed.
 
 After all tests are finished, *FeaturesSummary.xml* would be created in project bin folder with xml summary like:
 ```xml
