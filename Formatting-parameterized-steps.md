@@ -1,0 +1,52 @@
+### Formatting rules for parameterized steps
+
+Parameterized steps can be used only with extended scenario definition syntax, like:
+```c#
+Runner.RunScenario(
+
+	given => Product_is_available_in_storage("desk"), //steps
+	and => Product_is_available_in_storage("shelf"),
+	when => Customer_buys_product("desk"),
+	and => Customer_buys_product("shelf"),
+	then => Invoice_is_sent_to_customer(),
+	and => Invoice_contains_product_priced_at_AMOUNT_GBP("desk", 62),
+	and => Invoice_contains_product_priced_at_AMOUNT_GBP("shelf", 37));
+
+/* ... */
+private void Product_is_available_in_storage(string product)
+{ /* ... */ }
+```
+
+The step name is formed from action type, step method name and values of passed parameters, where:
+* action type is capitalized and put at the beginning,
+* step method name is formatted according to standard rules (see [Tests structure and conventions](wiki/Tests-structure-and-conventions))
+* parameter values are converted to string and inserted in quotes into text, according to rules described below.
+
+Rules for placing parameter values in step name bases on parameter name and are as follows (first matching rule would be used):
+* it will replace first occurrence of variable name written in capital letters (```void Price_is_AMOUNT_dollars(int amount)``` => ```Price is "27" dollars```)
+* it will placed after first occurrence of variable name (```void Product_is_in_stock(string product)``` => ```Product "desk" is in stock```)
+* it will placed at the end of step name (```void Product_is_in_stock(string productId)``` => ```Product is in stock [productId: "ABC123"]```)
+
+### Capturing step parameter values
+
+It is guaranteed that parameter values would be:
+* captured just before step execution,
+* evaluated only once.
+
+It means that even if passed parameter mutates during steps execution (or during parameter value evaluation), the value displayed on given step name will reflect value passed to step method.
+
+Because of this behavior, none of parameter values are known until given step is executed, which means that all steps that are not run, will display ```"<?>"``` instead of parameter values.
+
+Below, there is an example plain text feature summary showing this behavior:
+```
+Scenario: [Ticket-4] Receiving invoice for products - Ignored (8ms)
+	Step 1: GIVEN Product "wooden desk" is available in products storage - Passed (<1ms)
+	Step 2: AND Product "wooden shelf" is available in products storage - Passed (<1ms)
+	Step 3: WHEN Customer buys product "wooden desk" - Passed (<1ms)
+	Step 4: AND Customer buys product "wooden shelf" - Passed (<1ms)
+	Step 5: THEN Invoice is sent to customer - Ignored (<1ms)
+	Step 6: AND Invoice contains product "<?>" with price of "<?>" pounds - NotRun
+	Step 7: AND Invoice contains product "<?>" with price of "<?>" pounds - NotRun
+
+	Details: Not implemented yet
+```
