@@ -52,8 +52,8 @@ private void Given_user_is_about_to_login(MyContext ctx) { /* ... */ }
 ```
 
 Scenario steps are defined in the same way as above and have the same constraints, except that:
-* each step method has one parameter of MyContext type,
-* MyContext type instance is created before scenario execution and passed to each step (it is shared within steps).
+* each step method has one parameter of specified context type,
+* context instance is created before scenario execution and passed to each step (it is shared within steps).
 Please note that there is also an overloaded version of **RunMethod()** allowing to pass context instance explicitly.
 
 ### Extended step syntax
