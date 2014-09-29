@@ -50,3 +50,5 @@ Scenario: [Ticket-4] Receiving invoice for products - Ignored (8ms)
 
 	Details: Not implemented yet
 ```
+
+_Continue reading: 5. [Test Progress Notification](Test-Progress-Notification)_
