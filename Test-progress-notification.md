@@ -8,12 +8,18 @@ FEATURE: [Story-1] Login feature
 
 SCENARIO: [Ticket-1] Successful login
   STEP 1/6: Given user is about to login
+  STEP 1/6: Passed after <1ms
   STEP 2/6: Given user entered valid login
+  STEP 2/6: Passed after <1ms
   STEP 3/6: Given user entered valid password
+  STEP 3/6: Passed after <1ms
   STEP 4/6: When user clicked login button
+  STEP 4/6: Passed after <1ms
   STEP 5/6: Then login is successful
+  STEP 5/6: Passed after <1ms
   STEP 6/6: Then welcome message is returned containing user name
-  SCENARIO RESULT: Passed
+  STEP 6/6: Passed after 8ms
+  SCENARIO RESULT: Passed after 13ms
 ```
 
 Before each step execution, a step number and name is printed, which allows developers to track long running scenarios.
