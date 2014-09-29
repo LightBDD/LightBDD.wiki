@@ -84,7 +84,7 @@ Scenario steps are defined as an array of single parameter lambda expressions, w
 
 Please note that action type separation allows to use the same step method as different action types in different scenarios, which is not possible in simplified syntax.
 
-Rules for formatting parameterized step name are described later...
+Rules for formatting parameterized step name are described in section 4. [Formatting Parameterized Steps](Formatting-Parameterized-Steps).
 
 ### Extended step syntax for steps with shared context
 
