@@ -93,13 +93,16 @@ Runner.RunScenario<SpeditionContext>(
     (given, ctx) => ctx.Customer_has_product_in_basket("wooden shelf"),
     (given, ctx) => ctx.Customer_has_product_in_basket("wooden desk"),
     (when, ctx) => ctx.Customer_payment_has_been_finalized(),
-    (then, ctx) => ctx.Product_has_been_dispatched_to_customer("wooden shelf"),
-    (then, ctx) => ctx.Product_has_been_dispatched_to_customer("wooden desk"));
+    (then, ctx) => ctx.Product_has_been_dispatched("wooden shelf"),
+    (then, ctx) => ctx.Product_has_been_dispatched("wooden desk"));
 
 /* ... */
 public class SpeditionContext
 {
-    public void Customer_has_product_in_basket(string product) { /* ... */ }
+    public void Customer_has_product_in_basket(string product) 
+    { 
+        /* ... */
+    }
     /* ... */
 }
 ```
