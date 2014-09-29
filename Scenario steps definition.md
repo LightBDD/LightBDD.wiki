@@ -115,3 +115,5 @@ Scenario steps are defined in the same way as above and have the same constraint
   * second one is shared context instance
 * called step methods should be declared in context type (while it is more OO way and it is recommended, it is not enforced though).
 * context is instantiated before scenario execution and passed to each lambda delegate (it is shared within steps).
+
+_Continue reading: 4. [Formatting Parameterized Steps](Formatting-Parameterized-Steps)_
