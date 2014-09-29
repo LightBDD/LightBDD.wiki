@@ -19,7 +19,7 @@ I want to login into system</Description>
 </TestResults>
 ```
 
-It is possible to alter default behavior and customize format and location of summary file as well as generate multiple summary files, by adding custom configuration to app.config.
+It is possible to alter default behavior and customize format and location of summary file as well as generate multiple summary files, by adding custom configuration to **app.config**.
 
 Below, an example app.config file is presented (for full example, please check [LightBDD.Example](https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example) project):
 ```xml
