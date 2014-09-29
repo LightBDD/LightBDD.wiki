@@ -68,8 +68,8 @@ Runner.RunScenario(
 	when => Customer_buys_product("desk"),
 	and => Customer_buys_product("shelf"),
 	then => Invoice_is_sent_to_customer(),
-	and => Invoice_contains_product_with_price_of_AMOUNT_GBP("desk", 62),
-	and => Invoice_contains_product_with_price_of_AMOUNT_GBP("shelf", 37));
+	and => Invoice_contains_product_priced_at_AMOUNT_GBP("desk", 62),
+	and => Invoice_contains_product_priced_at_AMOUNT_GBP("shelf", 37));
 
 /* ... */
 private void Product_is_available_in_products_storage(string product)
