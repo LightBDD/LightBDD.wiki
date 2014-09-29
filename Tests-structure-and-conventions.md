@@ -3,22 +3,22 @@
 **LightBDD** is based on the [NUnit](http://www.nunit.org/) framework which makes it very easy to adapt.
 
 TestFixture classes are treated as **Features**, where
-* class name corresponds to feature name,
-* [FeatureDescription] attribute (or implementation specific like NUnit/MbUnit [Description] attribute) applied on class corresponds to feature description (narration),
-* [Label] attribute applied on class can be used to correlate feature with ticket number.
+* class name corresponds to *feature name*,
+* [FeatureDescription] attribute (or implementation specific like NUnit/MbUnit [Description] attribute) applied on class corresponds to *feature description* (*narration*),
+* [Label] attribute applied on class can be used to correlate feature with *ticket number*.
 
 Test methods are treated as **Scenarios**, where
-* the method name corresponds to scenario name,
-* [Label] attribute applied on method can be used to correlate scenario with ticket number.
+* the method name corresponds to *scenario name*,
+* [Label] attribute applied on method can be used to correlate scenario with *ticket number*.
 
 The test method body is a single call to **BDDRunner.RunScenario()** with list of methods to execute in specified order, which are treated as **Steps**, where:
-* method name corresponds to step name.
+* method name corresponds to *step name*.
 
 ### Conventions
 
 **Acceptance tests definition and implementation separation**
 
-The most important convention in **LightBDD** is that acceptance tests are divided into two separate files:
+An important convention in **LightBDD** is that acceptance tests are divided into two separate files:
 * acceptance tests definition part containing easy to read scenarios,
 * implementation part containing scenario test implementation.
 With it, all tests written with **LightBDD** would be easy to read even by people who are not experts in writing code and to maintain by developers.
