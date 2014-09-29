@@ -7,14 +7,14 @@ By default, after all tests are finished, **FeaturesSummary.xml** would be creat
     <Description>In order to access personal data
 As an user
 I want to login into system</Description>
-    <Scenario Status="Passed" Name="Successful login" Label="Ticket-1">
-      <Step Status="Passed" Number="1" Name="Given user is about to login" />
-      <Step Status="Passed" Number="2" Name="Given user entered valid login" />
-      <Step Status="Passed" Number="3" Name="Given user entered valid password" />
-      <Step Status="Passed" Number="4" Name="When user clicked login button" />
-      <Step Status="Passed" Number="5" Name="Then login is successful" />
-      <Step Status="Passed" Number="6" Name="Then welcome message is returned containing user name" />
-    </Scenario>    
+    <Scenario Status="Passed" Name="Successful login" Label="Ticket-1" ExecutionStart="2014-09-28T19:41:28.7527844Z" ExecutionTime="PT0.0132717S">
+      <Step Status="Passed" Number="1" Name="Given user is about to login" ExecutionStart="2014-09-28T19:41:28.7527844Z" ExecutionTime="PT0.0000083S" />
+      <Step Status="Passed" Number="2" Name="Given user entered valid login" ExecutionStart="2014-09-28T19:41:28.7538126Z" ExecutionTime="PT0.0002164S" />
+      <Step Status="Passed" Number="3" Name="Given user entered valid password" ExecutionStart="2014-09-28T19:41:28.7548179Z" ExecutionTime="PT0.0003335S" />
+      <Step Status="Passed" Number="4" Name="When user clicked login button" ExecutionStart="2014-09-28T19:41:28.7558172Z" ExecutionTime="PT0.0001609S" />
+      <Step Status="Passed" Number="5" Name="Then login is successful" ExecutionStart="2014-09-28T19:41:28.7568179Z" ExecutionTime="PT0.0000065S" />
+      <Step Status="Passed" Number="6" Name="Then welcome message is returned containing user name" ExecutionStart="2014-09-28T19:41:28.7568179Z" ExecutionTime="PT0.0084508S" />
+    </Scenario> 
   </Feature>
 </TestResults>
 ```
