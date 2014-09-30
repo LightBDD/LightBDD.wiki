@@ -12,7 +12,7 @@ Test methods are treated as **Scenarios**, where
 * [Label] attribute applied on method can be used to correlate scenario with *ticket number*.
 
 The test method body is a single call to **BDDRunner.RunScenario()** with list of methods to execute in specified order, which are treated as **Steps**, where:
-* method name corresponds to *step name*.
+* the method name corresponds to *step name*.
 
 ### Conventions
 
@@ -25,7 +25,7 @@ With it, all tests written with **LightBDD** would be easy to read even by peopl
 
 **Steps behavior**
 
-Steps behavior is interpreted as following:
+Steps behavior is interpreted as follows:
 * if all steps exit without exception, the scenario finishes with status **passed**,
 * if a given step has **Assert.Ignore()** or **Assert.Inconclusive()**, other steps are not executed and the scenario finishes with status **ignored**,
 * if a given step throws any exception, other steps are not executed and scenario finishes with status **failed**.
