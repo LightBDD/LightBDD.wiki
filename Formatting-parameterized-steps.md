@@ -35,7 +35,7 @@ It is guaranteed that parameter values would be:
 
 It means that even if passed parameter mutates during steps execution (or during parameter value evaluation), the value displayed on given step name will reflect value passed to step method.
 
-Because of this behavior, none of parameter values are known until given step is executed, which means that all steps that are not run, will display ```"<?>"``` instead of parameter values.
+Because of this behavior, none of the parameter values are known until given step is executed, which means that all steps that are not run, will display ```"<?>"``` instead of parameter values.
 
 Below, there is an example plain text feature summary showing this behavior:
 ```
