@@ -57,10 +57,10 @@ Steps behavior is interpreted as follows:
 
 **Naming convention**
 
-The **naming convention** for all names used by **LightBDD** is that the `_` character is replaced with *white space* - for more details see [NameFormatter](https://github.com/Suremaker/LightBDD/blob/master/LightBDD/Naming/NameFormatter.cs).
+The **naming convention** for all names used by **LightBDD** is that the `_` character is replaced with *white space* - for more details see [NameFormatter](https://github.com/Suremaker/LightBDD/blob/master/LightBDD/Naming/NameFormatter.cs) class.
 
 **Partial classes and private step methods**
 
-It is suggested to use partial classes and private step methods over other ways of separating test definition and it's implementation, because it simplifies tests maintenance in future. If after requirements change some of steps become not used anymore, VisualStudio (or Resharper) will help developers with keeping test code clean, by indicating unused methods.
+It is suggested to use partial classes and private step methods over other ways of separating test definition and it's implementation, because it simplifies tests maintenance in future. If after requirements change some of steps become not used any more, VisualStudio (or Resharper) will help developers with keeping test code clean, by indicating unused methods.
 
-_Continue reading: 3. [Scenario Steps Definition](Scenario-Steps-Definition)_
+_Continue reading: [3. Scenario Steps Definition](03-Scenario-Steps-Definition)_

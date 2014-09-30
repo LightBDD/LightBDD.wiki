@@ -19,7 +19,7 @@ private void Product_is_available_in_storage(string product)
 
 The step name is formed from action type, step method name and values of passed parameters, where:
 * action type is capitalized and put at the beginning,
-* step method name is formatted according to standard rules (see [Tests structure and conventions](wiki/Tests-structure-and-conventions))
+* step method name is formatted according to standard rules (see [2. Tests Structure and Conventions](02-Tests-structure-and-conventions))
 * parameter values are converted to string and inserted in quotes into text, according to rules described below.
 
 Rules for placing parameter values in step name bases on parameter name and are as follows (first matching rule would be used):
@@ -51,4 +51,4 @@ Scenario: [Ticket-4] Receiving invoice for products - Ignored (8ms)
 	Details: Not implemented yet
 ```
 
-_Continue reading: 5. [Test Progress Notification](Test-Progress-Notification)_
+_Continue reading: [5. Test Progress Notification](05-Test-Progress-Notification)_

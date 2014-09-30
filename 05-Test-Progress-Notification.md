@@ -28,4 +28,4 @@ After step execution is finished, a step status and execution time is printed.
 A custom implementation of progress notification can be injected to **BDDRunner** class by its constructor.
 If tests are using **FeatureFixture** class, it is possible to customize progress notification by overriding **CreateProgressNotifier()** method.
 
-_Continue reading: 6. [Generating Summary File](Generating-Summary-File)_
+_Continue reading: [6. Generating Summary File](06-Generating-Summary-File)_

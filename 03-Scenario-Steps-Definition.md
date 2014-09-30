@@ -84,7 +84,7 @@ Scenario steps are defined as an array of single parameter lambda expressions, w
 
 Please note that action type separation allows to use the same step method as different action types in different scenarios, which is not possible in simplified syntax.
 
-Rules for formatting parameterized step name are described in [Formatting Parameterized Steps](Formatting-Parameterized-Steps) section.
+Rules for formatting parameterized step name are described in [4. Formatting Parameterized Steps](04-Formatting-Parameterized-Steps) section.
 
 ### Extended step syntax for steps with shared context
 
@@ -116,4 +116,4 @@ Scenario steps are defined in the same way as above and have the same constraint
 * called step methods should be declared in context type (while it is more OO way and it is recommended, it is not enforced though).
 * context is instantiated before scenario execution and passed to each lambda delegate (it is shared within steps).
 
-_Continue reading: 4. [Formatting Parameterized Steps](Formatting-Parameterized-Steps)_
+_Continue reading: [4. Formatting Parameterized Steps](04-Formatting-Parameterized-Steps)_
