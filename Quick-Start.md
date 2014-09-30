@@ -113,6 +113,6 @@ I want to login into system</Description>
   </Feature>
 </TestResults>
 ```
-Please note that while creation of *FeaturesSummary.xml* is default behavior, it can be customized in app.config file or code.
+Please note that while creation of *FeaturesSummary.xml* is default behavior, it can be customized in **app.config** file or code to generate other types of reports like HTML ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/master/ExampleSummaryFiles/FeaturesSummary.html)) - please see [Generating Summary File](Generating-Summary-File) section for details.
 
 _Continue reading: 2. [Tests structure and conventions](Tests-structure-and-conventions)_
