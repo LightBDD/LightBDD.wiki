@@ -14,6 +14,31 @@ Test methods are treated as **Scenarios**, where
 The test method body is a single call to **BDDRunner.RunScenario()** with list of methods to execute in specified order, which are treated as **Steps**, where:
 * the method name corresponds to *step name*.
 
+See example below:
+```c#
+[TestFixture]
+[FeatureDescription(
+@"In order to access personal data
+As an user
+I want to login into system")] //feature description
+[Label("Story-1")]
+public partial class Login_feature //feature name
+{
+	[Test]
+	[Label("Ticket-1")]
+	public void Successful_login() //scenario name
+	{
+		Runner.RunScenario(
+
+			Given_user_is_about_to_login, //scenario steps
+			Given_user_entered_valid_login,
+			Given_user_entered_valid_password,
+			When_user_clicked_login_button,
+			Then_login_is_successful,
+			Then_welcome_message_is_returned_containing_user_name);
+	}
+}
+```
 ### Conventions
 
 **Acceptance tests definition and implementation separation**
