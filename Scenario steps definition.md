@@ -14,7 +14,7 @@ with:
 
 ### Simplified step syntax
 
-Simplified syntax offers best scenario clarity:
+Simplified syntax offers the best scenario clarity:
 ```c#
 Runner.RunScenario(
 
@@ -111,8 +111,8 @@ public class SpeditionContext
 ```
 Scenario steps are defined in the same way as above and have the same constraints, except that:
 * lambda expressions have two parameters:
-  * first one refers to action type,
-  * second one is shared context instance.
+  * the first one refers to action type,
+  * the second one is shared context instance.
 * called step methods should be declared in context type (while it is more OO way and it is recommended, it is not enforced though).
 * context is instantiated before scenario execution and passed to each lambda delegate (it is shared within steps).
 
