@@ -1,6 +1,6 @@
-During scenario execution, **LightBDD** framework is capturing execution start time and duration of scenario and steps.
+During scenario execution, **LightBDD** framework captures execution start time and duration of each scenario and step.
 
-Execution time is displayed on console during execution:
+Execution times are displayed on console during scenario execution:
 ```
 SCENARIO: [Ticket-2] Receiving invoice for products
   STEP 1/7: GIVEN Product "wooden desk" is available in products storage
@@ -20,7 +20,7 @@ SCENARIO: [Ticket-2] Receiving invoice for products
   SCENARIO RESULT: Passed after 2s 484ms
 ```
 
-Execution start and execution time (duration) are also available in feature summary reports, where XML report is most precise (times in HTML report are shortened to most significant order of magnitude to make it easier to read):
+Execution start and execution time (duration) are also available in feature summary reports:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <TestResults>
@@ -40,6 +40,7 @@ I want to receive invoice for bought items</Description>
   </Feature>
 </TestResults>
 ```
+The XML report is most precise, while times in HTML report are shortened to most significant order of magnitude to make it easier to read.
 
 Please note that sum of step execution times is usually smaller than scenario execution time. It is because step execution time covers only step method execution, while scenario execution time includes framework overhead to run each step (preparation, parameterized steps argument evaluation, step result collection, etc.).
 
