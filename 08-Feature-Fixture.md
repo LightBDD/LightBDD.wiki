@@ -1,9 +1,12 @@
 The **[FeatureFixture](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.NUnit/FeatureFixture.cs)** class is a recommended class to be used for feature tests.
 
-It's responsibility is to:
-* provide **BDDRunner** instance, created on **FixtureSetUp()**,
-* collect runner results and passes them to **FeatureCoordinator** on **FixtureTearDown()**,
-* provide **CreateProgressNotifier()** virtual method, that can be overriden in order to redefine progress notifier instance used by runner.
+Its implementation is slightly different in different integration projects (depending on test framework nature), but in general it's responsibility is to:
+* provide **BDDRunner** instance, that would be used to run scenarios,
+* provide **CreateProgressNotifier()** virtual method, that can be overriden in order to redefine progress notifier instance used by runner,
+* collect runner results and passe them to **FeatureCoordinator**,
 
 It is possible to write tests without usage of this class.
-Please use **LightBDD: Standalone Feature Test Class** template to create tests without it, or check [LightBDD.NUnit/FeatureFixture](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.NUnit/FeatureFixture.cs) or [LightBDD.MbUnit/FeatureFixture](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.MbUnit/FeatureFixture.cs) source file.
+Please use **LightBDD: Standalone Feature Test Class** template to create tests without it, or check one of specific implementations:
+* [LightBDD.NUnit/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.NUnit/FeatureFixture.cs),
+* [LightBDD.MbUnit/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.MbUnit/FeatureFixture.cs),
+* [LightBDD.MsTest/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.MsTest/FeatureFixture.cs).
