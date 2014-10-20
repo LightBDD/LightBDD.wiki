@@ -3,7 +3,7 @@
 **Installing LightBDD**
 
 The easiest way to install LightBDD is to use NuGet Package Manager and select LightBDD version that fit best to underlying testing framework.
-Currently, LightBDD supports integration with [NUnit](http://www.nunit.org/) and [MbUnit](https://code.google.com/p/mb-unit/).
+Currently, LightBDD supports integration with [NUnit](http://www.nunit.org/), [MbUnit](https://code.google.com/p/mb-unit/) and [MsTest](http://msdn.microsoft.com/en-us/library/ms243147)).
 
 ![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/installing_lbdd.gif)
 
