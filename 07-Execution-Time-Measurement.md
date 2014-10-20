@@ -24,23 +24,28 @@ Execution start and execution time (duration) are also available in feature summ
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <TestResults>
+  <Summary TestExecutionStart="2014-10-20T22:24:30.2338877Z" TestExecutionTime="PT0.0351889S">
+    <Features Count="1" />
+    <Scenarios Count="1" Passed="1" Failed="0" Ignored="0" />
+    <Steps Count="7" Passed="7" Failed="0" Ignored="0" NotRun="0" />
+  </Summary>
   <Feature Name="Invoice feature" Label="Story-2">
     <Description>In order to pay for products
 As a customer
 I want to receive invoice for bought items</Description>
-    <Scenario Status="Passed" Name="Receiving invoice for products" Label="Ticket-2" ExecutionStart="2014-09-28T19:41:26.2284318Z" ExecutionTime="PT2.4848353S">
-      <Step Status="Passed" Number="1" Name="GIVEN Product &quot;wooden desk&quot; is available in products storage" ExecutionStart="2014-09-28T19:41:26.2324345Z" ExecutionTime="PT0.1283159S" />
-      <Step Status="Passed" Number="2" Name="AND Product &quot;wooden shelf&quot; is available in products storage" ExecutionStart="2014-09-28T19:41:26.3632131Z" ExecutionTime="PT0.967444S" />
-      <Step Status="Passed" Number="3" Name="WHEN Customer buys product &quot;wooden desk&quot;" ExecutionStart="2014-09-28T19:41:27.3329005Z" ExecutionTime="PT0.4434324S" />
-      <Step Status="Passed" Number="4" Name="AND Customer buys product &quot;wooden shelf&quot;" ExecutionStart="2014-09-28T19:41:27.777977Z" ExecutionTime="PT0.6719727S" />
-      <Step Status="Passed" Number="5" Name="THEN Invoice is sent to customer" ExecutionStart="2014-09-28T19:41:28.4521988Z" ExecutionTime="PT0.2587129S" />
-      <Step Status="Passed" Number="6" Name="AND Invoice contains product &quot;wooden desk&quot; with price of &quot;62&quot; pounds" ExecutionStart="2014-09-28T19:41:28.7115779Z" ExecutionTime="PT0.0003046S" />
-      <Step Status="Passed" Number="7" Name="AND Invoice contains product &quot;wooden shelf&quot; with price of &quot;37&quot; pounds" ExecutionStart="2014-09-28T19:41:28.7125804Z" ExecutionTime="PT0.0000065S" />
+    <Scenario Status="Passed" Name="Receiving invoice for products" Label="Ticket-4" ExecutionStart="2014-10-20T22:24:30.2338877Z" ExecutionTime="PT0.0351889S">
+      <Step Status="Passed" Number="1" Name="GIVEN Product &quot;wooden desk&quot; is available in products storage" ExecutionStart="2014-10-20T22:24:30.238891Z" ExecutionTime="PT0.0001903S" />
+      <Step Status="Passed" Number="2" Name="AND Product &quot;wooden shelf&quot; is available in products storage" ExecutionStart="2014-10-20T22:24:30.2529018Z" ExecutionTime="PT0.0000032S" />
+      <Step Status="Passed" Number="3" Name="WHEN Customer buys product &quot;wooden desk&quot;" ExecutionStart="2014-10-20T22:24:30.2538759Z" ExecutionTime="PT0.0001856S" />
+      <Step Status="Passed" Number="4" Name="AND Customer buys product &quot;wooden shelf&quot;" ExecutionStart="2014-10-20T22:24:30.2546405Z" ExecutionTime="PT0.0000046S" />
+      <Step Status="Passed" Number="5" Name="THEN Invoice is sent to customer" ExecutionStart="2014-10-20T22:24:30.2666508Z" ExecutionTime="PT0.0002551S" />
+      <Step Status="Passed" Number="6" Name="AND Invoice contains product &quot;wooden desk&quot; with price of &quot;62&quot; pounds" ExecutionStart="2014-10-20T22:24:30.2676506Z" ExecutionTime="PT0.0001768S" />
+      <Step Status="Passed" Number="7" Name="AND Invoice contains product &quot;wooden shelf&quot; with price of &quot;37&quot; pounds" ExecutionStart="2014-10-20T22:24:30.2686512Z" ExecutionTime="PT0.0000055S" />
     </Scenario>
   </Feature>
 </TestResults>
 ```
-The XML report is most precise, while times in HTML report are shortened to most significant order of magnitude to make it easier to read.
+The XML report is most precise, while times in HTML/Plain Text reports are shortened to most significant order of magnitude to make it easier to read.
 
 Please note that sum of step execution times is usually smaller than scenario execution time. It is because step execution time covers only step method execution, while scenario execution time includes framework overhead to run each step (preparation, parameterized steps argument evaluation, step result collection, etc.).
 
