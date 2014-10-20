@@ -53,6 +53,12 @@ Currently, **LightBDD** framework offers following types of **IResultFormatter**
 * LightBDD.Results.Formatters.**PlainTextResultFormatter** ([see example file](https://raw.githubusercontent.com/Suremaker/LightBDD/master/ExampleSummaryFiles/FeaturesSummary.txt)),
 * LightBDD.Results.Formatters.**HtmlResultFormatter** ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/master/ExampleSummaryFiles/FeaturesSummary.html)).
 
+It is possible to browse corresponding example projects to see how summary files are generated:
+* https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example
+* https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example.AcceptanceTests.NUnit
+* https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example.AcceptanceTests.MbUnit
+* https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example.AcceptanceTests.MsTest
+
 Finally it is possible to implement custom feature aggregator, that would collect all feature results, and perform some defined action at the end of test run. The custom aggregator implementation can be assigned to **FeatureCoordinator.Instance.Aggregator** property and the best time to do it is before any tests run.
 
 _Continue reading: [7. Execution Time Measurement](07-Execution-Time-Measurement)_
