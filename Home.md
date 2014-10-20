@@ -9,7 +9,7 @@ Currently, LightBDD supports integration with [NUnit](http://www.nunit.org/), [M
 
 **Converting existing tests to LightBDD**
 
-It is very easy to adapt existing tests written in pure NUnit / MbUnit to LightBDD format.
+It is very easy to adapt existing tests written in pure NUnit / MbUnit / MsTest frameworks to LightBDD format.
 Whole convertion process could be divided into following steps:
 * refactoring existing test body into small methods representing Given-When-Then steps,
 * changing test class to derive from FeatureFixture (it is the easiest way to get Runner, see [8. FeatureFixture](08-Feature-Fixture) for details),
