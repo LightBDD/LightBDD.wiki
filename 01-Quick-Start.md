@@ -97,19 +97,24 @@ SCENARIO: [Ticket-1] Successful login
 After all tests are finished, *FeaturesSummary.xml* would be created in project bin folder with xml summary like:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<TestResults>  
+<TestResults>
+  <Summary TestExecutionStart="2014-10-20T22:14:55.9825558Z" TestExecutionTime="PT0.0577826S">
+    <Features Count="1" />
+    <Scenarios Count="1" Passed="1" Failed="0" Ignored="0" />
+    <Steps Count="6" Passed="6" Failed="0" Ignored="0" NotRun="0" />
+  </Summary>
   <Feature Name="Login feature" Label="Story-1">
     <Description>In order to access personal data
 As an user
 I want to login into system</Description>
-    <Scenario Status="Passed" Name="Successful login" Label="Ticket-1" ExecutionStart="2014-09-28T19:41:28.7527844Z" ExecutionTime="PT0.0132717S">
-      <Step Status="Passed" Number="1" Name="Given user is about to login" ExecutionStart="2014-09-28T19:41:28.7527844Z" ExecutionTime="PT0.0000083S" />
-      <Step Status="Passed" Number="2" Name="Given user entered valid login" ExecutionStart="2014-09-28T19:41:28.7538126Z" ExecutionTime="PT0.0002164S" />
-      <Step Status="Passed" Number="3" Name="Given user entered valid password" ExecutionStart="2014-09-28T19:41:28.7548179Z" ExecutionTime="PT0.0003335S" />
-      <Step Status="Passed" Number="4" Name="When user clicked login button" ExecutionStart="2014-09-28T19:41:28.7558172Z" ExecutionTime="PT0.0001609S" />
-      <Step Status="Passed" Number="5" Name="Then login is successful" ExecutionStart="2014-09-28T19:41:28.7568179Z" ExecutionTime="PT0.0000065S" />
-      <Step Status="Passed" Number="6" Name="Then welcome message is returned containing user name" ExecutionStart="2014-09-28T19:41:28.7568179Z" ExecutionTime="PT0.0084508S" />
-    </Scenario>   
+    <Scenario Status="Passed" Name="Successful login" Label="Ticket-1" ExecutionStart="2014-10-20T22:14:55.9825558Z" ExecutionTime="PT0.0577826S">
+      <Step Status="Passed" Number="1" Name="Given user is about to login" ExecutionStart="2014-10-20T22:14:55.9865571Z" ExecutionTime="PT0.0161226S" />
+      <Step Status="Passed" Number="2" Name="Given user entered valid login" ExecutionStart="2014-10-20T22:14:56.0221347Z" ExecutionTime="PT0.0003764S" />
+      <Step Status="Passed" Number="3" Name="Given user entered valid password" ExecutionStart="2014-10-20T22:14:56.0231349Z" ExecutionTime="PT0.0003456S" />
+      <Step Status="Passed" Number="4" Name="When user clicked login button" ExecutionStart="2014-10-20T22:14:56.0241356Z" ExecutionTime="PT0.0015875S" />
+      <Step Status="Passed" Number="5" Name="Then login is successful" ExecutionStart="2014-10-20T22:14:56.0261378Z" ExecutionTime="PT0.0032973S" />
+      <Step Status="Passed" Number="6" Name="Then welcome message is returned containing user name" ExecutionStart="2014-10-20T22:14:56.03014Z" ExecutionTime="PT0.0091301S" />
+    </Scenario>
   </Feature>
 </TestResults>
 ```
