@@ -51,13 +51,22 @@ With it, all tests written with **LightBDD** would be easy to read even by peopl
 **Steps behavior**
 
 Steps behavior is interpreted as follows:
-* if all steps exit without exception, the scenario finishes with status **passed**,
-* if a given step has **Assert.Ignore()** or **Assert.Inconclusive()**, other steps are not executed and the scenario finishes with status **ignored**,
-* if a given step throws any exception, other steps are not executed and scenario finishes with status **failed**,
+* if all steps exit without exception, the scenario finishes with **passed** status,
+* if a given step has **Assert.Ignore()** or **Assert.Inconclusive()**, other steps are not executed and the scenario finishes with **ignored** status,
+* if a given step throws any exception, other steps are not executed and scenario finishes with **failed** status,
 
-Since version 1.6.0, steps can finish with status **bypassed** if **StepExecution.Bypass()** method is called. Such steps would have **bypassed** status, however the scenario execution would continue and the scenario result would be as follows:
+Since version 1.6.0, steps can finish with **bypassed** status if **StepExecution.Bypass()** method is called. Such steps however would not stop scenario execution. The scenario result would be as follows:
 * if all others steps are passed/bypassed, the test would be reported as passed in testing framework, but LightBDD would report it as **bypassed**,
-* if any further step would be ignored or failed, the entire scenario would finish in way described above.
+* if any consecutive step would be ignored or failed, the entire scenario would finish in a way described above.
+
+A table below steps steps behavior. A first matching row would correspond to overall scenario status.
+
+Trigger|Step result|Scenario behavior|Test result|Scenario result
+-------|-----------|-----------------|-----------|---------------
+Assert.Fail()/exception|Failed|Stop|Failed|Failed
+Assert.Ignore()/Assert.Inconclusive()|Ignored|Stop|Ignored/Inconclusive|Ignored
+StepExecution.Bypass()|Bypassed|Continue|Passed|Bypassed
+no exceptions|Passed|Continue|Passed|Passed
 
 **Naming convention**
 
