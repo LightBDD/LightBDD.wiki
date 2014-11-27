@@ -59,7 +59,7 @@ Since version 1.6.0, steps can finish with **bypassed** status if **StepExecutio
 * if all others steps are passed/bypassed, the test would be reported as passed in testing framework, but LightBDD would report it as **bypassed**,
 * if any consecutive step would be ignored or failed, the entire scenario would finish in a way described above.
 
-A table below steps steps behavior. A first matching row would correspond to overall scenario status.
+A table below shows steps behavior. A first matching row would correspond to overall scenario status.
 
 Trigger|Step result|Scenario behavior|Test result|Scenario result
 -------|-----------|-----------------|-----------|---------------
