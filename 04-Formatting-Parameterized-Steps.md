@@ -82,7 +82,7 @@ void Invoice_contains_product_with_price_of_AMOUNT(
 }
 ```
 
-The **ParameterFormatterAttribute** class is abstract and allows to create more advanced formatters by overriding Format() method:
+The **ParameterFormatterAttribute** class is abstract and allows to create more advanced formatters by overriding it's Format() method. It looks as follows:
 ```c#
 public abstract class ParameterFormatterAttribute : Attribute
 {
