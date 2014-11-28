@@ -54,11 +54,13 @@ Scenario: [Ticket-4] Receiving invoice for products - Ignored (8ms)
 ### Formatting step parameter values
 
 By default, a value of **ToString()** method is used to display parameter value. The easiest way to make custom type displaying properly is to override this method.
-Since version 1.6.0, it is also possible to use **FormatAttribute** or more generic **ParameterFormatterAttribute** classes to control formatting of given parameter.
+
+Since version 1.6.0, it is also possible to use **FormatAttribute** or more generic **ParameterFormatterAttribute** to control formatting of given parameter.
 
 The **FormatAttribute** allows to specify format string, as presented below:
 ```c#
-void Invoice_contains_product_with_price_of_AMOUNT(string product, [Format("{0:£0.00#}")]decimal amount)
+void Invoice_contains_product_with_price_of_AMOUNT(
+     string product, [Format("{0:£0.00#}")]decimal amount)
 {
    /* ... */
 }
@@ -74,7 +76,8 @@ class GbpAttribute : FormatAttribute
     public GbpAttribute() : base("{0:£0.00#}") { }
 }
 /* ... */
-private void Invoice_contains_product_with_price_of_AMOUNT(string product, [Gbp]decimal amount)
+void Invoice_contains_product_with_price_of_AMOUNT(
+     string product, [Gbp]decimal amount)
 {
 }
 ```
