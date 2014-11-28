@@ -67,7 +67,7 @@ void Invoice_contains_product_with_price_of_AMOUNT(
 ```
 The example output of this step would be:
 ```
-Step 6: AND Invoice contains product "wooden desk" with price of "£62,00"
+Step 6: AND Invoice contains product "wooden desk" with price of "£62.00"
 ```
 If given format is applicable in multiple steps, it is possible to create own attribute deriving from it, like:
 ```c#
