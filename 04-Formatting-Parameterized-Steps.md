@@ -67,7 +67,7 @@ void Invoice_contains_product_with_price_of_AMOUNT(
 ```
 The example output of this step would be:
 ```
-Step 6: AND Invoice contains product "wooden desk" with price of "£62.00"
+Step 6/7: AND Invoice contains product "wooden desk" with price of "£62.00"
 ```
 If given format is applicable in multiple steps, it is possible to create own attribute deriving from it, like:
 ```c#
@@ -88,6 +88,21 @@ public abstract class ParameterFormatterAttribute : Attribute
 {
     public abstract string Format(object parameter);
 }
+```
+
+In version 1.6.1, a **FormatBooleanAttribute** has been introduced as well, allowing scenario steps with boolean parameters to be more clear to read.
+
+The following step:
+```c#
+void The_product_is_AVAILABLE(
+    string product, 
+    [FormatBoolean("in stock","out of stock")]bool available)
+{
+}
+```
+would produce output like:
+```
+Step 3/4: AND The product "table" is "out of stock"
 ```
 
 _Continue reading: [5. Test Progress Notification](05-Test-Progress-Notification)_
