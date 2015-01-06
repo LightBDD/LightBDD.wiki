@@ -2,19 +2,35 @@
 
 **LightBDD** is based on the [NUnit](http://www.nunit.org/) framework which makes it very easy to adopt.
 
-TestFixture classes are treated as **Features**, where
-* *class name* corresponds to **feature name**,
-* *[FeatureDescription]* attribute (or implementation specific like NUnit/MbUnit *[Description]* attribute) applied on class corresponds to **feature description** (**narration**),
-* *[Label]* attribute applied on class can be used to correlate feature with **ticket number**,
-* *[ScenarioCategory]* attribute (or implementation specific like NUnit/MbUnit *[Category]* or MsTest *[TestCategory]* attribute) applied on class can be used to associate all feature scenarios with a **logical group** like **business epic**. It is possible to annotate class with multiple categories as well as mixing generic and implementation specific category attributes. Applying category attributes on class level is an equivalent of applying those categories to each test method in this class.
 
-Test methods are treated as **Scenarios**, where
-* *method name* corresponds to **scenario name**,
-* *[Label]* attribute applied on method can be used to correlate scenario with **ticket number**,
-* *[ScenarioCategory]* attribute (or implementation specific like NUnit/MbUnit *[Category]* or MsTest *[TestCategory]* attribute) applied on class can be used to associate scenario with a **logical group** like **business epic**, where scenario would be associated to all categories defined on test method level and class level.
+#### TestFixture class
+
+TestFixture classes are treated as **Features**, where:
+
+Code|Meaning|Notes
+-----|---------|------
+class name | feature name |preferred method names with underscores
+class level **[FeatureDescription]** attribute, NUnit/MbUnit **[Description]** attribute | feature description (narration) |  optional, [FeatureDescription] precedes implementation specific attributes 
+class level **[Label]** attribute | can be used to correlate feature with *ticket number* | optional, one allowed
+class level **[ScenarioCategory]** attribute, NUnit/MbUnit **[Category]** attribute, MsTest **[TestCategory]** attribute | associates all feature scenarios with a *logical group* like *business epic* | optional, multiple allowed, attribute type mixing allowed, equivalent of applying those categories to each test method in class
+
+#### Test method
+
+Test methods are treated as **Scenarios**, where:
+
+Code|Meaning|Notes
+-----|---------|------
+method name|scenario name|preferred method names with underscores
+method level **[Label]** attribute | can be used to correlate scenario with *ticket number* | optional, one allowed
+test method level **[ScenarioCategory]** attribute, NUnit/MbUnit **[Category]** attribute, MsTest **[TestCategory]** attribute | associates scenario with a *logical group* like *business epic*| optional, multiple allowed, attribute type mixing allowed, scenario would be associated to all categories defined on test method level and class level
+
+#### Test method body
 
 The test method body is a single call to **BDDRunner.RunScenario()** with list of methods to execute in specified order, which are treated as **Steps**, where:
-* *method name* corresponds to **step name**.
+
+Code|Meaning|Notes
+-----|---------|------
+method name |step name|preferred method names with underscores
 
 See example below:
 ```c#
@@ -24,6 +40,7 @@ See example below:
 As an user
 I want to login into system")] //feature description
 [Label("Story-1")]
+[ScenarioCategory("Security")]
 public partial class Login_feature //feature name
 {
 	[Test]
