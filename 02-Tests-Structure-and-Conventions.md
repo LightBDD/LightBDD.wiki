@@ -1,6 +1,6 @@
 ### Test classes structure
 
-**LightBDD** is based on the [NUnit](http://www.nunit.org/) framework which makes it very easy to adopt.
+**LightBDD** is originally based on the [NUnit](http://www.nunit.org/) framework which makes it very easy to adopt.
 
 
 #### TestFixture class
@@ -49,12 +49,12 @@ public partial class Login_feature //feature name
 	{
 		Runner.RunScenario(
 
-			Given_user_is_about_to_login, //scenario steps
-			Given_user_entered_valid_login,
-			Given_user_entered_valid_password,
-			When_user_clicked_login_button,
-			Then_login_is_successful,
-			Then_welcome_message_is_returned_containing_user_name);
+			Given_the_user_is_about_to_login, //scenario steps
+			Given_the_user_entered_valid_login,
+			Given_the_user_entered_valid_password,
+			When_the_user_clicks_login_button,
+			Then_the_login_operation_should_be_successful,
+			Then_a_welcome_message_containing_user_name_should_be_returned);
 	}
 }
 ```
@@ -71,7 +71,7 @@ With it, all tests written with **LightBDD** would be easy to read even by peopl
 
 Steps behavior is interpreted as follows:
 * if all steps exit without exception, the scenario finishes with **passed** status,
-* if a given step has **Assert.Ignore()** or **Assert.Inconclusive()**, other steps are not executed and the scenario finishes with **ignored** status,
+* if a given step has **Assert.Ignore()** (NUnit) or **Assert.Inconclusive()** (NUnit/MsTest/MbUnit) or **ScenarioAssert.Ignore()** (xUnit), other steps are not executed and the scenario finishes with **ignored** status,
 * if a given step throws any exception, other steps are not executed and scenario finishes with **failed** status,
 
 Since version 1.6.0, steps can finish with **bypassed** status if **StepExecution.Bypass()** method is called. Such steps however would not stop scenario execution. The scenario result would be as follows:
@@ -83,7 +83,7 @@ A table below shows steps behavior. A first matching row would correspond to ove
 Trigger|Step result|Scenario behavior|Test result|Scenario result
 -------|-----------|-----------------|-----------|---------------
 Assert.Fail() / exception|Failed|Stop|Failed|Failed
-Assert.Ignore() / Assert.Inconclusive()|Ignored|Stop|Ignored / Inconclusive|Ignored
+Assert.Ignore() / Assert.Inconclusive() / ScenarioAssert.Ignore()|Ignored|Stop|Ignored / Inconclusive|Ignored
 StepExecution.Bypass()|Bypassed|Continue|Passed|Bypassed
 no exceptions|Passed|Continue|Passed|Passed
 

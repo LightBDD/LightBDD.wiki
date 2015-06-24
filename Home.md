@@ -2,14 +2,14 @@
 
 **Installing LightBDD**
 
-The easiest way to install LightBDD is to use NuGet Package Manager and select LightBDD version that fit best to underlying testing framework.
-Currently, LightBDD supports integration with [NUnit](http://www.nunit.org/), [MbUnit](https://code.google.com/p/mb-unit/) and [MsTest](http://msdn.microsoft.com/en-us/library/ms243147)).
+The easiest way to install LightBDD is to use NuGet Package Manager and select LightBDD version that fit best to the underlying testing framework.
+Currently, LightBDD supports integration with [NUnit](http://www.nunit.org/), [MbUnit](https://code.google.com/p/mb-unit/), [MsTest](http://msdn.microsoft.com/en-us/library/ms243147) and [xUnit](http://xunit.github.io/).
 
 ![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/installing_lbdd.gif)
 
 **Converting existing tests to LightBDD**
 
-It is very easy to adapt existing tests written in pure NUnit / MbUnit / MsTest frameworks to LightBDD format.
+It is very easy to adapt existing tests written in pure NUnit / MbUnit / MsTest / XUnit frameworks to LightBDD format.
 Whole convertion process could be divided into following steps:
 * refactoring existing test body into small methods representing Given-When-Then steps,
 * changing test class to derive from FeatureFixture (it is the easiest way to get Runner, see [8. FeatureFixture](08-Feature-Fixture) for details),

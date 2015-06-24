@@ -4,21 +4,21 @@ Parameterized steps can be used only with extended scenario definition syntax, l
 ```c#
 Runner.RunScenario(
 
-	given => Product_is_available_in_storage("desk"), //steps
-	and => Product_is_available_in_storage("shelf"),
-	when => Customer_buys_product("desk"),
-	and => Customer_buys_product("shelf"),
-	then => Invoice_is_sent_to_customer(),
-	and => Invoice_contains_product_priced_at_AMOUNT_GBP("desk", 62),
-	and => Invoice_contains_product_priced_at_AMOUNT_GBP("shelf", 37));
+	given => Product_is_available_in_product_storage("wooden desk"), //steps
+	and   => Product_is_available_in_product_storage("wooden shelf"),
+	when  => Customer_buys_product("wooden desk"),
+	and   => Customer_buys_product("wooden shelf"),
+	then  => An_invoice_should_be_sent_to_the_customer(),
+	and   => The_invoice_should_contain_product_with_price_of_AMOUNT("wooden desk", 62),
+	and   => The_invoice_should_contain_product_with_price_of_AMOUNT("wooden shelf", 37));
 
 /* ... */
-private void Product_is_available_in_storage(string product)
+private void Product_is_available_in_product_storage(string product)
 { /* ... */ }
 ```
 
-The step name is formed from action type, step method name and values of passed parameters, where:
-* action type is capitalized and put at the beginning,
+The step name is formed from step type, step method name and values of passed parameters, where:
+* step type is capitalized and put at the beginning,
 * step method name is formatted according to standard rules (see [2. Tests Structure and Conventions](02-Tests-structure-and-conventions))
 * parameter values are converted to string and inserted in quotes into text, according to rules described below.
 
@@ -39,16 +39,17 @@ Because of this behavior, none of the parameter values are known until given ste
 
 Below, there is an example plain text feature summary showing this behavior:
 ```
-Scenario: [Ticket-4] Receiving invoice for products - Ignored (8ms)
-	Step 1: GIVEN Product "wooden desk" is available in products storage - Passed (<1ms)
-	Step 2: AND Product "wooden shelf" is available in products storage - Passed (<1ms)
+Scenario: Receiving invoice for products [Ticket-4] - Ignored (25ms)
+	Categories: Sales
+	Step 1: GIVEN Product "wooden desk" is available in product storage - Passed (<1ms)
+	Step 2: AND Product "wooden shelf" is available in product storage - Passed (<1ms)
 	Step 3: WHEN Customer buys product "wooden desk" - Passed (<1ms)
 	Step 4: AND Customer buys product "wooden shelf" - Passed (<1ms)
-	Step 5: THEN Invoice is sent to customer - Ignored (<1ms)
-	Step 6: AND Invoice contains product "<?>" with price of "<?>" pounds - NotRun
-	Step 7: AND Invoice contains product "<?>" with price of "<?>" pounds - NotRun
-
-	Details: Not implemented yet
+	Step 5: THEN An invoice should be sent to the customer - Ignored (1ms)
+	Step 6: AND The invoice should contain product "wooden desk" with price of "£62.00" - NotRun
+	Step 7: AND The invoice should contain product "wooden shelf" with price of "£37.00" - NotRun
+	Details:
+		Step 5: Not implemented yet
 ```
 
 ### Formatting step parameter values
@@ -59,7 +60,7 @@ Since version 1.6.0, it is also possible to use **FormatAttribute** or more gene
 
 The **FormatAttribute** allows to specify format string, as presented below:
 ```c#
-void Invoice_contains_product_with_price_of_AMOUNT(
+void The_invoice_should_contain_product_with_price_of_AMOUNT(
      string product, [Format("{0:£0.00#}")]decimal amount)
 {
    /* ... */
@@ -76,7 +77,7 @@ class GbpAttribute : FormatAttribute
     public GbpAttribute() : base("{0:£0.00#}") { }
 }
 /* ... */
-void Invoice_contains_product_with_price_of_AMOUNT(
+void The_invoice_should_contain_product_with_price_of_AMOUNT(
      string product, [Gbp]decimal amount)
 {
 }
