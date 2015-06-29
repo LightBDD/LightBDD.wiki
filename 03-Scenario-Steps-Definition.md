@@ -118,10 +118,10 @@ Scenario steps are defined in the same way as above and have the same constraint
 
 ### Mixed step syntax
 
-Finally it is possible to mix together steps following one simplified and extended syntax.
+Finally it is possible to mix together steps written with simplified and extended syntax.
 Such behavior is useful in two scenarios:
 * during migration from one style to another, where it is possible to gradually migrate scenarios from one syntax to another,
-* if team prefers to use a parameterized step methods with step type being a part of method name (i.e. methods starting from Given_, When_, Then_).
+* if team prefers to use a parameterized step methods with step type being a part of method name (i.e. methods starting from `Given_`, `When_`, `Then_`).
 
 A scenario written in this way would look as follows:
 ```c#
@@ -155,10 +155,13 @@ Runner.RunScenario(
 
 ### Steps auto-grouping
 
-Since version 1.7.0, the step type (given, when, then, setup) is automatically detected for steps written in simplified syntax or extended syntax, but used with ```_ => Given_...()``` form.
+Since version 1.7.0, the step type (`given`, `when`, `then`, `setup`) is automatically detected for steps written in:
+* simplified syntax, or 
+* extended syntax, but used with ```_ => Given_...()``` form.
+
 It means that scenarios displayed during execution or presented in report files would be presented in consistent manner.
 
-Also, since this version, if consecutive steps would have the same step type, all but first step would be renamed to start with **AND**.
+Also, since this version, if consecutive steps have the same step type, all but first step would be renamed to start with **AND**.
 
 With this behavior, the following scenario:
 ```c#
