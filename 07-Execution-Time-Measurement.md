@@ -2,47 +2,54 @@ During scenario execution, **LightBDD** framework captures execution start time 
 
 Execution times are displayed on console during scenario execution:
 ```
-SCENARIO: [Ticket-2] Receiving invoice for products
-  STEP 1/7: GIVEN Product "wooden desk" is available in products storage
-  STEP 1/7: Passed after 128ms
-  STEP 2/7: AND Product "wooden shelf" is available in products storage
-  STEP 2/7: Passed after 967ms
-  STEP 3/7: WHEN Customer buys product "wooden desk"
-  STEP 3/7: Passed after 443ms
-  STEP 4/7: AND Customer buys product "wooden shelf"
-  STEP 4/7: Passed after 671ms
-  STEP 5/7: THEN Invoice is sent to customer
-  STEP 5/7: Passed after 258ms
-  STEP 6/7: AND Invoice contains product "wooden desk" with price of "62" pounds
-  STEP 6/7: Passed after <1ms
-  STEP 7/7: AND Invoice contains product "wooden shelf" with price of "37" pounds
-  STEP 7/7: Passed after <1ms
-  SCENARIO RESULT: Passed after 2s 484ms
+SCENARIO: [Ticket-1] Successful login
+  STEP 1/6: GIVEN the user is about to login...
+  STEP 1/6: GIVEN the user is about to login (Passed after 9ms)
+  STEP 2/6: AND the user entered valid login...
+  STEP 2/6: AND the user entered valid login (Passed after <1ms)
+  STEP 3/6: AND the user entered valid password...
+  STEP 3/6: AND the user entered valid password (Passed after <1ms)
+  STEP 4/6: WHEN the user clicks login button...
+  STEP 4/6: WHEN the user clicks login button (Passed after 182ms)
+  STEP 5/6: THEN the login operation should be successful...
+  STEP 5/6: THEN the login operation should be successful (Passed after 5ms)
+  STEP 6/6: AND a welcome message containing user name should be returned...
+  STEP 6/6: AND a welcome message containing user name should be returned (Passed after 14ms)
+  SCENARIO RESULT: Passed after 233ms
 ```
 
 Execution start and execution time (duration) are also available in feature summary reports:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <TestResults>
-  <Summary TestExecutionStart="2014-10-20T22:24:30.2338877Z" TestExecutionTime="PT0.0351889S">
-    <Features Count="1" />
-    <Scenarios Count="1" Passed="1" Failed="0" Ignored="0" />
-    <Steps Count="7" Passed="7" Failed="0" Ignored="0" NotRun="0" />
+  <Summary TestExecutionStart="2015-06-21T16:41:30.0407422Z" TestExecutionTime="PT0.1548422S">
+    <Features Count="6" />
+    <Scenarios Count="11" Passed="7" Bypassed="1" Failed="1" Ignored="2" />
+    <Steps Count="55" Passed="48" Bypassed="1" Failed="1" Ignored="2" NotRun="3" />
   </Summary>
-  <Feature Name="Invoice feature" Label="Story-2">
-    <Description>In order to pay for products
+  <Feature Name="Basket feature" Label="Story-4">
+    <Description>In order to buy products
 As a customer
-I want to receive invoice for bought items</Description>
-    <Scenario Status="Passed" Name="Receiving invoice for products" Label="Ticket-4" ExecutionStart="2014-10-20T22:24:30.2338877Z" ExecutionTime="PT0.0351889S">
-      <Step Status="Passed" Number="1" Name="GIVEN Product &quot;wooden desk&quot; is available in products storage" ExecutionStart="2014-10-20T22:24:30.238891Z" ExecutionTime="PT0.0001903S" />
-      <Step Status="Passed" Number="2" Name="AND Product &quot;wooden shelf&quot; is available in products storage" ExecutionStart="2014-10-20T22:24:30.2529018Z" ExecutionTime="PT0.0000032S" />
-      <Step Status="Passed" Number="3" Name="WHEN Customer buys product &quot;wooden desk&quot;" ExecutionStart="2014-10-20T22:24:30.2538759Z" ExecutionTime="PT0.0001856S" />
-      <Step Status="Passed" Number="4" Name="AND Customer buys product &quot;wooden shelf&quot;" ExecutionStart="2014-10-20T22:24:30.2546405Z" ExecutionTime="PT0.0000046S" />
-      <Step Status="Passed" Number="5" Name="THEN Invoice is sent to customer" ExecutionStart="2014-10-20T22:24:30.2666508Z" ExecutionTime="PT0.0002551S" />
-      <Step Status="Passed" Number="6" Name="AND Invoice contains product &quot;wooden desk&quot; with price of &quot;62&quot; pounds" ExecutionStart="2014-10-20T22:24:30.2676506Z" ExecutionTime="PT0.0001768S" />
-      <Step Status="Passed" Number="7" Name="AND Invoice contains product &quot;wooden shelf&quot; with price of &quot;37&quot; pounds" ExecutionStart="2014-10-20T22:24:30.2686512Z" ExecutionTime="PT0.0000055S" />
+I want to add products to basket</Description>
+    <Scenario Status="Passed" Name="No product in stock" Label="Ticket-6" ExecutionStart="2015-06-21T16:41:30.0407422Z" ExecutionTime="PT0.0400985S">
+      <Category Name="Sales" />
+      <Step Status="Passed" Number="1" Name="GIVEN product is out of stock" ExecutionStart="2015-06-21T16:41:30.0477469Z" ExecutionTime="PT0.0001926S">
+        <StepName StepType="GIVEN" Format="product is out of stock" />
+      </Step>
+      <Step Status="Passed" Number="2" Name="WHEN customer adds it to the basket" ExecutionStart="2015-06-21T16:41:30.0657594Z" ExecutionTime="PT0.0029931S">
+        <StepName StepType="WHEN" Format="customer adds it to the basket" />
+        <Comment>Transferring 'product' to the basket</Comment>
+      </Step>
+      <Step Status="Passed" Number="3" Name="THEN the product addition should be unsuccessful" ExecutionStart="2015-06-21T16:41:30.0707627Z" ExecutionTime="PT0.0074772S">
+        <StepName StepType="THEN" Format="the product addition should be unsuccessful" />
+      </Step>
+      <Step Status="Passed" Number="4" Name="AND the basket should not contain the product" ExecutionStart="2015-06-21T16:41:30.0787681Z" ExecutionTime="PT0.0014522S">
+        <StepName StepType="AND" Format="the basket should not contain the product" />
+      </Step>
     </Scenario>
+    <!- ... ->
   </Feature>
+  <!- ... ->
 </TestResults>
 ```
 The XML report is most precise, while times in HTML/Plain Text reports are shortened to most significant order of magnitude to make it easier to read.

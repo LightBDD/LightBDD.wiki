@@ -3,24 +3,34 @@ By default, after all tests are finished, **FeaturesSummary.xml** would be creat
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <TestResults>
-  <Summary TestExecutionStart="2014-10-20T22:14:55.9825558Z" TestExecutionTime="PT0.0577826S">
-    <Features Count="1" />
-    <Scenarios Count="1" Passed="1" Failed="0" Ignored="0" />
-    <Steps Count="6" Passed="6" Failed="0" Ignored="0" NotRun="0" />
+  <Summary TestExecutionStart="2015-06-21T16:41:30.0407422Z" TestExecutionTime="PT0.1548422S">
+    <Features Count="6" />
+    <Scenarios Count="11" Passed="7" Bypassed="1" Failed="1" Ignored="2" />
+    <Steps Count="55" Passed="48" Bypassed="1" Failed="1" Ignored="2" NotRun="3" />
   </Summary>
-  <Feature Name="Login feature" Label="Story-1">
-    <Description>In order to access personal data
-As an user
-I want to login into system</Description>
-    <Scenario Status="Passed" Name="Successful login" Label="Ticket-1" ExecutionStart="2014-10-20T22:14:55.9825558Z" ExecutionTime="PT0.0577826S">
-      <Step Status="Passed" Number="1" Name="Given user is about to login" ExecutionStart="2014-10-20T22:14:55.9865571Z" ExecutionTime="PT0.0161226S" />
-      <Step Status="Passed" Number="2" Name="Given user entered valid login" ExecutionStart="2014-10-20T22:14:56.0221347Z" ExecutionTime="PT0.0003764S" />
-      <Step Status="Passed" Number="3" Name="Given user entered valid password" ExecutionStart="2014-10-20T22:14:56.0231349Z" ExecutionTime="PT0.0003456S" />
-      <Step Status="Passed" Number="4" Name="When user clicked login button" ExecutionStart="2014-10-20T22:14:56.0241356Z" ExecutionTime="PT0.0015875S" />
-      <Step Status="Passed" Number="5" Name="Then login is successful" ExecutionStart="2014-10-20T22:14:56.0261378Z" ExecutionTime="PT0.0032973S" />
-      <Step Status="Passed" Number="6" Name="Then welcome message is returned containing user name" ExecutionStart="2014-10-20T22:14:56.03014Z" ExecutionTime="PT0.0091301S" />
+  <Feature Name="Basket feature" Label="Story-4">
+    <Description>In order to buy products
+As a customer
+I want to add products to basket</Description>
+    <Scenario Status="Passed" Name="No product in stock" Label="Ticket-6" ExecutionStart="2015-06-21T16:41:30.0407422Z" ExecutionTime="PT0.0400985S">
+      <Category Name="Sales" />
+      <Step Status="Passed" Number="1" Name="GIVEN product is out of stock" ExecutionStart="2015-06-21T16:41:30.0477469Z" ExecutionTime="PT0.0001926S">
+        <StepName StepType="GIVEN" Format="product is out of stock" />
+      </Step>
+      <Step Status="Passed" Number="2" Name="WHEN customer adds it to the basket" ExecutionStart="2015-06-21T16:41:30.0657594Z" ExecutionTime="PT0.0029931S">
+        <StepName StepType="WHEN" Format="customer adds it to the basket" />
+        <Comment>Transferring 'product' to the basket</Comment>
+      </Step>
+      <Step Status="Passed" Number="3" Name="THEN the product addition should be unsuccessful" ExecutionStart="2015-06-21T16:41:30.0707627Z" ExecutionTime="PT0.0074772S">
+        <StepName StepType="THEN" Format="the product addition should be unsuccessful" />
+      </Step>
+      <Step Status="Passed" Number="4" Name="AND the basket should not contain the product" ExecutionStart="2015-06-21T16:41:30.0787681Z" ExecutionTime="PT0.0014522S">
+        <StepName StepType="AND" Format="the basket should not contain the product" />
+      </Step>
     </Scenario>
+    <!- ... ->
   </Feature>
+  <!- ... ->
 </TestResults>
 ```
 
