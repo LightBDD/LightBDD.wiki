@@ -133,4 +133,6 @@ Due to a slightly different xUnit nature (in comparison to previous testing fram
 
 While **LightBDD** works with tests annotated with **FactAttribute** and **TheoryAttribute**, it is recommended to use LightBDD.XUnit specific **ScenarioAttribute**.
 
+The **FeatureFixture** class uses **SimplifiedConsoleProgressNotifier** and **XUnitOutputProgressNotifier** by default to report execution progress.
+
 Please note that xUnit instantiates a new test instance for each test method. Because the same instance of **BDDRunner** has to be used for all tests in given test class, a dedicated **BDDRunnerFactory** class is available and it is used by **FeatureFixture** to retrieve proper **BDDRunner** instance.
