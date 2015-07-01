@@ -83,7 +83,7 @@ A table below shows steps behavior. A first matching row would correspond to ove
 Trigger|Step result|Scenario behavior|Test result|Scenario result
 -------|-----------|-----------------|-----------|---------------
 Assert.Fail() / exception|Failed|Stop|Failed|Failed
-Assert.Ignore() / Assert.Inconclusive() / ScenarioAssert.Ignore()|Ignored|Stop|Ignored / Inconclusive|Ignored
+Assert.Ignore() / Assert.Inconclusive() / ScenarioAssert.Ignore()|Ignored|Stop|Ignored / Skipped / Inconclusive|Ignored
 StepExecution.Bypass()|Bypassed|Continue|Passed|Bypassed
 no exceptions|Passed|Continue|Passed|Passed
 
