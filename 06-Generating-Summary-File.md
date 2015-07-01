@@ -1,3 +1,5 @@
+### Default XML summary generation
+
 By default, after all tests are finished, **FeaturesSummary.xml** would be created in project bin folder with xml summary like:
 
 ```xml
@@ -34,6 +36,8 @@ I want to add products to basket</Description>
 </TestResults>
 ```
 
+### Summary generation configuration
+
 It is possible to alter default behavior and customize format and location of summary file as well as generate multiple summary files, by adding custom configuration to **app.config**.
 
 Below, an example app.config file is presented:
@@ -58,16 +62,23 @@ With this configuration, three summary files would be created:
 * FeaturesSummary.html file in HTML format, that would be created in *Reports* sub directory.
 It is also worth to mention that *Reports* folder would be automatically created if does not exist yet.
 
+### Supported summary generators
+
 Currently, **LightBDD** framework offers following types of **IResultFormatter** implementations, that can be used for summary formatting:
 * LightBDD.Results.Formatters.**XmlResultFormatter** ([see example file](https://github.com/Suremaker/LightBDD/blob/master/ExampleSummaryFiles/FeaturesSummary.xml)),
 * LightBDD.Results.Formatters.**PlainTextResultFormatter** ([see example file](https://raw.githubusercontent.com/Suremaker/LightBDD/master/ExampleSummaryFiles/FeaturesSummary.txt)),
 * LightBDD.Results.Formatters.**HtmlResultFormatter** ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/master/ExampleSummaryFiles/FeaturesSummary.html)).
+
+### Example projects using various summary generators
 
 It is possible to browse corresponding example projects to see how summary files are generated:
 * [LightBDD.Example](https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example)
 * [LightBDD.Example.AcceptanceTests.NUnit](https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example.AcceptanceTests.NUnit)
 * [LightBDD.Example.AcceptanceTests.MbUnit](https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example.AcceptanceTests.MbUnit)
 * [LightBDD.Example.AcceptanceTests.MsTest](https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example.AcceptanceTests.MsTest)
+* [LightBDD.Example.AcceptanceTests.XUnit](https://github.com/Suremaker/LightBDD/tree/master/LightBDD.Example.AcceptanceTests.XUnit)
+
+### Programmatic customization of summary generation 
 
 Finally it is possible to implement custom feature aggregator, that would collect all feature results, and perform some defined action at the end of test run. The custom aggregator implementation can be assigned to **FeatureCoordinator.Instance.Aggregator** property and the best time to do it is before any tests run.
 
