@@ -62,7 +62,7 @@ With this configuration, three summary files would be created:
 * FeaturesSummary.html file in HTML format, that would be created in *Reports* sub directory.
 It is also worth to mention that *Reports* folder would be automatically created if does not exist yet.
 
-### Supported summary generators
+### Supported summary formatters
 
 Currently, **LightBDD** framework offers following types of **IResultFormatter** implementations, that can be used for summary formatting:
 * LightBDD.Results.Formatters.**XmlResultFormatter** ([see example file](https://github.com/Suremaker/LightBDD/blob/master/ExampleSummaryFiles/FeaturesSummary.xml)),
