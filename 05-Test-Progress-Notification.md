@@ -84,7 +84,7 @@ By default, **LightBDD.XUnit** uses this notifier, together with **SimplifiedCon
 
 ***
 
-### TextProgressNotifier (abstract)
+#### TextProgressNotifier (abstract)
 This notifier is an abstract class, providing a standard formatting for all notifications.
 **ConsoleProgressNotifier** and **XUnitOutputProgressNotifier** derives from it.
 
