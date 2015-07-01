@@ -38,6 +38,6 @@ SCENARIO: [Ticket-7] Successful addition
     Step 5: Product removal from stock is not implemented yet
 ```
 
-All comments would be also included in summary reports.
+All comments would be also included in summary reports ([see example reports](https://github.com/Suremaker/LightBDD/wiki/06-Generating-Summary-File#supported-summary-formatters)).
 
 _Continue reading: [10. Test framework integrations](10-Test-Framework-Integrations)_
