@@ -13,4 +13,5 @@ In order to do that, please use **LightBDD: Standalone Feature Test Class** temp
 * [LightBDD.XUnit/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.XUnit/FeatureFixture.cs).
 
 Please note that all the test class templates and template projects can be installed via [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/99be2036-a6b3-462c-9111-3ca31a317da2) as well (currently there is support for Visual Studio 2013 only).
+
 _Continue reading: [9. Step Comments](09-Step-Comments)_
