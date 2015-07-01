@@ -1,3 +1,5 @@
+### Standard progress notification
+
 During run, the test progress would be printed on console, like:
 
 ```
@@ -27,7 +29,7 @@ After step execution is finished, a step status and execution time is printed.
 
 The presented representation of progress text is provided by **ConsoleProgressNotifier** class which is default for most of the LightBDD integrations.
 
-## Other notifiers implementations
+### Other notifiers implementations
 
 Since version 1.7.0 a following notifier classes are also present:
 
@@ -86,7 +88,7 @@ By default, **LightBDD.XUnit** uses this notifier, together with **SimplifiedCon
 This notifier is an abstract class, providing a standard formatting for all notifications.
 **ConsoleProgressNotifier** and **XUnitOutputProgressNotifier** derives from it.
 
-## Customizing progress notification
+### Customizing progress notification
 
 A custom implementation of progress notification can be injected to **BDDRunner** class by its constructor.
 If tests are using **FeatureFixture** class, it is possible to customize progress notification by overriding **CreateProgressNotifier()** method.
