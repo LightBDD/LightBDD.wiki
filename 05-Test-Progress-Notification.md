@@ -84,6 +84,14 @@ By default, **LightBDD.XUnit** uses this notifier, together with **SimplifiedCon
 
 ***
 
+#### NUnit3OutputProgressNotifier (LightBDD.NUnit3)
+This notifier is only available if **LightBDD.NUnit3** package is used.
+Displays execution progress with usage of NUnit3 specific [TestContext](https://github.com/nunit/docs/wiki/TestContext) class, so it can be displayed in Visual Studio test windows as well as on console.
+
+By default, **LightBDD.NUnit3** uses this notifier.
+
+***
+
 #### TextProgressNotifier (abstract)
 This notifier is an abstract class, providing a standard formatting for all notifications.
 **ConsoleProgressNotifier** and **XUnitOutputProgressNotifier** derives from it.
