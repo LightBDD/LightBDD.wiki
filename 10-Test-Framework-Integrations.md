@@ -32,6 +32,9 @@ In addition to standard LightBDD behavior a following list of NUnit specific fea
 
 The **FeatureFixture** class uses **ConsoleProgressNotifier** by default to report execution progress.
 
+### LightBDD.NUnit3
+Since LightBDD version *1.7.1* the NUnit 3.X series are also supported. While a different LightBDD package has to be used for NUnit3, the integration code looks the same as for standard LightBDD.NUnit integration.
+
 ### LightBDD.MbUnit
 [MbUnit](https://code.google.com/p/mb-unit/) support is available since version *1.2.0*.
 
