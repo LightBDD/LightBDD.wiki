@@ -82,4 +82,17 @@ It is possible to browse corresponding example projects to see how summary files
 
 Finally it is possible to implement custom feature aggregator, that would collect all feature results, and perform some defined action at the end of test run. The custom aggregator implementation can be assigned to **FeatureCoordinator.Instance.Aggregator** property and the best time to do it is before any tests run.
 
+### Summary generation and NUnit3 Resharper runner
+
+The Resharper NUnit3 runner is currently not honouring working directory, so if the relative paths are used and tests are being run from Visual Studio, all the FeatureSummary files will appear in `\AppData\Local\JetBrains\Installations\ReSharperPlatformVsXX_XXX\` folders.
+
+To eliminate this issue, since *LightBDD 1.7.1* an additional path format is supported, where all the paths starting from tilde `~` will be resolved to `AppDomain.Current.BaseDirectory` making summary files being created in bin folder like before.
+
+The example setting is:
+```xml
+<add formatter="LightBDD.Results.Formatters.HtmlResultFormatter, LightBDD" output="~\Reports\FeaturesSummary.html"/>
+```
+
+Also, since version 1.7.1, the default FeaturesSummary.xml file has path: `~\FeaturesSummary.xml`
+
 _Continue reading: [7. Execution Time Measurement](07-Execution-Time-Measurement)_
