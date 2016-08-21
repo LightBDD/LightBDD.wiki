@@ -95,4 +95,36 @@ The example setting is:
 
 Also, since version 1.7.1, the default FeaturesSummary.xml file has path: `~\FeaturesSummary.xml`
 
+### Parameterizing summary file output path
+
+By default, a [SummaryFileWriter](https://github.com/Suremaker/LightBDD/blob/master/LightBDD/SummaryGeneration/SummaryFileWriter.cs) class is used to save summary files and it does not support path parameterization.
+
+However, since version 1.7.2 it is possible to parameterize summary file output path with current time (utc/local) as well as with test execution time (utc/local), by using a new [FormattableSummaryFileWriter](https://github.com/Suremaker/LightBDD/blob/master/LightBDD/SummaryGeneration/FormattableSummaryFileWriter.cs) class.
+It allows to specify parameters in path with `{name:format}` syntax, where `name` is parameter name and `format` is a [Format String Component](https://msdn.microsoft.com/en-us/library/txafckwd(v=vs.110).aspx) used by String.Format() method.
+
+Currently, **FormattableSummaryFileWriter** supports following parameters:
+
+Name | Type | Description
+-----|------|------------
+CurrentDateTimeUtc|DateTime|equivalent to DateTime.UtcNow 
+CurrentDateTime|DateTime|equivalent to DateTime.Now 
+TestDateTimeUtc|DateTime|utc date/time when test execution started 
+TestDateTime|DateTime|local date/time when test execution started 
+
+**Please note** that by default this feature is **switched off** and it has to be enabled in app.config by changing `<summaryWriters>` to `<summaryWriters type="LightBDD.SummaryGeneration.FormattableSummaryFileWriter, LightBDD">`.
+
+The example configuration using **FormattableSummaryFileWriter** looks like that:
+```xml
+  <lightbdd>
+    <summaryWriters type="LightBDD.SummaryGeneration.FormattableSummaryFileWriter, LightBDD">
+      <clear />
+      <add formatter="LightBDD.Results.Formatters.PlainTextResultFormatter, LightBDD" output="Reports/FeatureSummary_{TestDateTime:yyyy-MM-dd_HH_mm_ss}.txt"/>
+      <add formatter="LightBDD.Results.Formatters.HtmlResultFormatter, LightBDD" output="Reports/FeatureSummary_{TestDateTime:yyyy-MM-dd_HH_mm_ss}.html"/>
+      <add formatter="LightBDD.Results.Formatters.XmlResultFormatter, LightBDD" output="Reports/FeatureSummary_{TestDateTime:yyyy-MM-dd_HH_mm_ss}.xml"/>
+    </summaryWriters>
+  </lightbdd>
+```
+
+To see example usage of that feature, please take a look at [LightBDD.AcceptanceTests app.config](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.AcceptanceTests/App.config) file.
+
 _Continue reading: [7. Execution Time Measurement](07-Execution-Time-Measurement)_
