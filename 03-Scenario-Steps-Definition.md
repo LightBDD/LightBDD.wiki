@@ -79,7 +79,7 @@ private void Product_is_available_in_product_storage(string product)
 Scenario steps are defined as an array of single parameter lambda expressions, where for each expression:
 * lambda parameter refers to step type (*given*, *when*, *then*, etc.),
 * lambda expression is a method call expression, where called method name corresponds to step name,
-* step method can accept any amount of parameters of any type, unless they are not **ref** and **out**,
+* step method can accept any amount of parameters of any type, as long as they are not **ref** nor **out**,
 * step type, step method name and passed parameters forms a step name.
 
 Please note that step type separation allows to use the same step method as different step types in different scenarios, which is not possible in simplified syntax.
