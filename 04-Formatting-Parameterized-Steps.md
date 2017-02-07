@@ -1,19 +1,21 @@
+Page version: **2.x** / [1.x](04-Formatting-Parameterized-Steps-(v1.x))
+
 ### Formatting rules for parameterized steps
 
 Parameterized steps can be used only with extended scenario definition syntax, like:
 ```c#
 Runner.RunScenario(
 
-	given => Product_is_available_in_product_storage("wooden desk"), //steps
-	and   => Product_is_available_in_product_storage("wooden shelf"),
-	when  => Customer_buys_product("wooden desk"),
-	and   => Customer_buys_product("wooden shelf"),
-	then  => An_invoice_should_be_sent_to_the_customer(),
-	and   => The_invoice_should_contain_product_with_price_of_AMOUNT("wooden desk", 62),
-	and   => The_invoice_should_contain_product_with_price_of_AMOUNT("wooden shelf", 37));
+	_ => Given_product_is_available_in_product_storage("wooden desk"),
+	_ => Given_product_is_available_in_product_storage("wooden shelf"),
+	_ => When_customer_buys_product("wooden desk"),
+	_ => When_customer_buys_product("wooden shelf"),
+	_ => Then_an_invoice_should_be_sent_to_the_customer(),
+	_ => Then_the_invoice_should_contain_product_with_price_of_AMOUNT("wooden desk", 62),
+	_ => Then_the_invoice_should_contain_product_with_price_of_AMOUNT("wooden shelf", 37));
 
 /* ... */
-private void Product_is_available_in_product_storage(string product)
+private void Given_product_is_available_in_product_storage(string product)
 { /* ... */ }
 ```
 
@@ -56,7 +58,7 @@ Scenario: Receiving invoice for products [Ticket-4] - Ignored (25ms)
 
 By default, a value of **ToString()** method is used to display parameter value. The easiest way to make custom type displaying properly is to override this method.
 
-Since version 1.6.0, it is also possible to use **FormatAttribute** or more generic **ParameterFormatterAttribute** to control formatting of given parameter.
+It is also possible to use **FormatAttribute** or more generic **ParameterFormatterAttribute** to control formatting of given parameter.
 
 The **FormatAttribute** allows to specify format string, as presented below:
 ```c#
@@ -87,23 +89,16 @@ The **ParameterFormatterAttribute** class is abstract and allows to create more 
 ```c#
 public abstract class ParameterFormatterAttribute : Attribute
 {
-    public abstract string Format(object parameter);
+    public abstract string Format(CultureInfo culture, object parameter);
 }
 ```
 
-In version 1.6.1, a **FormatBooleanAttribute** has been introduced as well, allowing scenario steps with boolean parameters to be more clear to read.
+The LightBDD.Framework package offers following predefined formatters:
 
-The following step:
-```c#
-void The_product_is_AVAILABLE(
-    string product, 
-    [FormatBoolean("in stock","out of stock")]bool available)
-{
-}
-```
-would produce output like:
-```
-Step 3/4: AND The product "table" is "out of stock"
-```
+|Formatter|Usage|Description|
+|---------|-----|-----------|
+|FormatAttribute|`void Given_price_is_AMOUNT([Format("{0:£0.00#}")]decimal amount)`|Represents parameter value with custom `string.Format()` format.|
+|FormatBooleanAttribute|`void Given_switch_is_STATE([FormatBoolean("on","off")]bool state)`|Represents boolean parameter with specified text corresponding to its value.|
+|FormatCollectionAttribute|`void Given_colors_are_available([FormatCollection]string[] colors)`|Represents parameter implementing `IEnumerable` interface with comma separated values. Allows to customize separator and value formatter.|
 
 _Continue reading: [5. Test Progress Notification](05-Test-Progress-Notification)_

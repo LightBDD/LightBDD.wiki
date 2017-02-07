@@ -1,20 +1,18 @@
+Page version: **2.x** / [1.x](03-Scenario-Steps-Definition-(v1.x))
+
 ### Supported step definitions
 
 **LightBDD** offers various ways to define scenario steps as well as support various step definitions in order to best balance scenario clarity with development needs.
 
-Depending on needs, it is possible to use:
+All currently supported step definitions can be found by using one or more namespaces from **LightBDD.Framework.Scenarios** namespace.
+When choosen namespace will be used a new extension methods will become available for the **Runner** property.
 
-* **simplified step syntax** allowing to define steps in most clear way,
-* **extended step syntax** separating step type from step method and allowing to define parameterized steps,
+### Basic scenarios
 
-with:
+Namespace: **LightBDD.Framework.Scenarios.Basic**
 
-* **standard step methods** that shares state via test class members,
-* **contextful step methods** that shares state via dedicated context object, which allows to run scenarios in parallel.
+Basic scenarios offers the best clarity at the cost of functionality:
 
-### Simplified step syntax
-
-Simplified syntax offers the best scenario clarity:
 ```c#
 Runner.RunScenario(
 
@@ -33,32 +31,18 @@ Scenario steps are defined as an array of delegates to step methods, where each 
 * is test class instance or static method,
 * is returning void,
 * is parameterless,
-* cannot be a lambda expression nor anonymous method (while this constraint would not be enforced, when violated, the step name would be incorrectly determined).
+* cannot be a lambda expression nor anonymous method (while this constraint would not be enforced, when violated, the step name would be incorrectly determined),
+* does not support contextful scenarios.
 
-### Simplified step syntax for steps with shared context
-It is also possible to use simplified syntax for steps sharing context:
-```c#
-Runner.RunScenario<MyContext>(
+The example of basic scenarios can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Login_feature.cs).
 
-	Given_the_user_is_about_to_login,
-	Given_the_user_entered_valid_login,
-	Given_the_user_entered_valid_password,
-	When_the_user_clicks_login_button,
-	Then_the_login_operation_should_be_successful,
-	Then_a_welcome_message_containing_user_name_should_be_returned);
+### Extended scenarios
 
-/* ... */
-private void Given_the_user_is_about_to_login(MyContext ctx) { /* ... */ }
-```
+Namespace: **LightBDD.Framework.Scenarios.Extended**
 
-Scenario steps are defined in the same way as above and have the same constraints, except that:
-* each step method has one parameter of specified context type,
-* context instance is created before scenario execution and passed to each step (it is shared within steps).
-Please note that there is also an overloaded version of **RunMethod()** allowing to pass context instance explicitly.
-
-### Extended step syntax
-
-An extended step syntax separates step type from step method and allows to define parameterized steps:
+Extended scenarios offers more flexibility than basic equivalents:
+* they support parameterized steps,
+* they support contextful scenarios.
 
 ```c#
 Runner.RunScenario(
@@ -76,54 +60,6 @@ private void Product_is_available_in_product_storage(string product)
 { /* ... */ }
 ```
 
-Scenario steps are defined as an array of single parameter lambda expressions, where for each expression:
-* lambda parameter refers to step type (*given*, *when*, *then*, etc.),
-* lambda expression is a method call expression, where called method name corresponds to step name,
-* step method can accept any amount of parameters of any type, as long as they are not **ref** nor **out**,
-* step type, step method name and passed parameters forms a step name.
-
-Please note that step type separation allows to use the same step method as different step types in different scenarios, which is not possible in simplified syntax.
-
-Rules for formatting parameterized step name are described in [4. Formatting Parameterized Steps](04-Formatting-Parameterized-Steps) section.
-
-### Extended step syntax for steps with shared context
-
-Similarly to the simplified step syntax, it is also possible to use extended step syntax with steps sharing context:
-
-```c#
-Runner.RunScenario<SpeditionContext>(
-	(given, ctx) => ctx.There_is_an_active_customer_with_id("ABC-123"),
-	(and, ctx)   => ctx.The_customer_has_product_in_basket("wooden shelf"),
-	(and, ctx)   => ctx.The_customer_has_product_in_basket("wooden desk"),
-	(when, ctx)  => ctx.The_customer_payment_finalizes(),
-	(then, ctx)  => ctx.Product_should_be_dispatched_to_the_customer("wooden shelf"),
-	(and, ctx)   => ctx.Product_should_be_dispatched_to_the_customer("wooden desk"));
-
-/* ... */
-public class SpeditionContext
-{
-    public void The_customer_has_product_in_basket(string product) 
-    { 
-        /* ... */
-    }
-    /* ... */
-}
-```
-Scenario steps are defined in the same way as above and have the same constraints, except that:
-* lambda expressions have two parameters:
-  * the first one refers to step type,
-  * the second one is shared context instance.
-* called step methods should be declared in context type (while it is more OO way and it is recommended, it is not enforced though).
-* context is instantiated before scenario execution and passed to each lambda delegate (it is shared within steps).
-
-### Mixed step syntax
-
-Finally it is possible to mix together steps written with simplified and extended syntax.
-Such behavior is useful in two scenarios:
-* during migration from one style to another, where it is possible to gradually migrate scenarios from one syntax to another,
-* if team prefers to use a parameterized step methods with step type being a part of method name (i.e. methods starting from `Given_`, `When_`, `Then_`).
-
-A scenario written in this way would look as follows:
 ```c#
 Runner.RunScenario(
 
@@ -140,28 +76,106 @@ private void Given_product_is_available_in_product_storage(string product)
 { /* ... */ }
 ```
 
-or even
+The two above examples are equivalent.
+
+Scenario steps are defined as an array of single parameter lambda expressions, where for each expression:
+* lambda parameter defines the step type (*given*, *when*, *then*, etc.), unless the special `_` name is used, then step type is determined from the method,
+* lambda expression is a method call expression, where called method name corresponds to step name,
+* step method can accept any amount of parameters of any type, as long as they are not **ref** nor **out**,
+* step type, step method name and passed parameters forms a step name.
+
+The step type can be determined here in two ways:
+* from a lambda parameter `given => ...` which gives more control of defining step type, but leaves the methods with less clear names,
+* from the method name `_ => Given_...` which gives a bit less control of the step type, but makes methods very clear. 
+
+Because of higher method clarity and [Steps auto-grouping](#Steps-auto-grouping) feature, the latter approach is suggested to use.
+
+The rules for formatting parameterized step name are described in [4. Formatting Parameterized Steps](04-Formatting-Parameterized-Steps) section.
+
+The example of basic scenarios can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Invoice_feature.cs).
+
+### Contextual scenarios
+
+Namespace: **LightBDD.Framework.Scenarios.Contextual**
+
+Normally, the scenarios are executing with no additional context and the step methods are defined in the test class.
+Sometimes, it is required however to execute the scenarios with an additional context:
+* if test project is structured in a way that step methods are defined in other class while test class contains only scenario methods,
+* if test framework offers an ability to run tests in parallel but test methods shares the same test class instance (like it was with deprecated MbUnit).
+
+Assuming that we have `MyContext` class, to make scenario running with an instance of this context, one of following method has to be used:
 
 ```c#
-Runner.RunScenario(
-
-	_ => Given_the_user_is_about_to_login(),
-	_ => Given_the_user_entered_valid_login(),
-	_ => Given_the_user_entered_valid_password(),
-	when => The_user_clicks_login_button(),
-	then => The_login_operation_should_be_successful(),
-	and => A_welcome_message_containing_user_name_should_be_returned());
+Runner.WithContext<MyContext>().RunScenario(...
+Runner.WithContext(myContext).RunScenario(...
+Runner.WithContext(() = > new MyContext("abc")).RunScenario(...
 ```
+
+Please note that instances of the context will be created just before scenario execution, if LightBDD controls the creation of the context.
+
+While the extension methods available in this namespace does not allow to run scenarios, they allow to modify scenarios to be contextual, which can be later used by other scenario types.
+Currently, only extended scenarios support contextual execution.
+
+### Extended scenarios with scenario context
+
+The extended scenario types works well from contextual scenarios allowing to execute scenarios with additional context.
+
+```c#
+Runner.WithContext<ContactsManagementContext>().RunScenario(
+
+    _ => _.Given_my_contact_book_is_filled_with_contacts(),
+    _ => _.When_I_remove_one_contact(),
+    _ => _.Then_the_contact_book_should_not_contain_removed_contact_any_more(),
+    _ => _.Then_the_contact_book_should_contains_all_other_contacts());
+
+
+/* ... */
+public class ContactsManagementContext
+{
+    public void Given_my_contact_book_is_filled_with_contacts()
+    {
+        /* ... */
+    }
+    /* ... */
+}
+```
+
+```c#
+Runner.WithContext<SpeditionContext>().RunScenario(
+
+    given => given.There_is_an_active_customer_with_id("ABC-123"),
+    and => and.The_customer_has_product_in_basket("wooden shelf"),
+    and => and.The_customer_has_product_in_basket("wooden desk"),
+    when => when.The_customer_payment_finalizes(),
+    then => then.Product_should_be_dispatched_to_the_customer("wooden shelf"),
+    and => and.Product_should_be_dispatched_to_the_customer("wooden desk"));
+
+/* ... */
+public class SpeditionContext
+{
+    public void There_is_an_active_customer_with_id()
+    {
+        /* ... */
+    }
+    /* ... */
+}
+```
+
+Scenario steps are defined in the same way as for regular [Extended scenarios](#Extended-scenarios) and have the same constraints, except that:
+* lambda expression parameter represents also the instance of scenario context,
+* called step methods should be declared in context type (while it is more OO way and it is recommended, it is not enforced though),
+* context is instantiated before scenario execution and passed to each lambda delegate (it is shared with all steps of this scenario).
+
+The example of contextual scenarios can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Contacts_management.cs) and [here](https://github.com/Suremaker/LightBDD/blob/ver2/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Product_spedition_feature.cs).
 
 ### Steps auto-grouping
 
-Since version 1.7.0, the step type (`given`, `when`, `then`, `setup`) is automatically detected for steps written in:
-* simplified syntax, or 
-* extended syntax, but used with ```_ => Given_...()``` form.
+The step type (`given`, `when`, `then`, `setup`) is automatically detected for steps written in:
+* [Basic Scenarios](#Basic-scenarios), or 
+* [Extended Scenarios](#Extended-scenarios) in ```_ => Given_...()``` form.
 
 It means that scenarios displayed during execution or presented in report files would be presented in consistent manner.
-
-Also, since this version, if consecutive steps have the same step type, all but first step would be renamed to start with **AND**.
+If consecutive steps have the same step type, all but first step would be renamed to start with **AND**.
 
 With this behavior, the following scenario:
 ```c#
@@ -197,29 +211,30 @@ Runner.RunScenario(
 ```
 as here, user has ability to specify step type explicitly.
 
-Finally, it is possible to configure auto-grouping behavior in **app.config** file.
-The following example shows a default configuration:
-```xml
-<?xml version="1.0" encoding="utf-8" ?>
-<configuration>
-  <configSections>
-    <section name="lightbdd" type="LightBDD.Configuration.LightBDDConfiguration, LightBDD"/>
-  </configSections>
-  <lightbdd>
-    <stepTypes predefined="given,when,then,setup" repeatedStepReplacement="and"/>
-  </lightbdd>
-</configuration>
+Finally, it is possible to configure auto-grouping behavior on LightBDD initialization.
+The LightBDD configuration mechanism is described in section [11 LightBDD Configuration](11-LightBDD-Configuration).
+It is possible to customize auto-grouping behaviour with following code:
+
+```c#
+configuration.StepTypeConfiguration()
+	.UpdatePredefinedStepTypes("given","when","then","but")
+	.UpdateRepeatedStepReplacement("and also");
 ```
 
-The above configuration would be used if **stepTypes** element is not provided.
-If **stepTypes** exists, then:
-* **predefined** attribute allows to specify a comma separated list of step types that should be detected,
-* **repeatedStepReplacement** attribute specifies a replacement action.
-If **stepTypes** element is present but **repeatedStepReplacement** is not present or is empty, the auto-grouping would be disabled.
+It is possible to disable the auto-grouping by passing empty string as RepeatedStepReplacement.
 
-Finally, it is possible to specify multi-word step types and replacement, however they have to be space separated (not underscore):
-```xml
-<stepTypes predefined="given,when,then,setup" repeatedStepReplacement="and also"/>
-```
+### Asynchronous scenario step execution
+
+All currently present scenario types supports asynchronous step execution.
+The following table summarizes the differences between synchronous and asynchronous methods:
+
+|Runner Method                             |Expected step signature                       |Expected Runner usage                                                                      |Availability    |Description                                                                                                                                         |
+|------------------------------------------|----------------------------------------------|-------------------------------------------------------------------------------------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+|`void Runner.RunScenario(...)`            |`void Given_...()`                            |`Runner.RunScenario(...)`                                                                  |basic / extended|Runs scenario synchronously. Does not allow asynchronous steps                                                                                      |
+|`Task Runner.RunScenarioAsync(...)`       |`Task Given_...()`                            |`await Runner.RunScenarioAsync(...)` or `return Runner.RunScenarioAsync(...)`              |basic / extended|Runs scenario asynchronously. Expects all steps to return `Task`. The scenario execution has to be awaited.                                         |
+|`Task Runner.RunScenarioActionsAsync(...)`|`void Given_...()` or `async void Given_...()`|`await Runner.RunScenarioActionsAsync(...)` or `return Runner.RunScenarioActionsAsync(...)`|basic / extended|Runs scenario asynchronously. Allows mixing of synchronous (`void`) and asynchronous (`async void`) steps. The scenario execution has to be awaited.|
+
+The example of `Runner.RunScenarioAsync` can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Payment_feature.cs).
+The example of `Runner.RunScenarioActionsAsync` can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Basket_feature.cs).
 
 _Continue reading: [4. Formatting Parameterized Steps](04-Formatting-Parameterized-Steps)_
