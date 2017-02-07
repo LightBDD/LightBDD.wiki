@@ -1,3 +1,5 @@
+Page version: [2.x](05-Test-Progress-Notification) / **1.x**
+
 ### Standard progress notification
 
 During run, the test progress would be printed on console, like:
@@ -101,4 +103,4 @@ This notifier is an abstract class, providing a standard formatting for all noti
 A custom implementation of progress notification can be injected to **BDDRunner** class by its constructor.
 If tests are using **FeatureFixture** class, it is possible to customize progress notification by overriding **CreateProgressNotifier()** method.
 
-_Continue reading: [6. Generating Summary File](06-Generating-Summary-File)_
+_Continue reading: [6. Generating Summary File](06-Generating-Summary-File-(v1.x))_
