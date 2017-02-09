@@ -1,3 +1,5 @@
+Page version: [2.x](09-Step-Comments) / **1.x**
+
 Since version 1.7.0 it is possible to comment currently executed step by using **StepExecution.Comment()** or **StepExecution.CommentFormat()** methods.
 The usage of mentioned methods is valid only in a scope of test step and thread executing scenario - in all other situations, an exception would be thrown.
 
@@ -38,6 +40,6 @@ SCENARIO: [Ticket-7] Successful addition
     Step 5: Product removal from stock is not implemented yet
 ```
 
-All comments would be also included in summary reports ([see example reports](https://github.com/Suremaker/LightBDD/wiki/06-Generating-Summary-File#supported-summary-formatters)).
+All comments would be also included in summary reports ([see example reports](https://github.com/Suremaker/LightBDD/wiki/06-Generating-Summary-File-(v1.x)#supported-summary-formatters)).
 
-_Continue reading: [10. Test framework integrations](10-Test-Framework-Integrations)_
+_Continue reading: [10. Test framework integrations](10-Test-Framework-Integrations-(v1.x))_

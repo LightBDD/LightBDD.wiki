@@ -1,3 +1,5 @@
+Page version: [2.x](07-Execution-Time-Measurement) / **1.x**
+
 During scenario execution, **LightBDD** framework captures execution start time and duration of each scenario and step.
 
 Execution times are displayed on console during scenario execution:
@@ -56,4 +58,4 @@ The XML report is most precise, while times in HTML/Plain Text reports are short
 
 Please note that sum of step execution times is usually smaller than scenario execution time. It is because step execution time covers only step method execution, while scenario execution time includes framework overhead to run each step (preparation, parameterized steps argument evaluation, step result collection, etc.).
 
-_Continue reading: [8. FeatureFixture](08-Feature-Fixture)_
+_Continue reading: [8. FeatureFixture](08-Feature-Fixture-(v1.x))_
