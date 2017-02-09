@@ -6,6 +6,8 @@ Page version: **2.x** / [1.x](10-Test-Framework-Integrations-(v1.x))
 * .NET Standard 1.6
 
 ```c#
+[assembly: LightBddScope]
+
 [Description(
 @"In order to buy products
 As a customer
@@ -29,6 +31,9 @@ public partial class Basket_feature
 
 The NUnit [Test] attribute is replaced by [Scenario] attribute, which is required to run the LightBDD scenarios.
 
+The **LightBddScopeAttribute** is present and has to be used in test assembly in order to support LightBDD.
+It is possible to make a subclass of this attribute and use it instead, which would allow to customize LightBDD configuration.
+
 In addition to standard LightBDD behavior a following list of NUnit specific features/types are supported:
 
 * **DescriptionAttribute** - this attribute is recognized and have the same meaning like LightBDD **FeatureDescriptionAttribute**,
@@ -43,6 +48,15 @@ The **DefaultProgressNotifier** is used by default to report execution progress 
 * .NET Standard 1.6
 
 ```c#
+[TestClass]
+public class LightBddIntegration
+{
+    [AssemblyInitialize]
+    public static void Setup(TestContext testContext) { LightBddScope.Initialize(); }
+    [AssemblyCleanup]
+    public static void Cleanup() { LightBddScope.Cleanup(); }
+}
+
 [FeatureDescription(
 @"In order to buy products
 As a customer
@@ -67,6 +81,11 @@ public partial class Basket_feature
 
 The MsTest [TestMethod] attribute is replaced by [Scenario] attribute, which is required to run the LightBDD scenarios.
 
+The test assembly has to contain a class with:
+* an **[AssemblyInitialize]** annotated setup method has to be present and call **LightBddScope.Initialize()**,
+* an **[AssemblyCleanup]** annotated setup method has to be present and call **LightBddScope.Cleanup()**.
+The class initializing LightBDD scope can customize the configuration by passing configuration delegate to **LightBddScope.Initialize()** method.
+
 In addition to standard LightBDD behavior a following list of MsTest specific features/types are supported:
 
 * **TestCategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute**,
@@ -82,6 +101,8 @@ Please note that MsTest instantiates a new test instance for each test method. B
 * .NET Standard 1.6
 
 ```c#
+[assembly: LightBddScope]
+
 [FeatureDescription(
 @"In order to buy products
 As a customer
@@ -104,7 +125,12 @@ public partial class Basket_feature
 ```
 
 The XUnit [Fact]/[Theory] attributes are replaced by [Scenario] attribute, which is required to run the LightBDD scenarios.
+
+The **LightBddScopeAttribute** is present and has to be used in test assembly in order to support LightBDD.
+It is possible to make a subclass of this attribute and use it instead, which would allow to customize LightBDD configuration.
+
 The **StepExecution.Current.IgnoreScenario()** method is available and it behaves like Assert.Ignore()/Assert.Inconclusive() methods in other frameworks. It stops current test execution, marking it 'Skipped' in xUnit report and 'Ignored' in LightBDD.
+
 The **FeatureFixture** class uses **ParallelProgressNotifier** by default to report execution progress of scenarios and features.
 The **FeatureFixture** constructor requires **ITestOutputHelper** parameter to be provided in order to properly initialize progress notifiers.
 
