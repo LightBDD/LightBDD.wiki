@@ -1,4 +1,111 @@
 ### LightBDD Configuration
-The LightBDD configuration mechanism has been changed in version 2 of LightBDD.
+
+The LightBDD configuration mechanism has been changed in LightBDD 2.x to configuration in code.
+The concept of LightBDD scope has been introduced to explicitly control when LightBDD should initialize and cleanup, where:
+* LightBDD scope initialization has to happen before any tests being executed,
+* LightBDD scope cleanup has to happen after all tests being executed.
+
+The LightBDD configuration happens now during LightBDD scope initialization and `LightBddConfiguration` class is used in this process. 
+
+Due to the different nature of underlying test frameworks, the LightBDD scope defintion looks different, however in all cases it is possible to get access to `LightBddConfiguration` instance.
+
+The below examples shows how to configure LightBDD integrated with different runners.
+
+#### LightBDD.NUnit3 configuration
+
+```c#
+using LightBDD.Core.Configuration;
+using LightBDD.Example.AcceptanceTests.NUnit3;
+using LightBDD.Framework.Reporting.Configuration;
+using LightBDD.Framework.Reporting.Formatters;
+using LightBDD.NUnit3;
+
+[assembly: ConfiguredLightBddScope] // the configured scope is applied on assembly
+
+namespace LightBDD.Example.AcceptanceTests.NUnit3
+{
+    class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+    {
+        protected override void OnConfigure(LightBddConfiguration configuration)
+        {
+            // some example customization of report writers
+            configuration
+                .ReportWritersConfiguration()
+                .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
+        }
+    }
+}
+```
+
+#### LightBDD.XUnit2 configuration
+
+```c#
+using LightBDD.Core.Configuration;
+using LightBDD.Example.AcceptanceTests.XUnit2;
+using LightBDD.Framework.Reporting.Configuration;
+using LightBDD.Framework.Reporting.Formatters;
+using LightBDD.XUnit2;
+
+[assembly: ConfiguredLightBddScope] // the configured scope is applied on assembly
+
+namespace LightBDD.Example.AcceptanceTests.XUnit2
+{
+    class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+    {
+        protected override void OnConfigure(LightBddConfiguration configuration)
+        {
+            // some example customization of report writers
+            configuration
+                .ReportWritersConfiguration()
+                .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
+        }
+    }
+}
+```
+
+#### LightBDD.MsTest
+
+```c#
+using LightBDD.Core.Configuration;
+using LightBDD.Framework.Reporting.Configuration;
+using LightBDD.Framework.Reporting.Formatters;
+using LightBDD.MsTest;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace LightBDD.Example.AcceptanceTests.MsTest
+{
+    [TestClass] // please note that [TestClass] attribute is required here
+    public class LightBddIntegration
+    {
+        // the scope is initialized and cleaned-up explicitly by methods annotated with [AssemblyInitialize] / [AssemblyCleanup] attributes.
+        [AssemblyInitialize]
+        public static void Setup(TestContext testContext) { LightBddScope.Initialize(OnConfigure); }
+
+        [AssemblyCleanup]
+        public static void Cleanup() { LightBddScope.Cleanup(); }
+
+        private static void OnConfigure(LightBddConfiguration configuration)
+        {
+            // some example customization of report writers
+            configuration
+                .ReportWritersConfiguration()
+                .Clear()
+                .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
+        }
+    }
+}
+```
+
+### Configurable LightBDD features
+
+|Namespace|Extension method|Description|
+|---------|----------------|-----------|
+|LightBDD.Framework.Reporting.Configuration|ReportWritersConfiguration()|Allows to configure reports that will be generated after all tests (described in [6. Generating Reports](06-Generating-Reports)).|
+|LightBDD.Core.Configuration|CultureInfoProviderConfiguration()|Allows to configure culture that would be used to render feature/scenario/steps details.|
+|LightBDD.Core.Configuration|StepTypeConfiguration()|Allows to configure predefined step types and repeated step replacement (described in [3. Scenario Steps Definition](03-Scenario-Steps-Definition#Steps-auto-grouping)).|
+|LightBDD.Core.Configuration|ExecutionExtensionsConfiguration()|Allows to enable additional LightBDD extensions for scenario and step execution.|
+|LightBDD.Framework.Notification.Configuration|FeatureProgressNotifierConfiguration()|Allows to configure feature progress notification (described in [5. Test Progress Notification](05-Test-Progress-Notification)).|
+|LightBDD.Framework.Formatting.Configuration|NameFormatterConfiguration()|Allows to configure feature/scenario/step name formatting.|
+
 
 _Continue reading: [12. Migrating LightBDD Versions](12-Migrating-LightBDD-Versions)_
