@@ -1,27 +1,27 @@
-Page version: [2.x](09-Step-Comments) / **1.x**
+Page version: **2.x** / [1.x](Step-Comments-(v1.x))
 
-Since version 1.7.0 it is possible to comment currently executed step by using **StepExecution.Comment()** or **StepExecution.CommentFormat()** methods.
-The usage of mentioned methods is valid only in a scope of test step and thread executing scenario - in all other situations, an exception would be thrown.
+It is possible to comment currently executed step by using **StepExecution.Current.Comment()** method.
+The usage of mentioned method is valid only in a scope of test step, otherwise an exception will be thrown.
 
 ```c#
 private void Given_product_is_in_stock()
 {
 	var product = "product";
 	_stock.Add(product);
-	StepExecution.CommentFormat("Added '{0}' to the stock", product);
+	StepExecution.Current.Comment($"Added '{product}' to the stock");
 }
 
 private void When_customer_adds_it_to_the_basket()
 {
 	var product = "product";
-	StepExecution.CommentFormat("Transferring '{0}' to the basket", product);
+	StepExecution.Current.Comment($"Transferring '{product}' to the basket");
 	_transferResult = _stock.TransferToBasket(_basket, product);
 }
 ```
 
-It is possible to comment given step multiple times.
+It is possible to comment given step multiple times, however if empty or null comments will be ignored.
 
-All comments would be printed by **ConsoleProgressNotifier**:
+All comments would be recorded by **DefaultProgressNotifier**:
 ```
 SCENARIO: [Ticket-7] Successful addition
   STEP 1/5: GIVEN product is in stock...
@@ -40,6 +40,6 @@ SCENARIO: [Ticket-7] Successful addition
     Step 5: Product removal from stock is not implemented yet
 ```
 
-All comments would be also included in summary reports ([see example reports](https://github.com/Suremaker/LightBDD/wiki/06-Generating-Summary-File-(v1.x)#supported-summary-formatters)).
+All comments would be also included in the reports ([see example reports](https://github.com/Suremaker/LightBDD/wiki/Generating-Reports#supported-report-formatters)).
 
-_Continue reading: [10. Test framework integrations](10-Test-Framework-Integrations-(v1.x))_
+_Continue reading: [Test framework integrations](Test-Framework-Integrations)_

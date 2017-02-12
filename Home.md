@@ -3,7 +3,7 @@
 **Installing LightBDD**
 
 The easiest way to install LightBDD is to use NuGet Package Manager and select LightBDD version that fit best to the underlying testing framework.
-Currently, LightBDD supports integration with [NUnit 2x/3x](http://www.nunit.org/), [MbUnit](https://code.google.com/p/mb-unit/), [MsTest](http://msdn.microsoft.com/en-us/library/ms243147) and [xUnit](http://xunit.github.io/).
+Currently, LightBDD supports integration with [NUnit 3.x](http://www.nunit.org/), [MbUnit](https://code.google.com/p/mb-unit/), [MsTest](http://msdn.microsoft.com/en-us/library/ms243147) and [xUnit 2.x](http://xunit.github.io/).
 
 ![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/installing_lbdd.gif)
 
@@ -12,7 +12,7 @@ Currently, LightBDD supports integration with [NUnit 2x/3x](http://www.nunit.org
 It is very easy to adapt existing tests written in pure NUnit / MbUnit / MsTest / XUnit frameworks to LightBDD format.
 Whole convertion process could be divided into following steps:
 * refactoring existing test body into small methods representing Given-When-Then steps,
-* changing test class to derive from FeatureFixture (it is the easiest way to get Runner, see [8. FeatureFixture](08-Feature-Fixture) for details),
+* changing test class to derive from FeatureFixture (it is the easiest way to get Runner, see [Feature Fixture](Feature-Fixture) section for details),
 * wrapping Given-When-Then steps with Runner.RunScenario(),
 * adding optional Label and FeatureDetails attributes to enrich execution summary.
 
@@ -38,4 +38,4 @@ By default, all LightBDD scenarios are captured during execution and presented i
 
 ![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/generating_reports.gif)
 
-_Continue reading: [1. Quick Start](01-Quick-Start)_
+_Continue reading: [Quick Start](Quick-Start)_

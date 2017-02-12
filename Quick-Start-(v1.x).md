@@ -1,4 +1,4 @@
-Page version: [2.x](01-Quick-Start) / **1.x**
+Page version: [2.x](Quick-Start) / **1.x**
 
 The acceptance tests written with **LightBDD** are represented by partial feature class, split between two files:
 * acceptance tests definition part containing easy to read scenarios,
@@ -36,7 +36,7 @@ public partial class Login_feature //feature name
 The second part contains:
 * implementation of all step methods
 * set up / tear down methods
-* inheritance of *FeatureFixture* base class (it is strongly recommended, however it is possible also to not have it - please see [8. Feature Fixture](08-Feature-Fixture-(v1.x)) section).
+* inheritance of *FeatureFixture* base class (it is strongly recommended, however it is possible also to not have it - please see [Feature Fixture](Feature-Fixture-(v1.x)) section).
 
 ```c#
 public partial class Login_feature : FeatureFixture
@@ -68,7 +68,7 @@ public partial class Login_feature : FeatureFixture
 Please note that the project contains set of templates that can be used with Visual Studio to create Feature tests.
 Please check [Templates](https://github.com/Suremaker/LightBDD/tree/1.x/Templates) folder for details how to install them.
 
-Please also note that **LightBDD** supports various step method signatures, which are described in [3. Scenario Steps Definition](03-Scenario-Steps-Definition-(v1.x)) section.
+Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition-(v1.x)) section.
 
 ### Test running:
 **LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / [MbUnit](https://code.google.com/p/mb-unit/) / [MsTest](http://msdn.microsoft.com/en-us/library/ms243147) / [xUnit](http://xunit.github.io/)), so the tests can be run in the same way as regular unit tests.
@@ -125,4 +125,4 @@ I want to login into system</Description>
 ```
 Please note that while creating *FeaturesSummary.xml* is default behavior, it can be customized in **app.config** file or in code to generate other types of reports like HTML ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.html)) - please see [6. Generating Summary File](06-Generating-Summary-File-(v1.x)) section for details.
 
-_Continue reading: [2. Tests structure and conventions](02-Tests-structure-and-conventions-(v1.x))_
+_Continue reading: [Tests structure and conventions](Tests-structure-and-conventions-(v1.x))_

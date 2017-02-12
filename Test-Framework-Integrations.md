@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](10-Test-Framework-Integrations-(v1.x))
+Page version: **2.x** / [1.x](Test-Framework-Integrations-(v1.x))
 
 ### LightBDD.NUnit3
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 3.x on:
@@ -134,4 +134,4 @@ The **StepExecution.Current.IgnoreScenario()** method is available and it behave
 The **FeatureFixture** class uses **ParallelProgressNotifier** by default to report execution progress of scenarios and features.
 The **FeatureFixture** constructor requires **ITestOutputHelper** parameter to be provided in order to properly initialize progress notifiers.
 
-_Continue reading: [11. LightBDD Configuration](11-LightBDD-Configuration)_
+_Continue reading: [LightBDD Configuration](11-LightBDD-Configuration)_

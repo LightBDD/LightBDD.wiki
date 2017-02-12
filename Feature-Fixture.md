@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](08-Feature-Fixture-(v1.x))
+Page version: **2.x** / [1.x](Feature-Fixture-(v1.x))
 
 The **FeatureFixture** class is a recommended class to be used for feature tests.
 
@@ -16,4 +16,4 @@ In order to do that, please check **FeatureFixture** implementation for specific
 
 Please note that it is possible to install class templates and project templates from [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/99be2036-a6b3-462c-9111-3ca31a317da2).
 
-_Continue reading: [9. Step Comments](09-Step-Comments)_
+_Continue reading: [Step Comments](Step-Comments)_

@@ -1,4 +1,4 @@
-Page version: [2.x](04-Formatting-Parameterized-Steps) / **1.x**
+Page version: [2.x](Formatting-Parameterized-Steps) / **1.x**
 
 ### Formatting rules for parameterized steps
 
@@ -108,4 +108,4 @@ would produce output like:
 Step 3/4: AND The product "table" is "out of stock"
 ```
 
-_Continue reading: [5. Test Progress Notification](05-Test-Progress-Notification-(v1.x))_
+_Continue reading: [Test Progress Notification](Test-Progress-Notification-(v1.x))_

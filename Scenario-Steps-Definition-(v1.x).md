@@ -1,4 +1,4 @@
-Page version: [2.x](03-Scenario-Steps-Definition) / **1.x**
+Page version: [2.x](Scenario-Steps-Definition) / **1.x**
 
 ### Supported step definitions
 
@@ -86,7 +86,7 @@ Scenario steps are defined as an array of single parameter lambda expressions, w
 
 Please note that step type separation allows to use the same step method as different step types in different scenarios, which is not possible in simplified syntax.
 
-Rules for formatting parameterized step name are described in [4. Formatting Parameterized Steps](04-Formatting-Parameterized-Steps-(v1.x)) section.
+Rules for formatting parameterized step name are described in [Formatting Parameterized Steps](Formatting-Parameterized-Steps-(v1.x)) section.
 
 ### Extended step syntax for steps with shared context
 
@@ -224,4 +224,4 @@ Finally, it is possible to specify multi-word step types and replacement, howeve
 <stepTypes predefined="given,when,then,setup" repeatedStepReplacement="and also"/>
 ```
 
-_Continue reading: [4. Formatting Parameterized Steps](04-Formatting-Parameterized-Steps-(v1.x))_
+_Continue reading: [Formatting Parameterized Steps](Formatting-Parameterized-Steps-(v1.x))_

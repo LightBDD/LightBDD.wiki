@@ -1,4 +1,4 @@
-Page version: [2.x](02-Tests-Structure-and-Conventions) / **1.x**
+Page version: [2.x](Tests-Structure-and-Conventions) / **1.x**
 
 ### Test classes structure
 
@@ -97,4 +97,4 @@ The **naming convention** for all names used by **LightBDD** is that the `_` cha
 
 It is suggested to use partial classes and private step methods over other ways of separating test definition and it's implementation, because it simplifies tests maintenance in future. If after requirements change some of steps become not used any more, VisualStudio (or Resharper) will help developers with keeping test code clean, by indicating unused methods.
 
-_Continue reading: [3. Scenario Steps Definition](03-Scenario-Steps-Definition-(v1.x))_
+_Continue reading: [Scenario Steps Definition](Scenario-Steps-Definition-(v1.x))_

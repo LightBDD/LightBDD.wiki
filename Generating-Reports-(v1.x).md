@@ -1,4 +1,4 @@
-Page version: [2.x](06-Generating-Reports) / **1.x**
+Page version: [2.x](Generating-Reports) / **1.x**
 
 ### Default XML summary generation
 
@@ -129,4 +129,4 @@ The example configuration using **FormattableSummaryFileWriter** looks like that
 
 To see example usage of that feature, please take a look at [LightBDD.AcceptanceTests app.config](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.AcceptanceTests/App.config) file.
 
-_Continue reading: [7. Execution Time Measurement](07-Execution-Time-Measurement-(v1.x))_
+_Continue reading: [Execution Time Measurement](Execution-Time-Measurement-(v1.x))_

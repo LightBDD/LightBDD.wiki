@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](06-Generating-Summary-File-(v1.x))
+Page version: **2.x** / [1.x](Generating-Reports-(v1.x))
 
 ### Default report generation
 
@@ -50,7 +50,7 @@ I want to add products to basket</Description>
 ### Report generation configuration
 
 It is possible to alter default behavior and customize format and location of the reports or even use own reporting mechanism.
-The LightBDD configuration mechanism is described in section [11 LightBDD Configuration](11-LightBDD-Configuration).
+The LightBDD configuration mechanism is described in [LightBDD Configuration](LightBDD-Configuration) section.
 It is possible to customize report generation with following code:
 
 ```c#
@@ -95,4 +95,4 @@ Please note that it is possible to configure more parameter types by using **Rep
 
 The example usage of that feature is presented [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/ConfiguredLightBddScope.cs).
 
-_Continue reading: [7. Execution Time Measurement](07-Execution-Time-Measurement)_
+_Continue reading: [Execution Time Measurement](Execution-Time-Measurement)_

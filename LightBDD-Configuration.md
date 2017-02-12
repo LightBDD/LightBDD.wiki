@@ -100,12 +100,12 @@ namespace LightBDD.Example.AcceptanceTests.MsTest
 
 |Namespace|Extension method|Description|
 |---------|----------------|-----------|
-|LightBDD.Framework.Reporting.Configuration|ReportWritersConfiguration()|Allows to configure reports that will be generated after all tests (described in [6. Generating Reports](06-Generating-Reports)).|
+|LightBDD.Framework.Reporting.Configuration|ReportWritersConfiguration()|Allows to configure reports that will be generated after all tests (described in [Generating Reports](Generating-Reports)).|
 |LightBDD.Core.Configuration|CultureInfoProviderConfiguration()|Allows to configure culture that would be used to render feature/scenario/steps details.|
-|LightBDD.Core.Configuration|StepTypeConfiguration()|Allows to configure predefined step types and repeated step replacement (described in [3. Scenario Steps Definition](03-Scenario-Steps-Definition#Steps-auto-grouping)).|
+|LightBDD.Core.Configuration|StepTypeConfiguration()|Allows to configure predefined step types and repeated step replacement (described in [Scenario Steps Definition](Scenario-Steps-Definition#Steps-auto-grouping)).|
 |LightBDD.Core.Configuration|ExecutionExtensionsConfiguration()|Allows to enable additional LightBDD extensions for scenario and step execution.|
-|LightBDD.Framework.Notification.Configuration|FeatureProgressNotifierConfiguration()|Allows to configure feature progress notification (described in [5. Test Progress Notification](05-Test-Progress-Notification)).|
+|LightBDD.Framework.Notification.Configuration|FeatureProgressNotifierConfiguration()|Allows to configure feature progress notification (described in [Test Progress Notification](Test-Progress-Notification)).|
 |LightBDD.Framework.Formatting.Configuration|NameFormatterConfiguration()|Allows to configure feature/scenario/step name formatting.|
 
 
-_Continue reading: [12. Migrating LightBDD Versions](12-Migrating-LightBDD-Versions)_
+_Continue reading: [Migrating LightBDD Versions](Migrating-LightBDD-Versions)_

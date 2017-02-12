@@ -1,4 +1,4 @@
-Page version: [2.x](08-Feature-Fixture) / **1.x**
+Page version: [2.x](Feature-Fixture) / **1.x**
 
 The **[FeatureFixture](https://github.com/Suremaker/LightBDD/blob/master/LightBDD.NUnit/FeatureFixture.cs)** class is a recommended class to be used for feature tests.
 
@@ -17,4 +17,4 @@ In order to do that, please use **LightBDD: Standalone Feature Test Class** temp
 
 Please note that all the test class templates and template projects can be installed via [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/99be2036-a6b3-462c-9111-3ca31a317da2) as well (currently there is support for Visual Studio 2013 only).
 
-_Continue reading: [9. Step Comments](09-Step-Comments-(v1.x))_
+_Continue reading: [Step Comments](Step-Comments-(v1.x))_
