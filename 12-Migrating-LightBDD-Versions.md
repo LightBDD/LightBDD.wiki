@@ -137,7 +137,7 @@ using MyNamespace;
 [assembly: ConfiguredLightBddScope]
 namespace MyNamespace
 {
-    class ConfiguredLightBddScope : LightBddScopeAttribute
+    class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
     {
         protected override void OnConfigure(LightBddConfiguration configuration)
         {
@@ -168,7 +168,7 @@ using MyNamespace;
 [assembly: ConfiguredLightBddScope]
 namespace MyNamespace
 {
-    public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+    class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
     {
         protected override void OnConfigure(LightBddConfiguration configuration)
         {
