@@ -4,8 +4,8 @@ The **[FeatureFixture](https://github.com/Suremaker/LightBDD/blob/master/LightBD
 
 Its implementation is slightly different in different integration projects (depending on test framework nature), but in general it's responsibility is to:
 * provide **BDDRunner** instance, that would be used to run scenarios,
-* provide **CreateProgressNotifier()** virtual method, that can be overriden in order to redefine progress notifier instance used by runner,
-* collect runner results and passe them to **FeatureCoordinator**,
+* provide **CreateProgressNotifier()** virtual method, that can be overridden in order to redefine progress notifier instance used by runner,
+* collect runner results and pass them to **FeatureCoordinator**,
 
 It is possible to write tests without usage of this class.
 In order to do that, please use **LightBDD: Standalone Feature Test Class** template to create tests without it (located in [Item Templates folder](https://github.com/Suremaker/LightBDD/tree/master/Templates/ItemTemplates)), or check one of specific implementations:

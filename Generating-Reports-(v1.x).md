@@ -86,7 +86,7 @@ Finally it is possible to implement custom feature aggregator, that would collec
 
 ### Summary generation and NUnit3 Resharper runner
 
-The Resharper NUnit3 runner is currently not honouring working directory, so if the relative paths are used and tests are being run from Visual Studio, all the FeatureSummary files will appear in `\AppData\Local\JetBrains\Installations\ReSharperPlatformVsXX_XXX\` folders.
+The Resharper NUnit3 runner is currently not honoring working directory, so if the relative paths are used and tests are being run from Visual Studio, all the FeatureSummary files will appear in `\AppData\Local\JetBrains\Installations\ReSharperPlatformVsXX_XXX\` folders.
 
 To eliminate this issue, since *LightBDD 1.7.1* an additional path format is supported, where all the paths starting from tilde `~` will be resolved to `AppDomain.Current.BaseDirectory` making summary files being created in bin folder like before.
 

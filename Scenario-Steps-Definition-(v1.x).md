@@ -12,7 +12,7 @@ Depending on needs, it is possible to use:
 with:
 
 * **standard step methods** that shares state via test class members,
-* **contextful step methods** that shares state via dedicated context object, which allows to run scenarios in parallel.
+* **contextual step methods** that shares state via dedicated context object, which allows to run scenarios in parallel.
 
 ### Simplified step syntax
 

@@ -7,7 +7,7 @@ The concept of LightBDD scope has been introduced to explicitly control when Lig
 
 The LightBDD configuration happens now during LightBDD scope initialization and `LightBddConfiguration` class is used in this process. 
 
-Due to the different nature of underlying test frameworks, the LightBDD scope defintion looks different, however in all cases it is possible to get access to `LightBddConfiguration` instance.
+Due to the different nature of underlying test frameworks, the LightBDD scope definition looks different, however in all cases it is possible to get access to `LightBddConfiguration` instance.
 
 The below examples shows how to configure LightBDD integrated with different runners.
 

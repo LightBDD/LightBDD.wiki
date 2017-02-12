@@ -97,7 +97,7 @@ The following code samples show how to add LightBDD scope to the tests projects:
   }
   ```
 
-Please note that in 1.x series it was necesarry to add either `[assembly: Debuggable(true, true)]` to the assembly or `[MethodImpl(MethodImplOptions.NoInlining)]` to the test method to properly display the scenario names in Release mode.
+Please note that in 1.x series it was necessary to add either `[assembly: Debuggable(true, true)]` to the assembly or `[MethodImpl(MethodImplOptions.NoInlining)]` to the test method to properly display the scenario names in Release mode.
 In 2.x series such limitation no longer exists and such attributes can be removed.
   
 #### Migrating configuration
@@ -254,7 +254,7 @@ The following table presents the comparison between 1.x and 2.x runner methods.
 |basic|`RunScenario(Given_...,When_...)`|`RunScenario(Given_...,When_...)`|no changes|
 |extended|`RunScenario(_ => Given_...("text"), _ => When_...())`|`RunScenario(_ => Given_...("text"), _ => When_...())`|no changes|
 |extended|`RunScenario(given => ...(), when => ...())`|`RunScenario(given => ...(), when => ...())`|no changes|
-|contextful|`RunScenario<...>(...)`|`WithContext<...>().RunScenario(...)`|see next section for more details|
+|contextual|`RunScenario<...>(...)`|`WithContext<...>().RunScenario(...)`|see next section for more details|
 |fluent|`NewScenario()`|not present|this method has been removed and one of the methods above should be used instead, or custom scenario format should be created|
 |explicit|`RunScenario("name", "label")`|not present|those methods have been removed as they were too low-level (the test metadata should be detected by the runner) - if really needed, the custom scenario format should be created|
 |properties|`ProgressNotifier`/`Result`|not present|those properties have been removed as they were not meant to be used by end-users|

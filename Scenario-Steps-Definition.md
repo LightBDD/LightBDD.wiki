@@ -5,7 +5,7 @@ Page version: **2.x** / [1.x](Scenario-Steps-Definition-(v1.x))
 **LightBDD** offers various ways to define scenario steps as well as support various step definitions in order to best balance scenario clarity with development needs.
 
 All currently supported step definitions can be found by using one or more namespaces from **LightBDD.Framework.Scenarios** namespace.
-When choosen namespace will be used a new extension methods will become available for the **Runner** property.
+When chosen namespace will be used a new extension methods will become available for the **Runner** property.
 
 ### Basic scenarios
 
@@ -32,7 +32,7 @@ Scenario steps are defined as an array of delegates to step methods, where each 
 * is returning void,
 * is parameterless,
 * cannot be a lambda expression nor anonymous method (while this constraint would not be enforced, when violated, the step name would be incorrectly determined),
-* does not support contextful scenarios.
+* does not support contextual scenarios.
 
 The example of basic scenarios can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Login_feature.cs).
 
@@ -42,7 +42,7 @@ Namespace: **LightBDD.Framework.Scenarios.Extended**
 
 Extended scenarios offers more flexibility than basic equivalents:
 * they support parameterized steps,
-* they support contextful scenarios.
+* they support contextual scenarios.
 
 ```c#
 Runner.RunScenario(
@@ -213,7 +213,7 @@ as here, user has ability to specify step type explicitly.
 
 Finally, it is possible to configure auto-grouping behavior on LightBDD initialization.
 The LightBDD configuration mechanism is described in section [LightBDD Configuration](LightBDD-Configuration).
-It is possible to customize auto-grouping behaviour with following code:
+It is possible to customize auto-grouping behavior with following code:
 
 ```c#
 configuration.StepTypeConfiguration()

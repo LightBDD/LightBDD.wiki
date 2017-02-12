@@ -88,7 +88,7 @@ Name | Type | Description
 -----|------|------------
 CurrentDateTimeUtc|DateTime|equivalent to DateTime.UtcNow 
 CurrentDateTime|DateTime|equivalent to DateTime.Now 
-TestDateTimeUtc|DateTime|utc date/time when test execution started 
+TestDateTimeUtc|DateTime|UTC date/time when test execution started 
 TestDateTime|DateTime|local date/time when test execution started 
 
 Please note that it is possible to configure more parameter types by using **ReportFileWriter** constructor allowing to specify **ReportPathFormatter**.
