@@ -255,11 +255,11 @@ The following table presents the comparison between 1.x and 2.x runner methods.
 |extended|`RunScenario(_ => Given_...("text"), _ => When_...())`|`RunScenario(_ => Given_...("text"), _ => When_...())`|no changes|
 |extended|`RunScenario(given => ...(), when => ...())`|`RunScenario(given => ...(), when => ...())`|no changes|
 |contextful|`RunScenario<...>(...)`|`WithContext<...>().RunScenario(...)`|see next section for more details|
-|fluent|`NewScenario()`|not present|this method has been removed and one of the methods above should be used instead, or custom dialect should be created|
-|explicit|`RunScenario("name", "label")`|not present|those methods have been removed as they were too low-level (the test metadata should be detected by the runner) - if really needed, the custom dialect should be created|
+|fluent|`NewScenario()`|not present|this method has been removed and one of the methods above should be used instead, or custom scenario format should be created|
+|explicit|`RunScenario("name", "label")`|not present|those methods have been removed as they were too low-level (the test metadata should be detected by the runner) - if really needed, the custom scenario format should be created|
 |properties|`ProgressNotifier`/`Result`|not present|those properties have been removed as they were not meant to be used by end-users|
 
-Please note that it is possible to implement custom dialects if needed and use `Integrate()` extension method on the runner to access more low-level methods ([the basic scenarios dialect](https://github.com/Suremaker/LightBDD/blob/master/src/LightBDD.Framework/Scenarios/Basic/BasicScenarioExtensions.cs) is a good example how it works).
+Please note that it is possible to implement custom scenario formats if needed and use `Integrate()` extension method on the runner to access more low-level methods ([the basic scenario format](https://github.com/Suremaker/LightBDD/blob/master/src/LightBDD.Framework/Scenarios/Basic/BasicScenarioExtensions.cs) is a good example how it works).
 Please also feel free to contact if it would be beneficial to include the new extensions in LightBDD packages.
 
 #### Migrating contextual scenario tests
