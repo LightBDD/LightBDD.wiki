@@ -11,7 +11,8 @@ The following table describes package changes between LightBDD versions with det
 |--------|-------------|--------------|--------------|--------------|
 |LightBDD.NUnit3|LightBDD integration with NUnit 3|1.7.3|2.0.0|nuget update|
 |LightBDD.NUnit|LightBDD integration with NUnit 2|1.7.3|deprecated|NUnit 2 is no longer supported|
-|LightBDD.MsTest|LightBDD integration with MsTest|1.7.3|2.0.0|nuget update|
+|LightBDD.MsTest|LightBDD integration with MsTest|1.7.3|deprecated|MsTest is no longer supported and should be replaced with MsTest2|
+|LightBDD.MsTest2|LightBDD integration with MsTest2|n/a|2.0.0|a new integration|
 |LightBDD.XUnit|LightBDD integration with XUnit 2|1.7.3|deprecated|version 1.7.3 adds dependency on LightBDD.XUnit2 which is successor|
 |LightBDD.XUnit2|LightBDD integration with XUnit 2|1.7.3|2.0.0|nuget update|
 |LightBDD.MbUnit|LightBDD integration with MbUnit|1.7.3|deprecated|MbUnit is no longer supported|
@@ -53,7 +54,7 @@ Below, there is a list of namespaces with corresponding features used to describ
   * `FeatureFixtureAttribute`
   * `LightBddScopeAttribute`
   * `ScenarioAttribute`
-* `LightBDD.MsTest`
+* `LightBDD.MsTest2`
   * `FeatureFixture`
   * `FeatureFixtureAttribute`
   * `LightBddScope`
@@ -84,7 +85,7 @@ The following code samples show how to add LightBDD scope to the tests projects:
   ```c#
   [assembly: LightBddScope]
   ```
-* LightBDD.MsTest
+* LightBDD.MsTest2
 
   ```c#
   [TestClass]
@@ -188,12 +189,12 @@ namespace MyNamespace
 }
 ```
 
-The LightBDD 2.x equivalent (LightBDD.MsTest):
+The LightBDD 2.x equivalent (LightBDD.MsTest2):
 ```c#
 using LightBDD.Core.Configuration;
 using LightBDD.Framework.Reporting.Configuration;
 using LightBDD.Framework.Reporting.Formatters;
-using LightBDD.MsTest;
+using LightBDD.MsTest2;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace MyNamespace

@@ -42,8 +42,8 @@ In addition to standard LightBDD behavior a following list of NUnit specific fea
 
 The **DefaultProgressNotifier** is used by default to report execution progress for scenarios, while feature progress is not reported.
 
-### LightBDD.MsTest
-**LightBDD** supports [MsTest](http://msdn.microsoft.com/en-us/library/ms243147) ([MSTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework) package) on:
+### LightBDD.MsTest2
+**LightBDD** supports [MSTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework) on:
 * .NET Framework 4.6 
 * .NET Standard 1.6
 

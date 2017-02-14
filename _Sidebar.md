@@ -10,6 +10,6 @@
 * [[Test Framework Integrations]]
   * [NUnit 3](Test-Framework-Integrations#LightBDD.NUnit3)
   * [XUnit 2](Test-Framework-Integrations#LightBDD.XUnit2)
-  * [MsTest](Test-Framework-Integrations#LightBDD.MsTest)
+  * [MsTest 2](Test-Framework-Integrations#LightBDD.MsTest2)
 * [[LightBDD Configuration]]
 * [[Migrating LightBDD Versions]]
