@@ -72,7 +72,7 @@ Please check [Templates](https://github.com/Suremaker/LightBDD/tree/master/templ
 Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition) section.
 
 ### Test running:
-**LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / ~~[MbUnit](https://code.google.com/p/mb-unit/)~~ / [MsTest2](https://www.nuget.org/packages/MSTest.TestFramework/) / [xUnit](http://xunit.github.io/)), so the tests can be run in the same way as regular unit tests.
+**LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / ~~[MbUnit](https://code.google.com/p/mb-unit/)~~ / [MsTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework/) / [xUnit](http://xunit.github.io/)), so the tests can be run in the same way as regular unit tests.
 
 During run, the test progress will be printed on console, like:
 ```
