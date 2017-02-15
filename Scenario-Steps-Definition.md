@@ -171,8 +171,8 @@ The example of contextual scenarios can be found [here](https://github.com/Surem
 ### Steps auto-grouping
 
 The step type (`given`, `when`, `then`, `setup`) is automatically detected for steps written in:
-* [Basic Scenarios](#Basic-scenarios), or 
-* [Extended Scenarios](#Extended-scenarios) in ```_ => Given_...()``` form.
+* [Basic Scenarios](#basic-scenarios), or 
+* [Extended Scenarios](#extended-scenarios) in ```_ => Given_...()``` form.
 
 It means that scenarios displayed during execution or presented in report files would be presented in consistent manner.
 If consecutive steps have the same step type, all but first step would be renamed to start with **AND**.
