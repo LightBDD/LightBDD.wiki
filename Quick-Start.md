@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Quick-Start-(v1.0))
+Page version: **2.x** / [1.x](Quick-Start-(v1.x))
 
 The acceptance tests written with **LightBDD** are represented by partial feature class, split between two files:
 * acceptance tests definition part containing easy to read scenarios,
