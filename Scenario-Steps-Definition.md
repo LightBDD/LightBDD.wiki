@@ -92,7 +92,7 @@ Because of higher method clarity and [Steps auto-grouping](#steps-auto-grouping)
 
 The rules for formatting parameterized step name are described in [Formatting Parameterized Steps](Formatting-Parameterized-Steps) section.
 
-The example of basic scenarios can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Invoice_feature.cs).
+The example of extended, parameterized scenario can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Invoice_feature.cs).
 
 ### Contextual scenarios
 
