@@ -88,7 +88,7 @@ The step type can be determined here in two ways:
 * from a lambda parameter `given => ...` which gives more control of defining step type, but leaves the methods with less clear names,
 * from the method name `_ => Given_...` which gives a bit less control of the step type, but makes methods very clear. 
 
-Because of higher method clarity and [Steps auto-grouping](#Steps-auto-grouping) feature, the latter approach is suggested to use.
+Because of higher method clarity and [Steps auto-grouping](#steps-auto-grouping) feature, the latter approach is suggested to use.
 
 The rules for formatting parameterized step name are described in [Formatting Parameterized Steps](Formatting-Parameterized-Steps) section.
 
@@ -161,7 +161,7 @@ public class SpeditionContext
 }
 ```
 
-Scenario steps are defined in the same way as for regular [Extended scenarios](#Extended-scenarios) and have the same constraints, except that:
+Scenario steps are defined in the same way as for regular [Extended scenarios](#extended-scenarios) and have the same constraints, except that:
 * lambda expression parameter represents also the instance of scenario context,
 * called step methods should be declared in context type (while it is more OO way and it is recommended, it is not enforced though),
 * context is instantiated before scenario execution and passed to each lambda delegate (it is shared with all steps of this scenario).
