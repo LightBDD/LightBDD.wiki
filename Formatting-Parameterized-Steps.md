@@ -21,7 +21,7 @@ private void Given_product_is_available_in_product_storage(string product)
 
 The step name is formed from step type, step method name and values of passed parameters, where:
 * step type is capitalized and put at the beginning,
-* step method name is formatted according to standard rules (see [2. Tests Structure and Conventions](02-Tests-structure-and-conventions))
+* step method name is formatted according to standard rules (see [Tests Structure and Conventions](Tests-structure-and-conventions))
 * parameter values are converted to string and inserted in quotes into text, according to rules described below.
 
 Rules for placing parameter values in step name bases on parameter name and are as follows (first matching rule would be used):
