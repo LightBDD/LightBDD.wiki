@@ -123,6 +123,6 @@ I want to login into system</Description>
   </Feature>
 </TestResults>
 ```
-Please note that while creating *FeaturesSummary.xml* is default behavior, it can be customized in **app.config** file or in code to generate other types of reports like HTML ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.html)) - please see [6. Generating Summary File](06-Generating-Summary-File-(v1.x)) section for details.
+Please note that while creating *FeaturesSummary.xml* is default behavior, it can be customized in **app.config** file or in code to generate other types of reports like HTML ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.html)) - please see [Generating Reports](Generating-Reports-(v1.x)) section for details.
 
 _Continue reading: [Tests structure and conventions](Tests-structure-and-conventions-(v1.x))_
