@@ -106,9 +106,9 @@ Sometimes, it is required however to execute the scenarios with an additional co
 Assuming that we have `MyContext` class, to make scenario running with an instance of this context, one of following method has to be used:
 
 ```c#
-Runner.WithContext<MyContext>().RunScenario(...
-Runner.WithContext(myContext).RunScenario(...
-Runner.WithContext(() = > new MyContext("abc")).RunScenario(...
+Runner.WithContext<MyContext>().RunScenario(...);
+Runner.WithContext(myContext).RunScenario(...);
+Runner.WithContext(() = > new MyContext("abc")).RunScenario(...);
 ```
 
 Please note that instances of the context will be created just before scenario execution, if LightBDD controls the creation of the context.
