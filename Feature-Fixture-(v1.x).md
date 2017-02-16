@@ -8,7 +8,7 @@ Its implementation is slightly different in different integration projects (depe
 * collect runner results and pass them to **FeatureCoordinator**,
 
 It is possible to write tests without usage of this class.
-In order to do that, please use **LightBDD: Standalone Feature Test Class** template to create tests without it (located in [Item Templates folder](https://github.com/Suremaker/LightBDD/tree/master/Templates/ItemTemplates)), or check one of specific implementations:
+In order to do that, please use **LightBDD: Standalone Feature Test Class** template to create tests without it (located in [Item Templates folder](https://github.com/Suremaker/LightBDD/tree/1.x/Templates/ItemTemplates)), or check one of specific implementations:
 * [LightBDD.NUnit/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.NUnit/FeatureFixture.cs),
 * [LightBDD.NUnit3/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.NUnit3/FeatureFixture.cs),
 * [LightBDD.MbUnit/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.MbUnit/FeatureFixture.cs),
