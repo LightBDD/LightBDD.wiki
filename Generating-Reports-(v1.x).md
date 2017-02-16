@@ -78,7 +78,7 @@ It is possible to browse corresponding example projects to see how summary files
 * [LightBDD.Example.AcceptanceTests.NUnit](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.NUnit)
 * [LightBDD.Example.AcceptanceTests.MbUnit](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.MbUnit)
 * [LightBDD.Example.AcceptanceTests.MsTest](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.MsTest)
-* [LightBDD.Example.AcceptanceTests.XUnit](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.XUnit)
+* [LightBDD.Example.AcceptanceTests.XUnit2](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.XUnit2)
 
 ### Programmatic customization of summary generation 
 
