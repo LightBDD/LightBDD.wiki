@@ -134,4 +134,4 @@ The **StepExecution.Current.IgnoreScenario()** method is available and it behave
 The **FeatureFixture** class uses **ParallelProgressNotifier** by default to report execution progress of scenarios and features.
 The **FeatureFixture** constructor requires **ITestOutputHelper** parameter to be provided in order to properly initialize progress notifiers.
 
-_Continue reading: [LightBDD Configuration](11-LightBDD-Configuration)_
+_Continue reading: [LightBDD Configuration](LightBDD-Configuration)_
