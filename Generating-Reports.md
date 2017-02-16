@@ -93,6 +93,6 @@ TestDateTime|DateTime|local date/time when test execution started
 
 Please note that it is possible to configure more parameter types by using **ReportFileWriter** constructor allowing to specify **ReportPathFormatter**.
 
-The example usage of that feature is presented [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/ConfiguredLightBddScope.cs).
+The example usage of that feature is presented [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/ConfiguredLightBddScopeAttribute.cs).
 
 _Continue reading: [Execution Time Measurement](Execution-Time-Measurement)_
