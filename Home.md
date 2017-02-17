@@ -1,41 +1,5 @@
-### Introduction
+### LightBDD documentation page
 
-**Installing LightBDD**
+To read LightBDD 2.x documentation please continue reading here: [Quick Start](../Quick-Start)
 
-The easiest way to install LightBDD is to use NuGet Package Manager and select LightBDD version that fit best to the underlying testing framework.
-Currently, LightBDD supports integration with [NUnit 3.x](http://www.nunit.org/), [MsTest2](https://www.nuget.org/packages/MSTest.TestFramework/) and [xUnit 2.x](http://xunit.github.io/).
-
-![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/installing_lbdd.gif)
-
-**Converting existing tests to LightBDD**
-
-It is very easy to adapt existing tests written in pure NUnit / MsTest / XUnit frameworks to LightBDD format.
-Whole conversion process could be divided into following steps:
-* refactoring existing test body into small methods representing Given-When-Then steps,
-* changing test class to derive from FeatureFixture (it is the easiest way to get Runner, see [Feature Fixture](Feature-Fixture) section for details),
-* wrapping Given-When-Then steps with Runner.RunScenario(),
-* adding optional Label and FeatureDetails attributes to enrich execution summary.
-
-![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/converting_to_lbdd.gif)
-
-**Tracking test execution**
-
-LightBDD framework gives test execution tracking feature for free. When scenarios are executed, their current progress is displayed on console, including information about currently executed step as well as it's status and execution time after step finish. 
-Continuous Integration software usually captures and displays output from test runners, which means that scenario execution can be tracked from CI as well - it is very handy feature for longer scenarios.
-
-![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/running_tests.gif)
-
-**Extending tests**
-
-LightBDD integrates seamlessly with underlying testing framework and .NET, which means that work experience with existing tests is the same like work experience with standard test methods - LightBDD scenarios could be easily extended or refactored with full IDE support.
-
-![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/extending_tests.gif)
-
-**Generating FeatureSummary reports**
-
-Feature summary files generation is another feature that is available out of box.
-By default, all LightBDD scenarios are captured during execution and presented in *FeatureSummary.xml* file that is located in test assembly *bin* folder. However, it is very easy to customize this behavior and add different types of summary files, like plain text or HTML reports - please see [6. Generating Summary File](06-Generating-Summary-File) for details.
-
-![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/generating_reports.gif)
-
-_Continue reading: [Quick Start](Quick-Start)_
+To read LightBDD 1.x documentation please continue reading here: [Quick Start (v1.x)](../Quick-Start-(v1.x))
