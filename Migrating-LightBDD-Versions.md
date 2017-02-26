@@ -10,15 +10,16 @@ The following table describes package changes between LightBDD versions with det
 |Package | Description | LightBDD 1.x | LightBDD 2.x | Update notes|
 |--------|-------------|--------------|--------------|--------------|
 |LightBDD.NUnit3|LightBDD integration with NUnit 3|1.7.3|2.0.0|nuget update|
-|LightBDD.NUnit|LightBDD integration with NUnit 2|1.7.3|deprecated|NUnit 2 is no longer supported|
-|LightBDD.MsTest|LightBDD integration with MsTest|1.7.3|deprecated|MsTest is no longer supported and should be replaced with MsTest2|
+|LightBDD.NUnit2|LightBDD integration with NUnit 2|n/a|2.1.0|renamed from LightBDD.NUnit|
+|LightBDD.NUnit|LightBDD integration with NUnit 2|1.7.3|2.1.0|version 2.1.0 adds dependency on LightBDD.NUnit2 which is the successor (deprecated)|
+|LightBDD.MsTest|LightBDD integration with MsTest|1.7.3|2.1.0|version 2.1.0 adds dependency on LightBDD.MsTest2 which is the successor (deprecated)|
 |LightBDD.MsTest2|LightBDD integration with MsTest2|n/a|2.0.0|a new integration|
-|LightBDD.XUnit|LightBDD integration with XUnit 2|1.7.3|deprecated|version 1.7.3 adds dependency on LightBDD.XUnit2 which is successor|
+|LightBDD.XUnit|LightBDD integration with XUnit 2|1.7.3|2.1.0|version 2.1.0 adds dependency on LightBDD.XUnit2 which is the successor (deprecated)|
 |LightBDD.XUnit2|LightBDD integration with XUnit 2|1.7.3|2.0.0|nuget update|
 |LightBDD.MbUnit|LightBDD integration with MbUnit|1.7.3|deprecated|MbUnit is no longer supported|
 |LightBDD.Core|Core implementation of LightBDD mechanisms|1.7.3|2.0.0|nuget update|
 |LightBDD.Framework|LightBDD framework containing LightBDD features|n/a|2.0.0|a new package, automatically included by integration packages|
-|LightBDD|Meta-package referencing to LightBDD.NUnit|1.7.3|deprecated|A specific integration package should be used instead|
+|LightBDD|Meta-package referencing to LightBDD.NUnit|1.7.3|2.1.0|version 2.1.0 adds dependency on LightBDD.NUnit2 to simplify update, but will no longer be maintained (deprecated)|
 
 #### Updating namespaces
 
