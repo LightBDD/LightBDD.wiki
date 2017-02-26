@@ -12,7 +12,7 @@ The following table describes package changes between LightBDD versions with det
 |LightBDD.NUnit3|LightBDD integration with NUnit 3|1.7.3|2.0.0|nuget update|
 |LightBDD.NUnit2|LightBDD integration with NUnit 2|n/a|2.1.0|renamed from LightBDD.NUnit|
 |LightBDD.NUnit|LightBDD integration with NUnit 2|1.7.3|2.1.0|version 2.1.0 adds dependency on LightBDD.NUnit2 which is the successor (deprecated)|
-|LightBDD.MsTest|LightBDD integration with MsTest|1.7.3|2.1.0|version 2.1.0 adds dependency on LightBDD.MsTest2 which is the successor (deprecated)|
+|LightBDD.MsTest|LightBDD integration with MsTest|1.7.3|deprecated|The package is deprecated. LightBDD.MsTest2 should be used instead.|
 |LightBDD.MsTest2|LightBDD integration with MsTest2|n/a|2.0.0|a new integration|
 |LightBDD.XUnit|LightBDD integration with XUnit 2|1.7.3|2.1.0|version 2.1.0 adds dependency on LightBDD.XUnit2 which is the successor (deprecated)|
 |LightBDD.XUnit2|LightBDD integration with XUnit 2|1.7.3|2.0.0|nuget update|
