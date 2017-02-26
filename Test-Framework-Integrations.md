@@ -2,7 +2,7 @@ Page version: **2.x** / [1.x](Test-Framework-Integrations-(v1.x))
 
 ### LightBDD.NUnit3
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 3.x on:
-* .NET Framework 4.6 
+* .NET Framework 4.5 
 * .NET Standard 1.6
 
 ```c#
@@ -42,10 +42,51 @@ In addition to standard LightBDD behavior a following list of NUnit specific fea
 
 The **DefaultProgressNotifier** is used by default to report execution progress for scenarios, while feature progress is not reported.
 
+### LightBDD.NUnit2
+**LightBDD** supports [NUnit](http://www.nunit.org/) series 2.x on:
+* .NET Framework 4.5
+
+```c#
+[assembly: LightBddScope]
+
+[Description(
+@"In order to buy products
+As a customer
+I want to add products to basket")]
+[Label("Story-4")]
+public partial class Basket_feature
+{
+    [Scenario]
+    [Label("Ticket-6")]
+    [Category(Categories.Sales)]
+    public void No_product_in_stock()
+    {
+        Runner.RunScenario(
+            Given_product_is_out_of_stock,
+            When_customer_adds_it_to_the_basket,
+            Then_the_product_addition_should_be_unsuccessful,
+            Then_the_basket_should_not_contain_the_product);
+    }
+}
+```
+
+The NUnit [Test] attribute is replaced by [Scenario] attribute, which is required to run the LightBDD scenarios.
+
+The **LightBddScopeAttribute** is present and has to be used in test assembly in order to support LightBDD.
+It is possible to make a subclass of this attribute and use it instead, which would allow to customize LightBDD configuration.
+
+In addition to standard LightBDD behavior a following list of NUnit specific features/types are supported:
+
+* **DescriptionAttribute** - this attribute is recognized and have the same meaning like LightBDD **FeatureDescriptionAttribute**,
+* **CategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute**,
+* **Assert.Ignore()** and **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status.
+
+The **DefaultProgressNotifier** is used by default to report execution progress for scenario and feature progress.
+
 ### LightBDD.MsTest2
 **LightBDD** supports [MSTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework) on:
-* .NET Framework 4.6 
-* .NET Standard 1.6
+* .NET Framework 4.5 
+* .NET Standard 1.3
 
 ```c#
 [TestClass]
@@ -97,8 +138,8 @@ Please note that MsTest instantiates a new test instance for each test method. B
 
 ### LightBDD.XUnit2
 **LightBDD** supports [xUnit](http://xunit.github.io/) series 2.x on:
-* .NET Framework 4.6 
-* .NET Standard 1.6
+* .NET Framework 4.5 
+* .NET Standard 1.3
 
 ```c#
 [assembly: LightBddScope]
