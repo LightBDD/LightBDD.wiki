@@ -55,6 +55,11 @@ Below, there is a list of namespaces with corresponding features used to describ
   * `FeatureFixtureAttribute`
   * `LightBddScopeAttribute`
   * `ScenarioAttribute`
+* `LightBDD.NUnit2`
+  * `FeatureFixture`
+  * `FeatureFixtureAttribute`
+  * `LightBddScopeAttribute`
+  * `ScenarioAttribute`
 * `LightBDD.MsTest2`
   * `FeatureFixture`
   * `FeatureFixtureAttribute`
@@ -77,6 +82,11 @@ _The 1.x series were performing such operations behind the scenes, but mechanism
 The following code samples show how to add LightBDD scope to the tests projects:
 
 * LightBDD.NUnit3
+
+  ```c#
+  [assembly: LightBddScope]
+  ```
+* LightBDD.NUnit2
 
   ```c#
   [assembly: LightBddScope]
@@ -134,6 +144,37 @@ using LightBDD.Core.Configuration;
 using LightBDD.Framework.Reporting.Configuration;
 using LightBDD.Framework.Reporting.Formatters;
 using LightBDD.NUnit3;
+using MyNamespace;
+
+[assembly: ConfiguredLightBddScope]
+namespace MyNamespace
+{
+    class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+    {
+        protected override void OnConfigure(LightBddConfiguration configuration)
+        {
+            configuration
+                .ReportWritersConfiguration()
+                .Clear()
+                .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt")
+                .AddFileWriter<HtmlReportFormatter>("~\\Reports\\FeaturesReport.html")
+                .AddFileWriter<XmlReportFormatter>("~\\Reports\\{TestDateTimeUtc:yyyy-MM-dd-HH_mm_ss}_FeaturesReport.xml");
+
+            configuration
+                .StepTypeConfiguration()
+                .UpdatePredefinedStepTypes("given", "when", "then", "but")
+                .UpdateRepeatedStepReplacement("and also");
+        }
+    }
+}
+```
+
+The LightBDD 2.x equivalent (LightBDD.NUnit2):
+```c#
+using LightBDD.Core.Configuration;
+using LightBDD.Framework.Reporting.Configuration;
+using LightBDD.Framework.Reporting.Formatters;
+using LightBDD.NUnit2;
 using MyNamespace;
 
 [assembly: ConfiguredLightBddScope]
