@@ -10,6 +10,7 @@ Its implementation is slightly different between integration projects (depending
 
 It is possible to write tests without usage of this class.
 In order to do that, please check **FeatureFixture** implementation for specific test framework and repeat it in the test class:
+* [LightBDD.NUnit2/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/master/src/LightBDD.NUnit2/FeatureFixture.cs),
 * [LightBDD.NUnit3/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/master/src/LightBDD.NUnit3/FeatureFixture.cs),
 * [LightBDD.MsTest2/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/master/src/LightBDD.MsTest2/FeatureFixture.cs),
 * [LightBDD.XUnit2/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/master/src/LightBDD.XUnit2/FeatureFixture.cs).
