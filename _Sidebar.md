@@ -8,9 +8,9 @@
 * [[Feature Fixture]]
 * [[Step Comments]]
 * [[Test Framework Integrations]]
-  * [NUnit 3](Test-Framework-Integrations#LightBDD.NUnit3)
-  * [NUnit 2](Test-Framework-Integrations#LightBDD.NUnit2)
-  * [XUnit 2](Test-Framework-Integrations#LightBDD.XUnit2)
-  * [MsTest 2](Test-Framework-Integrations#LightBDD.MsTest2)
+  * [NUnit 3](Test-Framework-Integrations#lightbdd.nunit3)
+  * [NUnit 2](Test-Framework-Integrations#lightbdd.nunit2)
+  * [XUnit 2](Test-Framework-Integrations#lightbdd.xunit2)
+  * [MsTest 2](Test-Framework-Integrations#lightbdd.mstest2)
 * [[LightBDD Configuration]]
 * [[Migrating LightBDD Versions]]
