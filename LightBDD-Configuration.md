@@ -37,6 +37,32 @@ namespace LightBDD.Example.AcceptanceTests.NUnit3
 }
 ```
 
+#### LightBDD.NUnit2 configuration
+
+```c#
+using LightBDD.Core.Configuration;
+using LightBDD.Example.AcceptanceTests.NUnit3;
+using LightBDD.Framework.Reporting.Configuration;
+using LightBDD.Framework.Reporting.Formatters;
+using LightBDD.NUnit2;
+
+[assembly: ConfiguredLightBddScope] // the configured scope is applied on assembly
+
+namespace LightBDD.Example.AcceptanceTests.NUnit2
+{
+    class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+    {
+        protected override void OnConfigure(LightBddConfiguration configuration)
+        {
+            // some example customization of report writers
+            configuration
+                .ReportWritersConfiguration()
+                .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
+        }
+    }
+}
+```
+
 #### LightBDD.XUnit2 configuration
 
 ```c#
