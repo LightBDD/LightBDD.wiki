@@ -95,10 +95,16 @@ public abstract class ParameterFormatterAttribute : Attribute
 
 The LightBDD.Framework package offers following predefined formatters:
 
-|Formatter|Usage|Description|
-|---------|-----|-----------|
-|FormatAttribute|`void Given_price_is_AMOUNT([Format("{0:£0.00#}")]decimal amount)`|Represents parameter value with custom `string.Format()` format.|
-|FormatBooleanAttribute|`void Given_switch_is_STATE([FormatBoolean("on","off")]bool state)`|Represents boolean parameter with specified text corresponding to its value.|
-|FormatCollectionAttribute|`void Given_colors_are_available([FormatCollection]string[] colors)`|Represents parameter implementing `IEnumerable` interface with comma separated values. Allows to customize separator and value formatter.|
+* **FormatAttribute**<br>
+  Represents parameter value with custom `string.Format()` format.<br>
+  Usage: `void Given_price_is_AMOUNT([Format("{0:£0.00#}")]decimal amount)`
+
+* **FormatBooleanAttribute**<br>
+  Represents boolean parameter with specified text corresponding to its value.<br>
+  Usage: `void Given_switch_is_STATE([FormatBoolean("on","off")]bool state)`
+
+* **FormatCollectionAttribute**<br>
+  Represents parameter implementing `IEnumerable` interface with comma separated values. Allows to customize separator and value formatter.<br>
+  Usage: `void Given_colors_are_available([FormatCollection]string[] colors)`
 
 _Continue reading: [Test Progress Notification](Test-Progress-Notification)_
