@@ -273,13 +273,20 @@ The `StepExecution` class has been changed:
 * it provides `Current` static property to allow adding extension methods to the class,
 * its static methods has become instance ones or has been made extension methods.
 
-The following table shows StepExecution equivalents between LightBDD 1.x and 2.x.
+The following list shows StepExecution equivalents between LightBDD 1.x and 2.x:
 
-|1.x|2.x|2.x namespace|
-|---|---|-------------|
-|`StepExecution.Bypass(...)`|`StepExecution.Current.Bypass(...)`|`LightBDD.Framework`|
-|`StepExecution.Comment(...)`/`StepExecution.CommentFormat(...)`|`StepExecution.Current.Comment(...)`|`LightBDD.Framework.Commenting`|
-|`ScenarioAssert.Ignore(...)`|`StepExecution.Current.IgnoreScenario(...)`|`LightBDD.XUnit2`|
+* Bypassing<br>
+  1.x: `StepExecution.Bypass(...)`<br>
+  2.x: `StepExecution.Current.Bypass(...)`<br>
+  2.x namespace: `LightBDD.Framework`
+* Commenting<br>
+  1.x: `StepExecution.Comment(...)`/`StepExecution.CommentFormat(...)`<br>
+  2.x: `StepExecution.Current.Comment(...)`<br>
+  2.x namespace: `LightBDD.Framework.Commenting`
+* Ignoring scenario (LightBDD.XUnit2)<br>
+  1.x: `ScenarioAssert.Ignore(...)`<br>
+  2.x: `StepExecution.Current.IgnoreScenario(...)`<br>
+  2.x namespace: `LightBDD.XUnit2`
 
 #### Migrating scenarios 
 
