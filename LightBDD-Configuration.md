@@ -124,14 +124,28 @@ namespace LightBDD.Example.AcceptanceTests.MsTest2
 
 ### Configurable LightBDD features
 
-|Namespace|Extension method|Description|
-|---------|----------------|-----------|
-|LightBDD.Framework.Reporting.Configuration|ReportWritersConfiguration()|Allows to configure reports that will be generated after all tests (described in [Generating Reports](Generating-Reports)).|
-|LightBDD.Core.Configuration|CultureInfoProviderConfiguration()|Allows to configure culture that would be used to render feature/scenario/steps details.|
-|LightBDD.Core.Configuration|StepTypeConfiguration()|Allows to configure predefined step types and repeated step replacement (described in [Scenario Steps Definition](Scenario-Steps-Definition#Steps-auto-grouping)).|
-|LightBDD.Core.Configuration|ExecutionExtensionsConfiguration()|Allows to enable additional LightBDD extensions for scenario and step execution.|
-|LightBDD.Framework.Notification.Configuration|FeatureProgressNotifierConfiguration()|Allows to configure feature progress notification (described in [Test Progress Notification](Test-Progress-Notification)).|
-|LightBDD.Framework.Formatting.Configuration|NameFormatterConfiguration()|Allows to configure feature/scenario/step name formatting.|
+* **ReportWritersConfiguration()**<br>
+  Namespace: *LightBDD.Framework.Reporting.Configuration*<br>
+  Allows to configure reports that will be generated after all tests (described in [Generating Reports](Generating-Reports)).
 
+* **CultureInfoProviderConfiguration()**<br>
+  Namespace: *LightBDD.Core.Configuration*<br>
+  Allows to configure culture that would be used to render feature/scenario/steps details.
+
+* **StepTypeConfiguration()**<br>
+  Namespace: *LightBDD.Core.Configuration*<br>
+  Allows to configure predefined step types and repeated step replacement (described in [Scenario Steps Definition](Scenario-Steps-Definition#Steps-auto-grouping)).
+
+* **ExecutionExtensionsConfiguration()**<br>
+  Namespace: *LightBDD.Core.Configuration*<br>
+  Allows to enable additional LightBDD extensions for scenario and step execution.
+
+* **FeatureProgressNotifierConfiguration()**<br>
+  Namespace: *LightBDD.Framework.Notification.Configuration*<br>
+  Allows to configure feature progress notification (described in [Test Progress Notification](Test-Progress-Notification)).
+
+* **NameFormatterConfiguration()**<br>
+  Namespace: *LightBDD.Framework.Formatting.Configuration*<br>
+  Allows to configure feature/scenario/step name formatting.
 
 _Continue reading: [Migrating LightBDD Versions](Migrating-LightBDD-Versions)_
