@@ -228,13 +228,27 @@ It is possible to disable the auto-grouping by passing empty string as RepeatedS
 All currently present scenario types supports asynchronous step execution.
 The following table summarizes the differences between synchronous and asynchronous methods:
 
-|Runner Method                             |Expected step signature                       |Expected Runner usage                                                                      |Availability    |Description                                                                                                                                         |
-|------------------------------------------|----------------------------------------------|-------------------------------------------------------------------------------------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-|`void Runner.RunScenario(...)`            |`void Given_...()`                            |`Runner.RunScenario(...)`                                                                  |basic / extended|Runs scenario synchronously. Does not allow asynchronous steps                                                                                      |
-|`Task Runner.RunScenarioAsync(...)`       |`Task Given_...()`                            |`await Runner.RunScenarioAsync(...)` or `return Runner.RunScenarioAsync(...)`              |basic / extended|Runs scenario asynchronously. Expects all steps to return `Task`. The scenario execution has to be awaited.                                         |
-|`Task Runner.RunScenarioActionsAsync(...)`|`void Given_...()` or `async void Given_...()`|`await Runner.RunScenarioActionsAsync(...)` or `return Runner.RunScenarioActionsAsync(...)`|basic / extended|Runs scenario asynchronously. Allows mixing of synchronous (`void`) and asynchronous (`async void`) steps. The scenario execution has to be awaited.|
+* **void RunScenario(...)**<br>
+  Runs scenario synchronously. Does not allow asynchronous steps.<br><br>
 
-The example of `Runner.RunScenarioAsync` can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Payment_feature.cs).
-The example of `Runner.RunScenarioActionsAsync` can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Basket_feature.cs).
+  Expected step signature: `void Given_...()`<br>
+  Expected Runner usage: `Runner.RunScenario(...)`<br>
+  Availability: basic / extended scenarios
 
+* **Task RunScenarioAsync(...)**<br>
+  Runs scenario asynchronously. Expects all steps to return `Task`. The scenario execution has to be awaited.<br>
+  The usage example of `RunScenarioAsync(...)` can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Payment_feature.cs).<br><br>
+
+  Expected step signature: `Task Given_...()`<br>
+  Expected Runner usage: `await Runner.RunScenarioAsync(...)` or `return Runner.RunScenarioAsync(...)`<br>
+  Availability: basic / extended scenarios
+
+* **Task RunScenarioActionsAsync(...)**<br>
+  Runs scenario asynchronously. Allows mixing of synchronous (`void`) and asynchronous (`async void`) steps. The scenario execution has to be awaited.<br>
+  The usage example of `RunScenarioActionsAsync(...)` can be found [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Basket_feature.cs).<br><br>
+
+  Expected step signature: `void Given_...()` or `async void Given_...()`<br>
+  Expected Runner usage: `await Runner.RunScenarioActionsAsync(...)` or `return Runner.RunScenarioActionsAsync(...)`<br>
+  Availability: basic / extended scenarios
+  
 _Continue reading: [Formatting Parameterized Steps](Formatting-Parameterized-Steps)_
