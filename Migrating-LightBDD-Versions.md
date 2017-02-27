@@ -297,17 +297,36 @@ The new runner mechanism has been designed in a way to:
 * allow composing scenario behaviors in fluent manner (separated scenario context creation from scenario step execution syntax),
 * separate methods dedicated for end-users from lower level methods that should be used by integration projects.
 
-The following table presents the comparison between 1.x and 2.x runner methods.
+Below there is the comparison between 1.x and 2.x runner methods:
 
-|Category|1.x method|2.x method|Update notes|
-|--------|----------|----------|-----|
-|basic|`RunScenario(Given_...,When_...)`|`RunScenario(Given_...,When_...)`|no changes|
-|extended|`RunScenario(_ => Given_...("text"), _ => When_...())`|`RunScenario(_ => Given_...("text"), _ => When_...())`|no changes|
-|extended|`RunScenario(given => ...(), when => ...())`|`RunScenario(given => ...(), when => ...())`|no changes|
-|contextual|`RunScenario<...>(...)`|`WithContext<...>().RunScenario(...)`|see next section for more details|
-|fluent|`NewScenario()`|not present|this method has been removed and one of the methods above should be used instead, or custom scenario format should be created|
-|explicit|`RunScenario("name", "label")`|not present|those methods have been removed as they were too low-level (the test metadata should be detected by the runner) - if really needed, the custom scenario format should be created|
-|properties|`ProgressNotifier`/`Result`|not present|those properties have been removed as they were not meant to be used by end-users|
+* **basic**<br>
+  1.x: `RunScenario(Given_...,When_...)`<br>
+  2.x: `RunScenario(Given_...,When_...)`<br>
+  Notes: no changes
+* **extended**<br>
+  1.x: `RunScenario(_ => Given_...("text"), _ => When_...())`<br>
+  2.x: `RunScenario(_ => Given_...("text"), _ => When_...())`<br>
+  Notes: no changes
+* **extended**<br>
+  1.x: `RunScenario(given => ...(), when => ...())`<br>
+  2.x: `RunScenario(given => ...(), when => ...())`<br>
+  Notes: no changes
+* **contextual**<br>
+  1.x: `RunScenario<...>(...)`<br>
+  2.x: `WithContext<...>().RunScenario(...)`<br>
+  Notes: see next section for more details
+* **fluent**<br>
+  1.x: `NewScenario()`<br>
+  2.x: **not present**<br>
+  Notes: this method has been removed and one of the methods above should be used instead, or custom scenario format should be created.
+* **explicit**<br>
+  1.x: `RunScenario("name", "label")`<br>
+  2.x: **not present**<br>
+  Notes: those methods have been removed as they were too low-level (the test metadata should be detected by the runner) - if really needed, the custom scenario format should be created
+* **properties**<br>
+  1.x: `ProgressNotifier`/`Result`<br>
+  2.x: **not present**<br>
+  Notes: those properties have been removed as they were not meant to be used by end-users.
 
 Please note that it is possible to implement custom scenario formats if needed and use `Integrate()` extension method on the runner to access more low-level methods ([the basic scenario format](https://github.com/Suremaker/LightBDD/blob/master/src/LightBDD.Framework/Scenarios/Basic/BasicScenarioExtensions.cs) is a good example how it works).
 Please also feel free to contact if it would be beneficial to include the new extensions in LightBDD packages.
