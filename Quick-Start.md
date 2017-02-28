@@ -67,7 +67,7 @@ public partial class Login_feature : FeatureFixture
 ```
 
 Please note that the project contains set of templates that can be used with Visual Studio to create Feature tests.
-Please check [Templates](https://github.com/LightBDD/LightBDD/tree/master/templates) folder for details how to install them.
+To use them, please install [LightBDD for Visual Studio](https://marketplace.visualstudio.com/items?itemName=Suremaker.LightBDDforVisualStudio) extension from Visual Studio Marketplace.
 
 Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition) section.
 
