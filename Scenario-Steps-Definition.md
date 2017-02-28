@@ -166,7 +166,7 @@ Scenario steps are defined in the same way as for regular [Extended scenarios](#
 * called step methods should be declared in context type (while it is more OO way and it is recommended, it is not enforced though),
 * context is instantiated before scenario execution and passed to each lambda delegate (it is shared with all steps of this scenario).
 
-The example of contextual scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Contacts_management.cs) and [here](https://github.com/LightBDD/LightBDD/blob/ver2/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Product_spedition_feature.cs).
+The example of contextual scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Contacts_management.cs) and [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Product_spedition_feature.cs).
 
 ### Steps auto-grouping
 
