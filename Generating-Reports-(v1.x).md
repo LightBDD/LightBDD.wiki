@@ -67,18 +67,18 @@ It is also worth to mention that *Reports* folder would be automatically created
 ### Supported summary formatters
 
 Currently, **LightBDD** framework offers following types of **IResultFormatter** implementations, that can be used for summary formatting:
-* LightBDD.Results.Formatters.**XmlResultFormatter** ([see example file](https://github.com/Suremaker/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.xml)),
-* LightBDD.Results.Formatters.**PlainTextResultFormatter** ([see example file](https://raw.githubusercontent.com/Suremaker/LightBDD/1.x/ExampleSummaryFiles/FeaturesSummary.txt)),
-* LightBDD.Results.Formatters.**HtmlResultFormatter** ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.html)).
+* LightBDD.Results.Formatters.**XmlResultFormatter** ([see example file](https://github.com/LightBDD/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.xml)),
+* LightBDD.Results.Formatters.**PlainTextResultFormatter** ([see example file](https://raw.githubusercontent.com/LightBDD/LightBDD/1.x/ExampleSummaryFiles/FeaturesSummary.txt)),
+* LightBDD.Results.Formatters.**HtmlResultFormatter** ([see example file](http://htmlpreview.github.com/?https://github.com/LightBDD/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.html)).
 
 ### Example projects using various summary generators
 
 It is possible to browse corresponding example projects to see how summary files are generated:
-* [LightBDD.Example](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example)
-* [LightBDD.Example.AcceptanceTests.NUnit](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.NUnit)
-* [LightBDD.Example.AcceptanceTests.MbUnit](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.MbUnit)
-* [LightBDD.Example.AcceptanceTests.MsTest](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.MsTest)
-* [LightBDD.Example.AcceptanceTests.XUnit2](https://github.com/Suremaker/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.XUnit2)
+* [LightBDD.Example](https://github.com/LightBDD/LightBDD/tree/1.x/LightBDD.Example)
+* [LightBDD.Example.AcceptanceTests.NUnit](https://github.com/LightBDD/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.NUnit)
+* [LightBDD.Example.AcceptanceTests.MbUnit](https://github.com/LightBDD/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.MbUnit)
+* [LightBDD.Example.AcceptanceTests.MsTest](https://github.com/LightBDD/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.MsTest)
+* [LightBDD.Example.AcceptanceTests.XUnit2](https://github.com/LightBDD/LightBDD/tree/1.x/LightBDD.Example.AcceptanceTests.XUnit2)
 
 ### Programmatic customization of summary generation 
 
@@ -99,9 +99,9 @@ Also, since version 1.7.1, the default FeaturesSummary.xml file has path: `~\Fea
 
 ### Parameterizing summary file output path
 
-By default, a [SummaryFileWriter](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD/SummaryGeneration/SummaryFileWriter.cs) class is used to save summary files and it does not support path parameterization.
+By default, a [SummaryFileWriter](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD/SummaryGeneration/SummaryFileWriter.cs) class is used to save summary files and it does not support path parameterization.
 
-However, since version 1.7.2 it is possible to parameterize summary file output path with current time (utc/local) as well as with test execution time (utc/local), by using a new [FormattableSummaryFileWriter](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD/SummaryGeneration/FormattableSummaryFileWriter.cs) class.
+However, since version 1.7.2 it is possible to parameterize summary file output path with current time (utc/local) as well as with test execution time (utc/local), by using a new [FormattableSummaryFileWriter](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD/SummaryGeneration/FormattableSummaryFileWriter.cs) class.
 It allows to specify parameters in path with `{name:format}` syntax, where `name` is parameter name and `format` is a [Format String Component](https://msdn.microsoft.com/en-us/library/txafckwd(v=vs.110).aspx) used by String.Format() method.
 
 Currently, **FormattableSummaryFileWriter** supports following parameters:
@@ -127,6 +127,6 @@ The example configuration using **FormattableSummaryFileWriter** looks like that
   </lightbdd>
 ```
 
-To see example usage of that feature, please take a look at [LightBDD.AcceptanceTests app.config](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.AcceptanceTests/App.config) file.
+To see example usage of that feature, please take a look at [LightBDD.AcceptanceTests app.config](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD.AcceptanceTests/App.config) file.
 
 _Continue reading: [Execution Time Measurement](Execution-Time-Measurement-(v1.x))_

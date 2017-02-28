@@ -1,6 +1,6 @@
 Page version: [2.x](Feature-Fixture) / **1.x**
 
-The **[FeatureFixture](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.NUnit/FeatureFixture.cs)** class is a recommended class to be used for feature tests.
+The **[FeatureFixture](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD.NUnit/FeatureFixture.cs)** class is a recommended class to be used for feature tests.
 
 Its implementation is slightly different in different integration projects (depending on test framework nature), but in general it's responsibility is to:
 * provide **BDDRunner** instance, that would be used to run scenarios,
@@ -8,12 +8,12 @@ Its implementation is slightly different in different integration projects (depe
 * collect runner results and pass them to **FeatureCoordinator**,
 
 It is possible to write tests without usage of this class.
-In order to do that, please use **LightBDD: Standalone Feature Test Class** template to create tests without it (located in [Item Templates folder](https://github.com/Suremaker/LightBDD/tree/1.x/Templates/ItemTemplates)), or check one of specific implementations:
-* [LightBDD.NUnit/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.NUnit/FeatureFixture.cs),
-* [LightBDD.NUnit3/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.NUnit3/FeatureFixture.cs),
-* [LightBDD.MbUnit/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.MbUnit/FeatureFixture.cs),
-* [LightBDD.MsTest/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.MsTest/FeatureFixture.cs),
-* [LightBDD.XUnit2/FeatureFixture.cs](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD.XUnit2/FeatureFixture.cs).
+In order to do that, please use **LightBDD: Standalone Feature Test Class** template to create tests without it (located in [Item Templates folder](https://github.com/LightBDD/LightBDD/tree/1.x/Templates/ItemTemplates)), or check one of specific implementations:
+* [LightBDD.NUnit/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD.NUnit/FeatureFixture.cs),
+* [LightBDD.NUnit3/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD.NUnit3/FeatureFixture.cs),
+* [LightBDD.MbUnit/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD.MbUnit/FeatureFixture.cs),
+* [LightBDD.MsTest/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD.MsTest/FeatureFixture.cs),
+* [LightBDD.XUnit2/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD.XUnit2/FeatureFixture.cs).
 
 Please note that all the test class templates and template projects can be installed via [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/99be2036-a6b3-462c-9111-3ca31a317da2) as well (currently there is support for Visual Studio 2013 only).
 

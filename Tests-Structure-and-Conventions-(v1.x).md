@@ -91,7 +91,7 @@ no exceptions|Passed|Continue|Passed|Passed
 
 **Naming convention**
 
-The **naming convention** for all names used by **LightBDD** is that the `_` character is replaced with *white space* - for more details see [NameFormatter](https://github.com/Suremaker/LightBDD/blob/1.x/LightBDD/Naming/NameFormatter.cs) class.
+The **naming convention** for all names used by **LightBDD** is that the `_` character is replaced with *white space* - for more details see [NameFormatter](https://github.com/LightBDD/LightBDD/blob/1.x/LightBDD/Naming/NameFormatter.cs) class.
 
 **Partial classes and private step methods**
 

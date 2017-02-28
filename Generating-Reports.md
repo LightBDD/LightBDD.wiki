@@ -7,7 +7,7 @@ By default, "Reports\FeaturesReport.html" and "Reports\FeaturesReport.xml" files
 
 The HTML report is designed for readability and can be used to present the test outcome to the business.
 
-![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/scenario_report.png)
+![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report.png)
 
 The XML report is designed for further machine processing.
 
@@ -69,13 +69,13 @@ Please note that `ReportWritersConfiguration` has `Add(IReportWriter)` method al
 ### Supported report formatters
 
 Currently, **LightBDD** framework offers following types of **IReportFormatter** implementations, that can be used for report formatting:
-* LightBDD.Framework.Reporting.Formatters.**XmlReportFormatter** ([see example file](https://github.com/Suremaker/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.xml)),
-* LightBDD.Framework.Reporting.Formatters.**PlainTextReportFormatter** ([see example file](https://github.com/Suremaker/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.txt)),
-* LightBDD.Framework.Reporting.Formatters.**HtmlReportFormatter** ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
+* LightBDD.Framework.Reporting.Formatters.**XmlReportFormatter** ([see example file](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.xml)),
+* LightBDD.Framework.Reporting.Formatters.**PlainTextReportFormatter** ([see example file](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.txt)),
+* LightBDD.Framework.Reporting.Formatters.**HtmlReportFormatter** ([see example file](http://htmlpreview.github.com/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
 
 ### Example projects using various report generators
 
-Please browse [examples](https://github.com/Suremaker/LightBDD/tree/master/examples) directory to see how example projects generate reports.
+Please browse [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) directory to see how example projects generate reports.
 
 ### Parameterizing report file output path
 
@@ -93,6 +93,6 @@ TestDateTime|DateTime|local date/time when test execution started
 
 Please note that it is possible to configure more parameter types by using **ReportFileWriter** constructor allowing to specify **ReportPathFormatter**.
 
-The example usage of that feature is presented [here](https://github.com/Suremaker/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/ConfiguredLightBddScopeAttribute.cs).
+The example usage of that feature is presented [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/ConfiguredLightBddScopeAttribute.cs).
 
 _Continue reading: [Execution Time Measurement](Execution-Time-Measurement)_

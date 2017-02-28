@@ -66,7 +66,7 @@ public partial class Login_feature : FeatureFixture
 ```
 
 Please note that the project contains set of templates that can be used with Visual Studio to create Feature tests.
-Please check [Templates](https://github.com/Suremaker/LightBDD/tree/1.x/Templates) folder for details how to install them.
+Please check [Templates](https://github.com/LightBDD/LightBDD/tree/1.x/Templates) folder for details how to install them.
 
 Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition-(v1.x)) section.
 
@@ -123,6 +123,6 @@ I want to login into system</Description>
   </Feature>
 </TestResults>
 ```
-Please note that while creating *FeaturesSummary.xml* is default behavior, it can be customized in **app.config** file or in code to generate other types of reports like HTML ([see example file](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.html)) - please see [Generating Reports](Generating-Reports-(v1.x)) section for details.
+Please note that while creating *FeaturesSummary.xml* is default behavior, it can be customized in **app.config** file or in code to generate other types of reports like HTML ([see example file](http://htmlpreview.github.com/?https://github.com/LightBDD/LightBDD/blob/1.x/ExampleSummaryFiles/FeaturesSummary.html)) - please see [Generating Reports](Generating-Reports-(v1.x)) section for details.
 
 _Continue reading: [Tests structure and conventions](Tests-structure-and-conventions-(v1.x))_

@@ -67,7 +67,7 @@ public partial class Login_feature : FeatureFixture
 ```
 
 Please note that the project contains set of templates that can be used with Visual Studio to create Feature tests.
-Please check [Templates](https://github.com/Suremaker/LightBDD/tree/master/templates) folder for details how to install them.
+Please check [Templates](https://github.com/LightBDD/LightBDD/tree/master/templates) folder for details how to install them.
 
 Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition) section.
 
@@ -94,10 +94,10 @@ SCENARIO: [Ticket-1] Successful login
 
 After all tests are finished, *Reports\FeaturesReport.xml* and *Reports\FeaturesReport.html* will be created in project output folder with scenario execution details.
 
-![](https://raw.githubusercontent.com/wiki/Suremaker/LightBDD/images/scenario_report.png)
+![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report.png)
 
-To see the full HTML report, please take a look ([here](http://htmlpreview.github.com/?https://github.com/Suremaker/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
-To see the full XML report, please take a look ([here](https://github.com/Suremaker/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.xml)).
+To see the full HTML report, please take a look ([here](http://htmlpreview.github.com/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
+To see the full XML report, please take a look ([here](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.xml)).
 
 Please note that while creating *FeaturesReport.xml* and *FeaturesReport.html* is default behavior, it can be customized in LightBDDScope setup - please see [Generating Reports](Generating-Reports) section for details.
 

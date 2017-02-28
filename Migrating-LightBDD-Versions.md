@@ -1,7 +1,7 @@
 ### Migrating LightBDD 1.x to 2.x
 
 This page describes how to migrate from LightBDD 1.x to 2.x series.
-To see example tests projects written in LightBDD 2.x, please browse the [examples](https://github.com/Suremaker/LightBDD/tree/master/examples) directory in the repository.
+To see example tests projects written in LightBDD 2.x, please browse the [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) directory in the repository.
 
 #### Updating packages
 
@@ -66,7 +66,7 @@ Below, there is a list of namespaces with corresponding features used to describ
   * `LightBddScope`
   * `ScenarioAttribute`
 
-Please note that less commonly used types are not listed here - please use Intellisense or tools like Resharper or browse [the LightBDD code](https://github.com/Suremaker/LightBDD) to locate them, or ask on [project issues page](https://github.com/Suremaker/LightBDD/issues) for details.
+Please note that less commonly used types are not listed here - please use Intellisense or tools like Resharper or browse [the LightBDD code](https://github.com/LightBDD/LightBDD) to locate them, or ask on [project issues page](https://github.com/LightBDD/LightBDD/issues) for details.
 
 #### Migrating tests to scenarios
 
@@ -328,7 +328,7 @@ Below there is the comparison between 1.x and 2.x runner methods:
   2.x: **not present**<br>
   Notes: those properties have been removed as they were not meant to be used by end-users.
 
-Please note that it is possible to implement custom scenario formats if needed and use `Integrate()` extension method on the runner to access more low-level methods ([the basic scenario format](https://github.com/Suremaker/LightBDD/blob/master/src/LightBDD.Framework/Scenarios/Basic/BasicScenarioExtensions.cs) is a good example how it works).
+Please note that it is possible to implement custom scenario formats if needed and use `Integrate()` extension method on the runner to access more low-level methods ([the basic scenario format](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Scenarios/Basic/BasicScenarioExtensions.cs) is a good example how it works).
 Please also feel free to contact if it would be beneficial to include the new extensions in LightBDD packages.
 
 #### Migrating contextual scenario tests
@@ -374,5 +374,5 @@ The basic scenarios (from `LightBDD.Framework.Scenarios.Basic` namespace) does n
 
 #### Uncovered changes
 
-In case of migration issues please browse [the LightBDD examples code](https://github.com/Suremaker/LightBDD/tree/master/examples) to see how projects looks with LightBDD 2, or ask on [project issues page](https://github.com/Suremaker/LightBDD/issues) for details.
-In case of any functionality missing in LightBDD version 2, please feel free to ask on [project issues page](https://github.com/Suremaker/LightBDD/issues).
+In case of migration issues please browse [the LightBDD examples code](https://github.com/LightBDD/LightBDD/tree/master/examples) to see how projects looks with LightBDD 2, or ask on [project issues page](https://github.com/LightBDD/LightBDD/issues) for details.
+In case of any functionality missing in LightBDD version 2, please feel free to ask on [project issues page](https://github.com/LightBDD/LightBDD/issues).
