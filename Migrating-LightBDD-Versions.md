@@ -3,7 +3,7 @@
 This page describes how to migrate from LightBDD 1.x to 2.x series.
 To see example tests projects written in LightBDD 2.x, please browse the [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) directory in the repository.
 
-#### Migration process in a pill
+#### Migration process in a nutshell
 
 * Update all the existing packages to version 2.X
   * Ensure that there is no LightBDD packages of version 1.X left in the project
