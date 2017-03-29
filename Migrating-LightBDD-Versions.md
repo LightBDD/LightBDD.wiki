@@ -3,6 +3,39 @@
 This page describes how to migrate from LightBDD 1.x to 2.x series.
 To see example tests projects written in LightBDD 2.x, please browse the [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) directory in the repository.
 
+#### Update process in a pill
+
+* Update all the existing packages to version 2.X
+  * Ensure that there is no LightBDD packages of version 1.X left in the project
+  * For pre 2017 version of csproj/packages.config format, ensure that LightBDD.Core and LightBDD.Framework packages are present
+  * If upgrading from LightBDD.NUnit, ensure that LightBDD.NUnit2 is present (LightBDD.NUnit package can be removed after upgrade)
+  * If upgrading from LightBDD.XUnit, ensure that LightBDD.XUnit2 is present (LightBDD.XUnit package can be removed after upgrade)
+  * If LightBDD.MsTest package is used, please uninstall it, and install LightBDD.MsTest2 (that uses MsTest.Framework package)
+  * The LightBDD.MbUnit is no longer supported
+* Add LightBDD.NUnit2 / LightBDD.NUnit3 / LightBDD.XUnit2 / LightBDD.MsTest2 namespaces in order to recognize `FeatureFixture` and `[Scenario]` attribute
+* Change all scenario test method attributes from `[Test]/[TestMethod]/[Fact]/[Theory]` to `[Scenario]`
+* Update namespaces to properly recognize `Runner.RunScenario*()` extension methods:
+  * `using LightBDD.Framework.Scenarios.Basic` for basic syntax
+  * `using LightBDD.Framework.Scenarios.Extended` for extended syntax
+  * `using LightBDD.Framework.Scenarios.Contextual` for scenarios with context
+* Add LightBDD scope to the project:
+  * For NUnit2 / NUnit3 / XUnit2, add `[assembly: LightBddScope]`
+  * For MsTest2 add
+    ```c#
+    [TestClass]
+    public class LightBddIntegration
+    {
+        [AssemblyInitialize]
+        public static void Setup(TestContext testContext) { LightBddScope.Initialize(); }
+        [AssemblyCleanup]
+        public static void Cleanup() { LightBddScope.Cleanup(); }
+    }
+    ```
+  * For all test frameworks, remove `[assembly: Debuggable(true, true)]` if present
+* If app.config has some LightBDD configuration, please read [Migrating configuration](#migrating-configuration) how to migrate it.
+
+The steps above should allow to migrate most of the projects. In some scenarios it may be necessary however to make some more amendments - for those cases, please read the rest of the document.
+
 #### Updating packages
 
 The following table describes package changes between LightBDD versions with details how to update:
