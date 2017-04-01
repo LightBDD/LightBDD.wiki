@@ -35,6 +35,60 @@ To see example tests projects written in LightBDD 2.x, please browse the [exampl
   * For all test frameworks, remove `[assembly: Debuggable(true, true)]` if present
 * If app.config has some LightBDD configuration, please read [Migrating configuration](#migrating-configuration) how to migrate it.
 
+Example NUnit3 LightBDD feature class using basic scenario syntax:
+```c#
+using LightBDD.Framework;
+using LightBDD.Framework.Scenarios.Basic;
+using LightBDD.NUnit3;
+
+namespace LightBDD.Example.AcceptanceTests.NUnit3.Features
+{
+    [FeatureDescription(
+@"In order to access personal data
+As an user
+I want to login into system")]
+    [Label("Story-1")]
+    public partial class Login_feature
+    {
+        [Scenario]
+        [Label("Ticket-1")]
+        [ScenarioCategory(Categories.Security)]
+        public void Successful_login()
+        {
+            Runner.RunScenario(
+
+                Given_the_user_is_about_to_login,
+                Given_the_user_entered_valid_login,
+                Given_the_user_entered_valid_password,
+                When_the_user_clicks_login_button,
+                Then_the_login_operation_should_be_successful,
+                Then_a_welcome_message_containing_user_name_should_be_returned);
+        }
+        /* ... */
+    }
+}
+```
+and the implementation side:
+```c#
+using LightBDD.Framework;
+using LightBDD.Framework.Commenting;
+using LightBDD.NUnit3;
+using NUnit.Framework;
+
+namespace LightBDD.Example.AcceptanceTests.NUnit3.Features
+{
+    public partial class Login_feature : FeatureFixture
+    {
+        private void Given_the_user_entered_anonymous_login()
+        {
+            StepExecution.Current.Comment("Presentation of failed scenario");
+            /* ... */
+        }
+        /* ... */
+    }
+}
+```
+
 The steps above should allow to migrate most of the projects. In some scenarios it may be necessary however to make some more amendments - for those cases, please read the rest of the document.
 
 ### Updating packages
