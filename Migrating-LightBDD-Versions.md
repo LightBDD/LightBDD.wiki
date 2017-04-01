@@ -54,7 +54,7 @@ The following table describes package changes between LightBDD versions with det
 |LightBDD.Framework|LightBDD framework containing LightBDD features|n/a|2.0.0|a new package, automatically included by integration packages|
 |LightBDD|Meta-package referencing to LightBDD.NUnit|1.7.3|2.1.0|version 2.1.0 adds dependency on LightBDD.NUnit2 to simplify update, but will no longer be maintained (deprecated)|
 
-#### Updating namespaces
+### Updating namespaces
 
 With LightBDD 2.x the **LightBDD.Framework** package has been introduced and namespaces have been unified in all projects to reflect the assembly where classes belongs to as well as to separate LightBDD features.
 Below, there is a list of namespaces with corresponding features used to describe and execute tests:
@@ -107,7 +107,7 @@ With LightBDD 2, the `ScenarioAttribute` has been introduced which replaces the 
 The presence of that attribute is needed to properly integrate LightBDD scenario execution with the test runner, so that the regular test framework attributes such as NUnit `[Test]` / MsTest `[TestMethod]` / XUnit `[Fact]` and `[Theory]` are not supported.
 An attempt to execute LightBDD scenario from method not annotated with `[Scenario]` attribute will fail with exception.
 
-#### Adding LightBDD scope
+### Adding LightBDD scope
 
 The LightBDD 2 requires its explicit initialization and cleanup in the test assembly to allow framework configuration on startup and reports generation after all tests.
 _The 1.x series were performing such operations behind the scenes, but mechanisms used for that were not portable to all modern platforms and flexible for customization (configuration from app.config) or not reliable (report generation)_
