@@ -3,7 +3,7 @@
 This page describes how to migrate from LightBDD 1.x to 2.x series.
 To see example tests projects written in LightBDD 2.x, please browse the [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) directory in the repository.
 
-#### Migration process in a nutshell
+### Migration process in a nutshell
 
 * Update all the existing packages to version 2.X
   * Ensure that there is no LightBDD packages of version 1.X left in the project
@@ -36,7 +36,7 @@ To see example tests projects written in LightBDD 2.x, please browse the [exampl
 
 The steps above should allow to migrate most of the projects. In some scenarios it may be necessary however to make some more amendments - for those cases, please read the rest of the document.
 
-#### Updating packages
+### Updating packages
 
 The following table describes package changes between LightBDD versions with details how to update:
 
@@ -101,7 +101,7 @@ Below, there is a list of namespaces with corresponding features used to describ
 
 Please note that less commonly used types are not listed here - please use Intellisense or tools like Resharper or browse [the LightBDD code](https://github.com/LightBDD/LightBDD) to locate them, or ask on [project issues page](https://github.com/LightBDD/LightBDD/issues) for details.
 
-#### Migrating tests to scenarios
+### Migrating tests to scenarios
 
 With LightBDD 2, the `ScenarioAttribute` has been introduced which replaces the underlying test framework attribute(s) used to annotate the test methods.
 The presence of that attribute is needed to properly integrate LightBDD scenario execution with the test runner, so that the regular test framework attributes such as NUnit `[Test]` / MsTest `[TestMethod]` / XUnit `[Fact]` and `[Theory]` are not supported.
@@ -145,7 +145,7 @@ The following code samples show how to add LightBDD scope to the tests projects:
 Please note that in 1.x series it was necessary to add either `[assembly: Debuggable(true, true)]` to the assembly or `[MethodImpl(MethodImplOptions.NoInlining)]` to the test method to properly display the scenario names in Release mode.
 In 2.x series such limitation no longer exists and such attributes can be removed.
   
-#### Migrating configuration
+### Migrating configuration
 
 The LightBDD configuration is done now in code, during LightBDD scope initialization.
 
@@ -300,7 +300,7 @@ namespace MyNamespace
 }
 ```
 
-#### Migrating StepExecution methods
+### Migrating StepExecution methods
 
 The `StepExecution` class has been changed:
 * it provides `Current` static property to allow adding extension methods to the class,
@@ -321,7 +321,7 @@ The following list shows StepExecution equivalents between LightBDD 1.x and 2.x:
   2.x: `StepExecution.Current.IgnoreScenario(...)`<br>
   2.x namespace: `LightBDD.XUnit2`
 
-#### Migrating scenarios 
+### Migrating scenarios 
 
 The scenario runner class has been reworked in 2.x series. While in LightBDD 1.x it was an `AbstractBDDRunner` class offering a combination of all methods to run scenarios, the LightBDD 2.x series offers an `IBddRunner` interface with a set of extension methods allowing to execute scenarios.
 
@@ -364,7 +364,7 @@ Below there is the comparison between 1.x and 2.x runner methods:
 Please note that it is possible to implement custom scenario formats if needed and use `Integrate()` extension method on the runner to access more low-level methods ([the basic scenario format](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Scenarios/Basic/BasicScenarioExtensions.cs) is a good example how it works).
 Please also feel free to contact if it would be beneficial to include the new extensions in LightBDD packages.
 
-#### Migrating contextual scenario tests
+### Migrating contextual scenario tests
 
 The extended scenarios created in LightBDD 1.x series have to be migrated to LightBDD 2.x as the context definition has been separated from scenario running and the scenario syntax has been simplified.
 In LightBDD 2.x there is only one lambda parameter that allows to access scenario context instance and define step type.
@@ -405,7 +405,7 @@ Please note that `LightBDD.Framework.Scenarios.Extended` and `LightBDD.Framework
 
 The basic scenarios (from `LightBDD.Framework.Scenarios.Basic` namespace) does not support contextual scenarios any more - those tests have to be converted to extended scenario format (the functionality may be restored upon request).
 
-#### Uncovered changes
+### Uncovered changes
 
 In case of migration issues please browse [the LightBDD examples code](https://github.com/LightBDD/LightBDD/tree/master/examples) to see how projects looks with LightBDD 2, or ask on [project issues page](https://github.com/LightBDD/LightBDD/issues) for details.
 In case of any functionality missing in LightBDD version 2, please feel free to ask on [project issues page](https://github.com/LightBDD/LightBDD/issues).
