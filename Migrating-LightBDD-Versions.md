@@ -12,7 +12,7 @@ To see example tests projects written in LightBDD 2.x, please browse the [exampl
   * If upgrading from LightBDD.XUnit, ensure that LightBDD.XUnit2 is present (LightBDD.XUnit package can be removed after upgrade)
   * If LightBDD.MsTest package is used, please uninstall it, and install LightBDD.MsTest2 (that uses MsTest.Framework package)
   * The LightBDD.MbUnit is no longer supported
-* Add LightBDD.NUnit2 / LightBDD.NUnit3 / LightBDD.XUnit2 / LightBDD.MsTest2 namespaces in order to recognize `FeatureFixture` and `[Scenario]` attribute
+* Add `using LightBDD.NUnit2 / LightBDD.NUnit3 / LightBDD.XUnit2 / LightBDD.MsTest2` in test classes in order to recognize `FeatureFixture` and `[Scenario]` attribute
 * Change all scenario test method attributes from `[Test]/[TestMethod]/[Fact]/[Theory]` to `[Scenario]`
 * Update namespaces to properly recognize `Runner.RunScenario*()` extension methods:
   * `using LightBDD.Framework.Scenarios.Basic` for basic syntax
