@@ -13,6 +13,7 @@ To see example tests projects written in LightBDD 2.x, please browse the [exampl
   * If LightBDD.MsTest package is used, please uninstall it, and install LightBDD.MsTest2 (that uses MsTest.Framework package)
   * The LightBDD.MbUnit is no longer supported
 * Add `using LightBDD.NUnit2 / LightBDD.NUnit3 / LightBDD.XUnit2 / LightBDD.MsTest2` in test classes in order to recognize `FeatureFixture` and `[Scenario]` attribute
+* Add `using LightBDD.Framework` in test classes in order to recognize `[Label]`, `[FeatureDescription]` and `[ScenarioCategory]`
 * Change all scenario test method attributes from `[Test]/[TestMethod]/[Fact]/[Theory]` to `[Scenario]`
 * Update namespaces to properly recognize `Runner.RunScenario*()` extension methods:
   * `using LightBDD.Framework.Scenarios.Basic` for basic syntax
@@ -72,32 +73,32 @@ Below, there is a list of namespaces with corresponding features used to describ
   * `FormatBooleanAttribute`
   * `FormatCollectionAttribute`
 * `LightBDD.Framework.Scenarios.Basic`
-  * `BasicScenarioExtensions` allowing to call `Runner.RunScenario(...)` with basic scenario format
+  * `BasicScenarioExtensions` allowing to call scenarios with basic scenario format **`Runner.RunScenario(Given_...)`**
 * `LightBDD.Framework.Scenarios.Extended`
-  * `ExtendedScenarioExtensions` allowing to call `Runner.RunScenario(...)` with extended scenario format
+  * `ExtendedScenarioExtensions` allowing to call scenario with extended scenario format **`Runner.RunScenario(_ => Given_...)`**
 * `LightBDD.Framework.Scenarios.Contextual`
-  * `ContextualScenarioExtensions` allowing to call `Runner.WithContext(...)`
+  * `ContextualScenarioExtensions` allowing to call **`Runner.WithContext(...)`**
 * `LightBDD.XUnit2`
-  * `FeatureFixture`
+  * **`FeatureFixture`**
   * `FeatureFixtureAttribute`
-  * `LightBddScopeAttribute`
-  * `ScenarioAttribute`
+  * **`LightBddScopeAttribute`**
+  * **`ScenarioAttribute`**
   * `StepExecutionExtensions` allowing to call `StepExecution.Current.IgnoreScenario(...)`
 * `LightBDD.NUnit3`
-  * `FeatureFixture`
+  * **`FeatureFixture`**
   * `FeatureFixtureAttribute`
-  * `LightBddScopeAttribute`
-  * `ScenarioAttribute`
+  * **`LightBddScopeAttribute`**
+  * **`ScenarioAttribute`**
 * `LightBDD.NUnit2`
-  * `FeatureFixture`
+  * **`FeatureFixture`**
   * `FeatureFixtureAttribute`
-  * `LightBddScopeAttribute`
-  * `ScenarioAttribute`
+  * **`LightBddScopeAttribute`**
+  * **`ScenarioAttribute`**
 * `LightBDD.MsTest2`
-  * `FeatureFixture`
+  * **`FeatureFixture`**
   * `FeatureFixtureAttribute`
-  * `LightBddScope`
-  * `ScenarioAttribute`
+  * **`LightBddScope`**
+  * **`ScenarioAttribute`**
 
 Please note that less commonly used types are not listed here - please use Intellisense or tools like Resharper or browse [the LightBDD code](https://github.com/LightBDD/LightBDD) to locate them, or ask on [project issues page](https://github.com/LightBDD/LightBDD/issues) for details.
 
