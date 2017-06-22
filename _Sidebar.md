@@ -1,3 +1,4 @@
+* [[What Is New]]
 * [[Quick Start]]
 * [[Tests Structure and Conventions]]
 * [[Scenario Steps Definition]]
