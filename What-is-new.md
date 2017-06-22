@@ -137,3 +137,28 @@ configuration
 #### 4. Better async support
 
 The methods such as `Runner.RunScenarioAsync()` or `Runner.RunScenarioActionsAsync()` are now explicitly async which makes compiler suggesting that they should be awaited.
+
+#### 5. More detailed failure reasons
+
+The step and scenario failure reasons are more detailed now and includes step number, exception type, inner exception(s) as well as simplified call stack (up to 4 stack frames):
+```
+Step 4: NUnit.Framework.AssertionException :   Login should succeeded
+      Expected: True
+      But was:  False
+    
+    at NUnit.Framework.Assert.ReportFailure(String message)
+    at NUnit.Framework.Assert.That[TActual](TActual actual, IResolveConstraint expression, String message, Object[] args)
+    at LightBDD.Example.AcceptanceTests.NUnit3.Features.Login_feature.Then_the_login_operation_should_be_successful() in d:\dev\LightBDD\examples\LightBDD.Example.AcceptanceTests.NUnit3\Features\Login_feature.Steps.cs:line 58
+    at LightBDD.Framework.Scenarios.Basic.Implementation.BasicStepCompiler.StepExecutor.Execute(Object context, Object[] args)
+```
+
+It is possible now to control how exception details are captured by using `UpdateExceptionDetailsFormatter()` in [LightBDD Configuration](LightBDD-Configuration): 
+```c#
+configuration
+    .ExceptionHandlingConfiguration()
+    .UpdateExceptionDetailsFormatter(ex => ex.Message)
+```
+
+#### 6. VSIX templates for Visual Studio 2017
+
+The [VSIX item templates](https://marketplace.visualstudio.com/items?itemName=Suremaker.LightBDDforVisualStudio) have been updated to support Visual Studio 2017 including old-style and new-style csprojs (desktop, .NET Core and .NET Standard projects).
