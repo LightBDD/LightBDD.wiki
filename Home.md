@@ -1,6 +1,6 @@
 ### What's new
 
-To read what's new in LightBDD please contiue reading here: [What Is New](What-Is-New)
+To read what's new in LightBDD please continue reading here: [What Is New](What-Is-New)
 
 ### LightBDD documentation
 
