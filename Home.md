@@ -1,4 +1,8 @@
-### LightBDD documentation page
+### What's new
+
+To read what's new in LightBDD please contiue reading here: [What Is New](What-Is-New)
+
+### LightBDD documentation
 
 To read LightBDD 2.x documentation please continue reading here: [Quick Start](Quick-Start)
 
