@@ -29,7 +29,7 @@ Please note that `CompositeStep.DefineNew()` returns a composite builder with fl
 * `Build()` method should be called to return composite,
 * it is possible to add steps with basic and extended syntax with `AddSteps()` method,
 * it is possible to add asynchronous steps with basic and extended syntax with `AddAsyncSteps()` method (the method itself is synchronous),
-* it is possible to repeat `AddSteps() / AddAsyncSteps()` or even mix it,
+* it is possible to repeat `AddSteps() / AddAsyncSteps()` or even mix them,
 * it is possible to specify a context instance that would be shared between all sub-steps within the composite by using `CompositeStep.DefineNew().WithContext()` method.
 
 To learn more about basic, extended and contextual steps, please read [Scenario Steps Definition](Scenario-Steps-Definition) as the concept is identical.
