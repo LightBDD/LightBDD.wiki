@@ -80,7 +80,7 @@ Since version 2.2.0, a following list of integrations supports parameterized sce
 * LightBDD.XUnit2
 * LightBDD.MsTest2
 
-_Note: The LightBDD.NUnit2 project does not support parameterized scenarios (i.e. scenario name would be rendered like it does not have any parameters)._
+_Note: The LightBDD.NUnit2 project does not support parameterized scenarios (i.e. scenario name will be rendered like it does not have any parameters)._
 
 The scenario methods are formatted in the same way as parameterized steps, including [parameter value placement rules](#parameter-placement-rules) and [value formatting rules](#formatting-parameter-values).
 
