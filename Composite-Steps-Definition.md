@@ -38,9 +38,9 @@ _Note: The `CompositeStep.DefineNew()...Build()` does not execute sub-steps but 
 
 ### Using composite steps
 
-The composite steps can be then used to describe scenarios in the same way as regular steps:
-* the [Extended scenario](Scenario-Steps-Definition#extended-scenarios) syntax fully supports composite steps,
-* the [Basic scenario](Scenario-Steps-Definition#basic-scenarios) syntax supports composite steps only if `RunScenarioAsync` method is used due to fact that others will not accept non-void steps.
+Composite steps can be used to describe scenarios in the same way as regular steps:
+* the [extended scenario](Scenario-Steps-Definition#extended-scenarios) syntax fully supports composite steps,
+* the [basic scenario](Scenario-Steps-Definition#basic-scenarios) syntax supports composite steps only if `RunScenarioAsync` method is used due to fact that others will not accept non-void steps.
 
 Example usage:
 ```c#
@@ -85,12 +85,10 @@ SCENARIO: Ordering products
   STEP 2/4: WHEN customer adds products to basket...
 ```
 
-### Composite step examples
-
-To see composite steps in use, please take a look at:
+To see more examples of composite steps, please take a look at:
 * [Customer journey scenario](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Customer_journey.cs)
 * [Customer journey scenario steps](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Customer_journey.Steps.cs)
 
-The example above shows various ways of defining composite (basic, extended, contextual, async) as well as shows that it is possible to mix them.
+The example above shows various ways of defining composite (basic, extended, contextual, async) as well as shows that it is possible to mix them together.
 
 _Continue reading: [Formatting Parameterized Steps](Formatting-Parameterized-Steps)_
