@@ -1,8 +1,12 @@
 Page version: **2.x** / [1.x](Formatting-Parameterized-Steps-(v1.x))
 
+LightBDD supports parameterized methods formatting for:
+* [steps](#formatting-rules-for-parameterized-steps),
+* [scenarios](#formatting-parameterized-scenarios) (since version 2.2.0).
+
 ### Formatting rules for parameterized steps
 
-Parameterized steps can be used only with extended scenario definition syntax, like:
+Parameterized steps are supported with extended step definition syntax for scenarios:
 ```c#
 Runner.RunScenario(
 
@@ -19,15 +23,30 @@ private void Given_product_is_available_in_product_storage(string product)
 { /* ... */ }
 ```
 
+as well as for composite steps (since version 2.2.0):
+
+```c#
+private CompositeStep Given_a_product_in_the_basket()
+{
+	return CompositeStep.DefineNew().AddSteps(
+			_ => Given_product_is_in_stock("wooden desk"),
+			_ => When_customer_adds_product_to_the_basket("wooden desk"),
+			_ => Then_the_product_addition_should_be_successful())
+		.Build();
+}
+```
+
 The step name is formed from step type, step method name and values of passed parameters, where:
 * step type is capitalized and put at the beginning,
 * step method name is formatted according to standard rules (see [Tests Structure and Conventions](Tests-structure-and-conventions))
-* parameter values are converted to string and inserted in quotes into text, according to rules described below.
+* parameter values are converted to string and inserted in quotes into text, according to parameter placement rules described below.
 
-Rules for placing parameter values in step name bases on parameter name and are as follows (first matching rule would be used):
+### Parameter placement rules
+
+Rules for parameter value placement in name bases on parameter name and are as follows (first matching rule would be used):
 * it will replace first occurrence of variable name written in capital letters (```void Price_is_AMOUNT_dollars(int amount)``` => ```Price is "27" dollars```)
 * it will placed after first occurrence of variable name (```void Product_is_in_stock(string product)``` => ```Product "desk" is in stock```)
-* it will placed at the end of step name (```void Product_is_in_stock(string productId)``` => ```Product is in stock [productId: "ABC123"]```)
+* it will placed at the end of name (```void Product_is_in_stock(string productId)``` => ```Product is in stock [productId: "ABC123"]```)
 
 ### Capturing step parameter values
 
@@ -54,7 +73,53 @@ Scenario: Receiving invoice for products [Ticket-4] - Ignored (25ms)
 		Step 5: Not implemented yet
 ```
 
-### Formatting step parameter values
+### Formatting parameterized scenarios
+
+Since version 2.2.0, a following list of integrations supports parameterized scenario names:
+* LightBDD.NUnit3
+* LightBDD.XUnit2
+* LightBDD.MsTest2
+
+_Note: The LightBDD.NUnit2 project does not support parameterized scenarios (i.e. scenario name would be rendered like it does not have any parameters)._
+
+The scenario methods are formatted in the same way as parameterized steps, including [parameter value placement rules](#parameter-placement-rules) and [value formatting rules](#formatting-parameter-values).
+
+Example code:
+```c#
+[Scenario]
+[TestCase(2, 3)]
+[TestCase(3, -2)]
+public void Adding_X_to_Y(int x, int y)
+{
+    Runner.RunScenario(
+        _ => Given_a_calculator(),
+        _ => When_I_add_X_to_Y(x, y),
+        _ => Then_the_result_should_be_Z(x + y));
+}
+```
+
+Example output:
+```
+SCENARIO: Adding "2" to "3"
+  STEP 1/3: GIVEN a calculator...
+  STEP 1/3: GIVEN a calculator (Passed after 11ms)
+  STEP 2/3: WHEN I add "2" to "3"...
+  STEP 2/3: WHEN I add "2" to "3" (Passed after <1ms)
+  STEP 3/3: THEN the result should be "5"...
+  STEP 3/3: THEN the result should be "5" (Passed after <1ms)
+  SCENARIO RESULT: Passed after 92ms
+
+SCENARIO: Adding "3" to "-2"
+  STEP 1/3: GIVEN a calculator...
+  STEP 1/3: GIVEN a calculator (Passed after <1ms)
+  STEP 2/3: WHEN I add "3" to "-2"...
+  STEP 2/3: WHEN I add "3" to "-2" (Passed after <1ms)
+  STEP 3/3: THEN the result should be "1"...
+  STEP 3/3: THEN the result should be "1" (Passed after <1ms)
+  SCENARIO RESULT: Passed after 9ms
+```
+
+### Formatting parameter values
 
 By default, a value of **ToString()** method is used to display parameter value. The easiest way to make custom type displaying properly is to override this method.
 

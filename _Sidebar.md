@@ -2,6 +2,7 @@
 * [[Quick Start]]
 * [[Tests Structure and Conventions]]
 * [[Scenario Steps Definition]]
+* [[Composite Steps Definition]]
 * [[Formatting Parameterized Steps]]
 * [[Test Progress Notification]]
 * [[Generating Reports]]

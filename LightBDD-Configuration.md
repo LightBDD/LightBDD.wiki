@@ -135,10 +135,16 @@ namespace LightBDD.Example.AcceptanceTests.MsTest2
 * **StepTypeConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
   Allows to configure predefined step types and repeated step replacement (described in [Scenario Steps Definition](Scenario-Steps-Definition#Steps-auto-grouping)).
+  Since version 2.2.0 it allows also to specify a method determining if given lambda parameter name should be used as step type or not.
 
 * **ExecutionExtensionsConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
   Allows to enable additional LightBDD extensions for scenario and step execution.
+
+* **ExceptionHandlingConfiguration()**<br>
+  Namespace: *LightBDD.Core.Configuration*<br>
+  Availability: since version 2.2.0
+  Allows to configure what failure scenario/step details are captured.
 
 * **FeatureProgressNotifierConfiguration()**<br>
   Namespace: *LightBDD.Framework.Notification.Configuration*<br>
