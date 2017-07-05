@@ -94,6 +94,8 @@ Assert.Ignore() / Assert.Inconclusive() / StepExecution.Current.IgnoreScenario()
 StepExecution.Current.Bypass()|Bypassed|Continue|Passed|Bypassed
 no exceptions|Passed|Continue|Passed|Passed
 
+_Note: please note that applying `[Ignore]` attribute on scenario method will effect with test being ignored in the test framework, but it will not appear in the report as `Runner.RunScenario()` would be never executed._
+
 **Naming convention**
 
 The **naming convention** for all names used by **LightBDD** is that the `_` character is replaced with *white space* - for more details see [DefaultNameFormatter](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Formatting/DefaultNameFormatter.cs) class.
