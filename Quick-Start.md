@@ -82,8 +82,8 @@ In order to integrate with chosen test framework, one of the following nuget pac
 * LightBDD.MsTest2
 
 After chosen package is added, please add following code to the test assembly to enable the integration:
-* For **NUnit 2/3** or **xUnit** integration, a following code has to be added: `[assembly: LightBddScope]`
-* For **MsTest** integration, a following code has to be added:
+* For **NUnit 2/3** or **xUnit 2** integration: `[assembly: LightBddScope]`
+* For **MsTest 2** integration:
   ```c#
   [TestClass]
   public class LightBddIntegration
