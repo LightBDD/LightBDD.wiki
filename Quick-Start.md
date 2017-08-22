@@ -71,8 +71,41 @@ To use them, please install [LightBDD for Visual Studio](https://marketplace.vis
 
 Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition) section.
 
-### Test running:
-**LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / ~~[MbUnit](https://code.google.com/p/mb-unit/)~~ / [MsTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework/) / [xUnit](http://xunit.github.io/)), so the tests can be run in the same way as regular unit tests.
+### Choosing integration
+
+**LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / ~~[MbUnit](https://code.google.com/p/mb-unit/)~~ / [MsTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework/) / [xUnit](http://xunit.github.io/)) to run the tests.
+
+In order to integrate with chosen test framework, one of the following nuget package has to be added to the test project:
+* LightBDD.NUnit3
+* LightBDD.NUnit2
+* LightBDD.XUnit2
+* LightBDD.MsTest2
+
+After chosen package is added, please add following code to the test assembly to enable the integration:
+* For **NUnit 2/3** or **xUnit** integration, a following code has to be added: `[assembly: LightBddScope]`
+* For **MsTest** integration, a following code has to be added:
+  ```c#
+  [TestClass]
+  public class LightBddIntegration
+  {
+      [AssemblyInitialize]
+      public static void Setup(TestContext testContext) { LightBddScope.Initialize(); }
+      [AssemblyCleanup]
+      public static void Cleanup() { LightBddScope.Cleanup(); }
+  }
+  ```
+
+If tests are run without integration in place, their execution will fail with message like following one (NUnit3 example):
+```
+LightBddScopeAttribute is not defined in the project. Please ensure that following attribute, 
+or attribute extending it is defined at assembly level: [assembly:LightBddScopeAttribute]
+```
+
+More information about supported test frameworks, differences and integration details can be found on [Test Framework Integrations](Test-Framework-Integrations) page.
+
+### Running tests
+
+After underlying test framework is chosen, the LightBDD tests can be run in exactly the same way as regular tests in that framework.
 
 During run, the test progress will be printed on console, like:
 ```
