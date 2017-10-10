@@ -1,3 +1,229 @@
+### Releases
+
+* [LightBDD 2.3.0](#lightbdd-230)
+  * [1. Multi assert support for steps](1-multi-assert-support-for-steps)
+  * [2. Declarative way for ignoring scenarios and steps](2-Declarative-way-for-ignoring-scenarios-and-steps)
+  * [3. Improved scenario/step parameter formatting](3-Improved-scenariostep-parameter-formatting)
+  * [4. Fluent interface for scenario definition](4-Fluent-interface-for-scenario-definition)
+* [LightBDD 2.2.0](#lightbdd-220)
+  * [1. Capturing scenario parameters](1-Capturing-scenario-parameters)
+  * [2. Composite steps](2-Composite-steps)
+  * [3. Relaxed rules about step lambda parameter names](3-Relaxed-rules-about-step-lambda-parameter-names)
+  * [4. Better async support](4-Better-async-support)
+  * [5. More detailed failure reasons](5-More-detailed-failure-reasons)
+  * [6. VSIX templates for Visual Studio 2017](6-VSIX-templates-for-Visual-Studio-2017)
+
+### LightBDD 2.3.0
+
+#### 1. Multi assert support for steps
+
+The default behavior of LightBDD runner is to stop execution on first failed or ignored step. In most cases the fail fast approach is an expected behavior, however there are scenarios where it is useful to see all failures (such as when we are asserting multiple fields of the API response or checking various parameter combinations for given algorithm).
+
+With this version of LightBDD a **MultiAssertAttribute** has been added and it can be applied on _scenario_ or _composite step_ method. When applied, all direct sub-steps belonging to the parent will be executed irrespectively to the previous step result and their failure status would be reported after all sub-steps are finished.
+
+Example code:
+```c#
+[Label("Ticket-13")]
+[Scenario]
+[MultiAssert]
+public void Adding_numbers()
+{
+    Runner.RunScenario(
+        _ => Given_a_calculator(),
+        _ => Then_adding_X_to_Y_should_give_RESULT(2, 3, 5),
+        _ => Then_adding_X_to_Y_should_give_RESULT(-3, 2, -1),
+        _ => Then_adding_X_to_Y_should_give_RESULT(0, 1, 1),
+        _ => Then_adding_X_to_Y_should_give_RESULT(-2, -1, -3));
+}
+```
+
+Example output:
+
+[[images/what-is-new_multiassertattribute_1.png]]
+
+_Note: The MultiAssertAttribute applies only on direct sub-steps, which means that if current scenario/step has a sub-step that is a composite, it's sub-steps will execute in normal way. The MultiAssertAttribute has to be applied explicitly on that composite step as well in order to run those sub-steps in multi-assert mode._
+
+To see example usage, please check [Calculator_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Calculator_feature.cs).
+
+#### 2. Declarative way for ignoring scenarios and steps
+
+The **IgnoredScenarioAttribute** has been added to all integrations (LightBDD.NUnit3, LightBDD.NUnit2, LightBDD.XUnit2, LightBDD.MsTest2) and can be applied on scenario method or any step method to immediately ignore it when runner start executing it.
+
+This attribute should be now used instead of test framework specific `[Ignore]` or `[Fact(Skip="reason")]` attributes, because scenarios ignore with **IgnoredScenarioAttribute** will be included in execution reports.
+
+Example code for ignored scenario:
+```c#
+[Scenario]
+[IgnoreScenario("Not implemented yet")]
+public async Task Successful_payment()
+{
+    await Runner.RunScenarioAsync(
+        _ => Given_customer_has_some_products_in_basket(),
+        _ => Given_customer_has_enough_money_to_pay_for_products(),
+        _ => When_customer_requests_to_pay(),
+        _ => Then_payment_should_be_successful());
+}
+```
+
+Example output:
+
+[[images/what-is-new_ignored_scenario_1.png]]
+
+
+Example code with ignored step:
+```c#
+[Scenario]
+public async Task Successful_payment()
+{
+    await Runner.RunScenarioAsync(
+        _ => Given_customer_has_some_products_in_basket(),
+        _ => Given_customer_has_enough_money_to_pay_for_products(),
+        _ => When_customer_requests_to_pay(),
+        _ => Then_payment_should_be_successful());
+}
+
+[IgnoreScenario("Not implemented yet")]
+private async Task Given_customer_has_enough_money_to_pay_for_products()
+{
+    /* ... */
+}
+```
+
+Example output:
+
+[[images/what-is-new_ignored_scenario_2.png]]
+
+#### 3. Improved scenario/step parameter formatting
+
+The scenario/step parameter formatting feature has been significantly reworked:
+* a default formatter for collections (implementing `IEnumerable`) and dictionaries (implementing `IDictionary`) has been added, so that any parameters of those types will be formatted by LightBDD without need of specifying `[Format*]` attributes,
+* the formatting of the collections (both, default and attribute based) has been extended to honor custom formatting of collection items,
+* the null values are formatted now as `<null>` instead of empty string,
+* it is possible now to specify multiple `[Format*]` attributes on a parameter, where first attribute that can format given type will be used (based on `Order` property and `CanFormat()` method of the attribute),
+* **FormatAttribute** has been extended with `SupportedType` property that is used to specify which type (including descendants) it applies to,
+* it is now possible to register custom formatters on a assembly level with `configuration.ValueFormattingConfiguration()` and `RegisterExplicit()` or `RegisterGeneral()` methods, where
+  * `RegisterExplicit()` is used to register formatter for specific, closed type, such as `string` or `DateTime`,
+  * `RegisterGeneral()` is used to register formatter for any type that would fulfil the criteria specified in `CanFormat()` method of the formatter,
+* a `ISelfFormattable` interface has been added, allowing to implement formatting method on the type.
+
+The rules for picking a valid formatter for given parameter value is following now:
+1. if value is null, it is formatted as `<null>`, otherwise
+2. all attributes that are applied on the parameter declaration and extend `ParameterFormatterAttribute` are sorted by `Order` property and first matching is used (based on `CanFormat()` method), otherwise
+3. if type implements `ISelfFormattable`, it is used then, otherwise
+4. matching strict formatter is used if defined in `ValueFormattingConfiguration`, otherwise,
+5. the first matching general formatter that is defined in `ValueFormattingConfiguration` is used (they are evaluated in registration order), otherwise
+6. value is formatted with `string.Format()` method.
+
+Example code:
+```c#
+[assembly: ConfiguredLightBddScope]
+/* ... */
+
+internal class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration
+            .ValueFormattingConfiguration()
+            // default formatting for all dates
+            .RegisterExplicit(typeof(DateTime), new DateTimeValueFormatter());
+    }
+}
+
+internal class DateTimeValueFormatter : IValueFormatter
+{
+    public string FormatValue(object value, IValueFormattingService formattingService)
+    {
+        var date = (DateTime)value;
+        return date.ToString("yyyy-MM-dd HH:mm");
+    }
+}
+
+public class My_feature : FeatureFixture
+{
+    [Scenario]
+    public void My_scenario()
+    {
+        Runner.RunScenario(
+            _ => Given_there_are_invoices_for_dates(
+                new DateTime(2015, 01, 01), 
+                new DateTime(2015, 02, 01), 
+                new DateTime(2015, 03, 02)),
+            _ => When_I_request_invoices_before_date(new DateTime(2015, 03, 01)),
+            _ => Then_I_should_get_invoices_with_dates(
+                new DateTime(2015, 01, 01), 
+                new DateTime(2015, 02, 01)));
+    }
+
+    // default collection formatting and default date formatting
+    private void Given_there_are_invoices_for_dates(params DateTime[] dates)
+    {
+    }
+
+    // default date formatting
+    private void When_I_request_invoices_before_date(DateTime date)
+    {
+    }
+
+    // custom formatting for dates, while preserving default collection formatting
+    private void Then_I_should_get_invoices_with_dates([Format("date={0:yyyy/MM/dd}", SupportedType = typeof(DateTime))] params DateTime[] dates)
+    {
+    }
+}
+```
+
+Example outcome:
+```
+SCENARIO: My scenario
+  STEP 1/3: GIVEN there are invoices for dates "2015-01-01 00:00, 2015-02-01 00:00, 2015-03-02 00:00"...
+  STEP 1/3: GIVEN there are invoices for dates "2015-01-01 00:00, 2015-02-01 00:00, 2015-03-02 00:00" (Passed after 9ms)
+  STEP 2/3: WHEN I request invoices before date "2015-03-01 00:00"...
+  STEP 2/3: WHEN I request invoices before date "2015-03-01 00:00" (Passed after <1ms)
+  STEP 3/3: THEN I should get invoices with dates "date=2015/01/01, date=2015/02/01"...
+  STEP 3/3: THEN I should get invoices with dates "date=2015/01/01, date=2015/02/01" (Passed after <1ms)
+  SCENARIO RESULT: Passed after 54ms
+```
+
+#### 4. Fluent interface for scenario definition
+
+It is possible now to define scenarios in fluent way and mix basic, extended, async and sync steps together (however at the cost of test readability). The use case for fluent scenario definitions is when scenario is constructed in programmatic manner (like when number of steps varies on input data or other dynamic reasons).
+
+Example code:
+
+```c#
+using LightBDD.Framework;
+using LightBDD.Framework.Scenarios.Basic;
+using LightBDD.Framework.Scenarios.Extended;
+using LightBDD.Framework.Scenarios.Fluent;
+using LightBDD.NUnit3;
+
+/* .. */
+
+[Label("Ticket-14")]
+[Scenario]
+public async Task Browsing_invoices()
+{
+    await Runner
+        .NewScenario()
+        .AddAsyncSteps(
+            _ => Given_invoice("Invoice-1"),
+            _ => Given_invoice("Invoice-2"))
+        .AddSteps(
+            When_I_request_all_historical_invoices)
+        .AddSteps(
+            _ => Then_I_should_see_invoices("Invoice-1", "Invoice-2"))
+        .RunAsync();
+}
+```
+
+The fluent scenario definition is:
+* initiated with `.NewScenario()` method that can be called directly on `Runner` or `Runner.WithContext(/* ... */)`,
+* finished with `.RunAsync()` that executes the scenario.
+
+_Note: The basic syntax is available only if `.NewScenario()` is called without context._
+
+To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Invoice_history_feature.cs).
+
 ### LightBDD 2.2.0
 
 #### 1. Capturing scenario parameters
