@@ -2,16 +2,16 @@
 
 * [LightBDD 2.3.0](#lightbdd-230)
   * [1. Multi assert support for steps](#1-multi-assert-support-for-steps)
-  * [2. Declarative way for ignoring scenarios and steps](#2-Declarative-way-for-ignoring-scenarios-and-steps)
-  * [3. Improved scenario/step parameter formatting](#3-Improved-scenariostep-parameter-formatting)
-  * [4. Fluent interface for scenario definition](#4-Fluent-interface-for-scenario-definition)
+  * [2. Declarative way for ignoring scenarios and steps](#2-declarative-way-for-ignoring-scenarios-and-steps)
+  * [3. Improved scenario/step parameter formatting](#3-improved-scenariostep-parameter-formatting)
+  * [4. Fluent interface for scenario definition](#4-fluent-interface-for-scenario-definition)
 * [LightBDD 2.2.0](#lightbdd-220)
-  * [1. Capturing scenario parameters](#1-Capturing-scenario-parameters)
-  * [2. Composite steps](#2-Composite-steps)
-  * [3. Relaxed rules about step lambda parameter names](#3-Relaxed-rules-about-step-lambda-parameter-names)
-  * [4. Better async support](#4-Better-async-support)
-  * [5. More detailed failure reasons](#5-More-detailed-failure-reasons)
-  * [6. VSIX templates for Visual Studio 2017](#6-VSIX-templates-for-Visual-Studio-2017)
+  * [1. Capturing scenario parameters](#1-capturing-scenario-parameters)
+  * [2. Composite steps](#2-composite-steps)
+  * [3. Relaxed rules about step lambda parameter names](#3-relaxed-rules-about-step-lambda-parameter-names)
+  * [4. Better async support](#4-better-async-support)
+  * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
+  * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
 
 ### LightBDD 2.3.0
 
