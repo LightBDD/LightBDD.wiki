@@ -19,7 +19,7 @@
 
 The default behavior of LightBDD runner is to stop execution on first failed or ignored step. In most cases the fail fast approach is an expected behavior, however there are scenarios where it is useful to see all failures (such as when we are asserting multiple fields of the API response or checking various parameter combinations for given algorithm).
 
-With this version of LightBDD a **MultiAssertAttribute** has been added and it can be applied on _scenario_ or _composite step_ method. When applied, all direct sub-steps belonging to the parent will be executed irrespectively to the previous step result and their failure status would be reported after all sub-steps are finished.
+With this version of LightBDD a **MultiAssertAttribute** has been added and it can be applied on _scenario_ or _[composite step](Composite-Steps-Definition)_ method. When applied, all direct sub-steps belonging to the parent will be executed irrespectively to the previous step result and their failure status will be reported after all sub-steps are finished.
 
 Example code:
 ```c#
