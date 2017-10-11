@@ -250,5 +250,49 @@ The following table summarizes the differences between synchronous and asynchron
   Expected step signature: `void Given_...()` or `async void Given_...()`<br>
   Expected Runner usage: `await Runner.RunScenarioActionsAsync(...)` or `return Runner.RunScenarioActionsAsync(...)`<br>
   Availability: basic / extended scenarios
+
+### Fluent scenarios
+
+Namespace: **LightBDD.Framework.Scenarios.Fluent**
+
+Since 2.3.0 version, it is possible to define scenarios in fluent way and mix basic, extended, async and sync steps together, however at the cost of test readability. 
+
+The use case for fluent scenario definitions is when scenario is constructed in programmatic manner (like when number of steps varies on input data or other dynamic reasons).
+
+Example code:
+
+```c#
+using LightBDD.Framework;
+using LightBDD.Framework.Scenarios.Basic;
+using LightBDD.Framework.Scenarios.Extended;
+using LightBDD.Framework.Scenarios.Fluent;
+using LightBDD.NUnit3;
+
+/* .. */
+
+[Label("Ticket-14")]
+[Scenario]
+public async Task Browsing_invoices()
+{
+    await Runner
+        .NewScenario()
+        .AddAsyncSteps(
+            _ => Given_invoice("Invoice-1"),
+            _ => Given_invoice("Invoice-2"))
+        .AddSteps(
+            When_I_request_all_historical_invoices)
+        .AddSteps(
+            _ => Then_I_should_see_invoices("Invoice-1", "Invoice-2"))
+        .RunAsync();
+}
+```
+
+The fluent scenario definition is:
+* initiated with `.NewScenario()` method that can be called directly on `Runner` or `Runner.WithContext(/* ... */)`,
+* finished with `.RunAsync()` that executes the scenario.
+
+_Note: The basic syntax is available only if `.NewScenario()` is called without context._
+
+To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Invoice_history_feature.cs).
   
 _Continue reading: [Composite Steps Definition](Composite-Steps-Definition)_
