@@ -16,6 +16,8 @@ class level **[FeatureDescription]** attribute, NUnit **[Description]** attribut
 class level **[Label]** attribute | can be used to correlate feature with *ticket number* | optional, multiple allowed
 class level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute | associates all feature scenarios with a *logical group* like *business epic* | optional, multiple allowed, attribute type mixing allowed, equivalent of applying those categories to each test method in class
 
+_Note: The LightBDD feature classes should derive from **FeatureFixture**._
+
 #### Test method
 
 Test methods are treated as **Scenarios**, where:
@@ -26,6 +28,8 @@ method level **[Scenario]** attribute | represents method to be scenario| It is 
 method name|scenario name|preferred method names with underscores
 method level **[Label]** attribute | can be used to correlate scenario with *ticket number* | optional, multiple allowed
 method level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute | associates scenario with a *logical group* like *business epic*| optional, multiple allowed, attribute type mixing allowed, scenario would be associated to all categories defined on test method level and class level
+method level **[MultiAssert]** attribute | can be used to instruct runner to run all its direct sub-steps no matter of their outcome and collect results after all are finished | optional; it overrides the default behavior where scenario execution will stop on first failed/ignored step
+method level **[IgnoreScenario]** attribute | can be used to instruct runner to mark scenario as **ignored** without executing it and include it in reports | optional
 
 
 #### Test method body
@@ -35,6 +39,8 @@ The test method body is a single call to **Runner.RunScenario()** with list of m
 Code|Meaning|Notes
 -----|---------|------
 method name |step name|preferred method names with underscores
+method level **[MultiAssert]** attribute | if step is a [composite](Composite-Steps-Definition), it can be used to instruct runner to run all its direct sub-steps no matter of their outcome and collect results after all are finished | optional; it overrides the default behavior where composite step execution will stop on first failed/ignored sub-step
+method level **[IgnoreScenario]** | can be used to instruct runner to mark step as `Ignored` without executing it | optional
 
 See example below:
 ```c#
@@ -69,32 +75,36 @@ Please note that LightBDD supports multiple formats of scenario definitions - fo
 
 **Acceptance tests definition and implementation separation**
 
-An important convention in **LightBDD** is that acceptance tests are divided into two separate files:
+An important convention in **LightBDD** is that acceptance tests should be divided into two separate files:
 * acceptance tests definition part containing easy to read scenarios,
 * implementation part containing scenario test implementation.
 With it, all tests written with **LightBDD** would be easy to read even by people who are not experts in writing code and to maintain by developers.
 
 **Steps behavior**
 
-Steps behavior is interpreted as follows:
+The default steps behavior is interpreted as follows:
 * if all steps exit without exception, the scenario finishes with **passed** status,
-* if a given step has **Assert.Ignore()** (NUnit) or **Assert.Inconclusive()** (NUnit/MsTest) or **StepExecution.Current.IgnoreScenario()** (xUnit), other steps are not executed and the scenario finishes with **ignored** status,
+* if a given step has **[IgnoreScenario]** attribute or call **Assert.Ignore()** (NUnit) or **Assert.Inconclusive()** (NUnit/MsTest) or **StepExecution.Current.IgnoreScenario()** (xUnit), other steps are not executed and the scenario finishes with **ignored** status,
 * if a given step throws any exception, other steps are not executed and scenario finishes with **failed** status,
 
 Steps can also finish with **bypassed** status if **StepExecution.Current.Bypass()** method is called. Such steps however would not stop scenario execution. The scenario result would be as follows:
 * if all others steps are passed/bypassed, the test would be reported as passed in testing framework, but LightBDD would report it as **bypassed**,
 * if any consecutive step would be ignored or failed, the entire scenario would finish in a way described above.
 
-A table below shows steps behavior. A first matching row would correspond to overall scenario status.
+A table below shows steps behavior. A first matching row will correspond to overall scenario status.
 
 Trigger|Step result|Scenario behavior|Test result|Scenario result
 -------|-----------|-----------------|-----------|---------------
 Assert.Fail() / exception|Failed|Stop|Failed|Failed
-Assert.Ignore() / Assert.Inconclusive() / StepExecution.Current.IgnoreScenario()|Ignored|Stop|Ignored / Skipped / Inconclusive|Ignored
+[IgnoreScenario] / Assert.Ignore() / Assert.Inconclusive() / StepExecution.Current.IgnoreScenario()|Ignored|Stop|Ignored / Skipped / Inconclusive|Ignored
 StepExecution.Current.Bypass()|Bypassed|Continue|Passed|Bypassed
 no exceptions|Passed|Continue|Passed|Passed
 
-_Note: please note that applying `[Ignore]` attribute on scenario method will effect with test being ignored in the test framework, but it will not appear in the report as `Runner.RunScenario()` would be never executed._
+_Note: please note that applying underlying test framework `[Ignore]` or `[Fact(Skip="reason")]` attribute on scenario method will effect with test being ignored in the test framework, but it will not appear in the report as `Runner.RunScenario()` would be never executed._
+
+**MultiAssertAttribute**
+
+If **[MultiAssert]** attribute is applied on a scenario method or [composite step](Composite-Steps-Definition) method, runner will always execute all direct sub-steps of the scenario/composite irrespectively to the previous sub-step result and their failure status will be reported after all sub-steps are finished. The overall status of parent step/scenario will be set to the most severe status of its sub-steps.
 
 **Naming convention**
 
