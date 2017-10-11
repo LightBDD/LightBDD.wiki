@@ -40,7 +40,7 @@ Code|Meaning|Notes
 -----|---------|------
 method name |step name|preferred method names with underscores
 method level **[MultiAssert]** attribute | if step is a [composite](Composite-Steps-Definition), it can be used to instruct runner to run all its direct sub-steps no matter of their outcome and collect results after all are finished | optional; it overrides the default behavior where composite step execution will stop on first failed/ignored sub-step
-method level **[IgnoreScenario]** | can be used to instruct runner to mark step as `Ignored` without executing it | optional
+method level **[IgnoreScenario]** | can be used to instruct runner to mark step as **ignored** without executing it | optional
 
 See example below:
 ```c#
