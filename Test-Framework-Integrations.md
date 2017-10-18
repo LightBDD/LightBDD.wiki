@@ -2,8 +2,8 @@ Page version: **2.x** / [1.x](Test-Framework-Integrations-(v1.x))
 
 ### LightBDD.NUnit3
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 3.x on:
-* .NET Framework 4.5 
-* .NET Standard 1.6
+* .NET Framework (>= 4.5)
+* .NET Standard (>=1.6)
 
 ```c#
 [assembly: LightBddScope]
@@ -44,7 +44,7 @@ The **DefaultProgressNotifier** is used by default to report execution progress 
 
 ### LightBDD.NUnit2
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 2.x on:
-* .NET Framework 4.5
+* .NET Framework (>=4.5)
 
 ```c#
 [assembly: LightBddScope]
@@ -85,8 +85,8 @@ The **DefaultProgressNotifier** is used by default to report execution progress 
 
 ### LightBDD.MsTest2
 **LightBDD** supports [MSTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework) on:
-* .NET Framework 4.5 
-* .NET Standard 1.3
+* .NET Framework (>=4.5)
+* .NET Standard (>=1.3)
 
 ```c#
 [TestClass]
@@ -138,8 +138,8 @@ Please note that MsTest instantiates a new test instance for each test method. B
 
 ### LightBDD.XUnit2
 **LightBDD** supports [xUnit](http://xunit.github.io/) series 2.x on:
-* .NET Framework 4.5 
-* .NET Standard 1.3
+* .NET Framework (>=4.5)
+* .NET Standard (>=1.3)
 
 ```c#
 [assembly: LightBddScope]
