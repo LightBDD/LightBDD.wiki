@@ -1,5 +1,7 @@
 ### Releases
 
+* [LightBDD 2.3.1](#lightbdd-231)
+  * [1. Fixed "Tests accessing Application Settings fails on NET45x with SerializationException"](#1-fixed-tests-accessing-application-settings-fails-on-net45x-with-serializationexception)
 * [LightBDD 2.3.0](#lightbdd-230)
   * [1. Multi assert support for steps](#1-multi-assert-support-for-steps)
   * [2. Declarative way for ignoring scenarios and steps](#2-declarative-way-for-ignoring-scenarios-and-steps)
@@ -12,6 +14,23 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.3.1
+
+#### 1. Fixed "Tests accessing Application Settings fails on NET45x with SerializationException"
+
+It is a fix for [#73](https://github.com/LightBDD/LightBDD/issues/73) issue where LightBDD targeting NET45x was not able to execute tests accessing Application Settings and failing with exception:
+```
+System.Runtime.Serialization.SerializationException : Type 'LightBDD.NUnit2.Implementation.TestContextProvider' in assembly 'LightBDD.NUnit2, Version=2.3.0.0, Culture=neutral, PublicKeyToken=null' is not marked as serializable.
+		at System.AppDomain.GetHostEvidence(Type type)
+		at System.Security.Policy.AppDomainEvidenceFactory.GenerateEvidence(Type evidenceType)
+		at System.Security.Policy.Evidence.GenerateHostEvidence(Type type, Boolean hostCanGenerate)
+		at System.Security.Policy.Evidence.GetHostEvidenceNoLock(Type type)
+```
+
+The issue was affecting:
+* LightBDD targeting NET45x only (the same tests were working correctly for LightBDD targeting >= NET46),
+* LightBDD.NUnit2, LightBDD.XUnit2, LightBDD.MsTest2 integrations.
 
 ### LightBDD 2.3.0
 
