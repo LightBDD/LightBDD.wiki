@@ -125,7 +125,7 @@ The scenario/step parameter formatting feature has been significantly reworked:
   * `RegisterGeneral()` is used to register formatter for any type that would fulfil the criteria specified in `CanFormat()` method of the formatter,
 * a `ISelfFormattable` interface has been added, allowing to implement formatting method on the type.
 
-The rules for picking a valid formatter for given parameter value is following now:
+The rules for picking a valid formatter for given parameter value are following now:
 1. if value is null, it is formatted as `<null>`, otherwise
 2. all attributes that are applied on the parameter declaration and extend `ParameterFormatterAttribute` are sorted by `Order` property and first matching is used (based on `CanFormat()` method), otherwise
 3. if type implements `ISelfFormattable`, it is used then, otherwise
