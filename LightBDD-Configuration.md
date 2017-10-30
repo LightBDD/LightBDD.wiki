@@ -154,4 +154,9 @@ namespace LightBDD.Example.AcceptanceTests.MsTest2
   Namespace: *LightBDD.Framework.Formatting.Configuration*<br>
   Allows to configure feature/scenario/step name formatting.
 
+* **ValueFormattingConfiguration()**<br>
+  Namespace: *LightBDD.Core.Configuration*<br>
+  Availability: since version 2.3.0
+  Allows to configure default formatters used to format scenarios/step parameters.
+
 _Continue reading: [Migrating LightBDD Versions](Migrating-LightBDD-Versions)_
