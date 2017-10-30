@@ -121,13 +121,63 @@ SCENARIO: Adding "3" to "-2"
 
 ### Formatting parameter values
 
-By default, a value of **ToString()** method is used to display parameter value. The easiest way to make custom type displaying properly is to override this method.
+LightBDD offers various ways to format parameter values, including:
+* [ToString method](#formatting-with-tostring-method),
+* [ISelfFormattable interface](#formatting-with-iselfformattable),
+* [FormatAttribue](#formatting-with-formatattribute),
+* [(Pre)configured formatters](#formatting-with-preconfigured-formatters)
 
-It is also possible to use **FormatAttribute** or more generic **ParameterFormatterAttribute** to control formatting of given parameter.
+The rules for picking a valid formatter for given parameter value are following:
+1. if value is null, it is formatted as `<null>`, otherwise
+2. all attributes that are applied on the parameter declaration and extend `ParameterFormatterAttribute` are sorted by `Order` property and first matching is used (based on `CanFormat()` method), otherwise
+3. if type implements `ISelfFormattable`, it is used then, otherwise
+4. matching strict formatter is used if defined in `ValueFormattingConfiguration`, otherwise,
+5. the first matching general formatter that is defined in `ValueFormattingConfiguration` is used (they are evaluated in registration order), otherwise
+6. value is formatted with `string.Format()` method.
+
+Please also note that since version 2.3.0, there are default formatters registered globally for:
+* dictionaries,
+* collections,
+
+where their default behaviour can be customized with [(Pre)configured formatters](#formatting-with-preconfigured-formatters).
+
+#### Formatting with ToString method
+The easiest way to make custom type displaying proper text when it is used as a scenario/step parameter is to override it's **ToString**() method.
+
+Sample code:
+```c#
+class MyParameter
+{
+    public override string ToString()
+    {
+        return "my parameter value";
+    }
+}
+
+/* ... */
+
+void Given_parameter(MyParameter parameter) { /* ... */ }
+```
+
+Sample output:
+```
+Step 1/2: GIVEN parameter "my parameter value"
+```
+
+#### Formatting with ISelfFormattable
+Available since version 2.3.0.
+
+If parameter type requires more complex formatting than just overriding `ToString`() method, it is possible to implement `LightBDD.Core.Formatting.Values.ISelfFormattable` interface and get access to `IValueFormattingService` interface offering:
+* `CultureInfo GetCultureInfo()` method providing [configured culture info](LightBDD-Configuration#configurable-lightbdd-features) instance that should be used for formatting value,
+* `string FormatValue(object value)` method allowing to format properties/fields of the formatted class with other configured formatters.
+
+#### Formatting with FormatAttribute
+
+LightBDD allows also to customize how parameters are formatted in given step/scenario method with the usage of attributes deriving from **ParameterFormatterAttribute**.
 
 The **FormatAttribute** allows to specify format string, as presented below:
 ```c#
-void The_invoice_should_contain_product_with_price_of_AMOUNT(
+void Then_the_invoice_should_contain_product_with_price_of_AMOUNT(
      string product, [Format("{0:£0.00#}")]decimal amount)
 {
    /* ... */
@@ -135,7 +185,7 @@ void The_invoice_should_contain_product_with_price_of_AMOUNT(
 ```
 The example output of this step would be:
 ```
-Step 6/7: AND Invoice contains product "wooden desk" with price of "£62.00"
+Step 6/7: THEN the invoice should contain product "wooden desk" with price of "£62.00"
 ```
 If given format is applicable in multiple steps, it is possible to create own attribute deriving from it, like:
 ```c#
@@ -144,32 +194,146 @@ class GbpAttribute : FormatAttribute
     public GbpAttribute() : base("{0:£0.00#}") { }
 }
 /* ... */
-void The_invoice_should_contain_product_with_price_of_AMOUNT(
+void Then_the_invoice_should_contain_product_with_price_of_AMOUNT(
      string product, [Gbp]decimal amount)
 {
 }
 ```
 
-The **ParameterFormatterAttribute** class is abstract and allows to create more advanced formatters by overriding it's Format() method. It looks as follows:
-```c#
-public abstract class ParameterFormatterAttribute : Attribute
-{
-    public abstract string Format(CultureInfo culture, object parameter);
-}
-```
+The **ParameterFormatterAttribute** class itself is abstract and allows to create more advanced formatters by:
+* overriding it's `FormatValue`() method,
+* (optionally) overriding it's `CanFormat`() method to specify what parameter types are formattable by this class (by default all types will be accepted).
+
+To see a sample implementation of this attribute, please take a look at [FormatBooleanAttribute](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Formatting/FormatBooleanAttribute.cs) or [FormatCollectionAttribute](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Formatting/FormatCollectionAttribute.cs).
 
 The LightBDD.Framework package offers following predefined formatters:
 
 * **FormatAttribute**<br>
   Represents parameter value with custom `string.Format()` format.<br>
-  Usage: `void Given_price_is_AMOUNT([Format("{0:£0.00#}")]decimal amount)`
+  Applicable to: any type (by default), unless `SupportedType` property is set to something else.<br>
+  Usage: `void Given_price_is_AMOUNT([Format("{0:£0.00#}")] decimal amount)`
 
 * **FormatBooleanAttribute**<br>
   Represents boolean parameter with specified text corresponding to its value.<br>
-  Usage: `void Given_switch_is_STATE([FormatBoolean("on","off")]bool state)`
+  Applicable to: `boolean`.<br>
+  Usage: `void Given_switch_is_STATE([FormatBoolean("on", "off")] bool state)`
 
 * **FormatCollectionAttribute**<br>
   Represents parameter implementing `IEnumerable` interface with comma separated values. Allows to customize separator and value formatter.<br>
-  Usage: `void Given_colors_are_available([FormatCollection]string[] colors)`
+  Applicable to: any type implementing `IEnumerable` interface except `string`.<br>
+  Usage: `void Given_colors_are_available([FormatCollection] string[] colors)`
+
+Finally, it is possible to apply multiple attributes on given parameter, which may be useful if parameter is a collection.
+Consider following code:
+```c#
+void Given_collection_with_values(
+    [FormatCollection(valueFormat: "[{0}]")]
+    [FormatBoolean("yes", "no")]
+    [Format("{0:£0.00#}", SupportedType = typeof(decimal))]
+    params object[] values)
+{
+
+}
+
+/* ... */
+
+Runner.RunScenario(
+    _ => Given_collection_with_values(true, 3.15d, "text"),
+    /* ... */
+);
+_ => Given_collection_with_values(true, 3.15d, "text")
+```
+
+It would render following output:
+```
+STEP 1/3: GIVEN collection with values "[yes], [3.15], [text]"
+```
+
+_Note: Please note that before version 2.3.0 it was not possible to specify multiple formatting attributes on one method parameter._
+
+#### Formatting with (pre)configured formatters
+Available since version 2.3.0.
+
+While using **ParameterFormatterAttribute** family offers lot of flexibility, it is only possible to use those attributes on specific scenario/step methods.
+In case where given parameter type should be formatted in particular way in all scenario/step methods, it is possible to register formatter during [LightBDD configuration](LightBDD-Configuration).
+
+The `configuration.ValueFormattingConfiguration()` offers two methods to register formatters:
+* `RegisterExplicit()` is used to register formatter for specific, closed type, such as `string` or `DateTime`, where formatter has to implement `IValueFormatter` interface,
+* `RegisterGeneral()` is used to register formatter for any type that would fulfil the criteria specified in `CanFormat()` method of the formatter, where formatter has to implement `IConditionalValueFormatter` interface.
+
+Sample registration:
+```c#
+[assembly: ConfiguredLightBddScope]
+/* ... */
+
+internal class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration
+            .ValueFormattingConfiguration()
+            // default formatting for all dates
+            .RegisterExplicit(typeof(DateTime), new DateTimeValueFormatter());
+    }
+}
+
+internal class DateTimeValueFormatter : IValueFormatter
+{
+    public string FormatValue(object value, IValueFormattingService formattingService)
+    {
+        var date = (DateTime)value;
+        return date.ToString("yyyy-MM-dd HH:mm");
+    }
+}
+```
+
+Formatter registered in that way will be used to format all `DateTime` instances passed directly or as a collection items, unless formatter is overriden with format attributes.
+
+Sample usage code:
+```c#
+public class My_feature : FeatureFixture
+{
+    [Scenario]
+    public void My_scenario()
+    {
+        Runner.RunScenario(
+            _ => Given_there_are_invoices_for_dates(
+                new DateTime(2015, 01, 01), 
+                new DateTime(2015, 02, 01), 
+                new DateTime(2015, 03, 02)),
+            _ => When_I_request_invoices_before_date(new DateTime(2015, 03, 01)),
+            _ => Then_I_should_get_invoices_with_dates(
+                new DateTime(2015, 01, 01), 
+                new DateTime(2015, 02, 01)));
+    }
+
+    // default collection formatting and default date formatting
+    private void Given_there_are_invoices_for_dates(params DateTime[] dates)
+    {
+    }
+
+    // default date formatting
+    private void When_I_request_invoices_before_date(DateTime date)
+    {
+    }
+
+    // custom formatting for dates, while preserving default collection formatting
+    private void Then_I_should_get_invoices_with_dates([Format("date={0:yyyy/MM/dd}", SupportedType = typeof(DateTime))] params DateTime[] dates)
+    {
+    }
+}
+```
+
+Example outcome:
+```
+SCENARIO: My scenario
+  STEP 1/3: GIVEN there are invoices for dates "2015-01-01 00:00, 2015-02-01 00:00, 2015-03-02 00:00"...
+  STEP 1/3: GIVEN there are invoices for dates "2015-01-01 00:00, 2015-02-01 00:00, 2015-03-02 00:00" (Passed after 9ms)
+  STEP 2/3: WHEN I request invoices before date "2015-03-01 00:00"...
+  STEP 2/3: WHEN I request invoices before date "2015-03-01 00:00" (Passed after <1ms)
+  STEP 3/3: THEN I should get invoices with dates "date=2015/01/01, date=2015/02/01"...
+  STEP 3/3: THEN I should get invoices with dates "date=2015/01/01, date=2015/02/01" (Passed after <1ms)
+  SCENARIO RESULT: Passed after 54ms
+```
 
 _Continue reading: [Test Progress Notification](Test-Progress-Notification)_
