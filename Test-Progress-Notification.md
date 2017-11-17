@@ -1,6 +1,9 @@
 Page version: **2.x** / [1.x](Test-Progress-Notification-(v1.x))
 
-**Note:** Currently, the `dotnet test` command does not print any output for pending or successful tests. Please check [Test Framework Integrations](Test-Framework-Integrations) page for alternatives if seeing progress on console screen is desired.
+**Note:** By default, the `dotnet test` command does not print any output for pending or successful tests. 
+It is possible to force it to print output by enabling console logging with normal verbosity: `dotnet test --logger:"console;verbosity=normal"`, however the scenario output will be displayed only upon test completion not during its execution.
+
+Please check [Test Framework Integrations](Test-Framework-Integrations) page for alternatives if seeing progress on console screen is desired.
 
 ### DefaultProgressNotifier
 
