@@ -1,5 +1,7 @@
 Page version: **2.x** / [1.x](Test-Progress-Notification-(v1.x))
 
+**Note:** Currently, the `dotnet test` command does not print any output for pending or successful tests. Please check [Test Framework Integrations](Test-Framework-Integrations) page for alternatives if seeing progress on console screen is desired.
+
 ### DefaultProgressNotifier
 
 During run, the test progress would be printed on console, like:
