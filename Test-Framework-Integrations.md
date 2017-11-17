@@ -42,6 +42,8 @@ In addition to standard LightBDD behavior a following list of NUnit specific fea
 
 The **DefaultProgressNotifier** is used by default to report execution progress for scenarios, while feature progress is not reported.
 
+**Note:** Please note that `dotnet test` command does not print any output during test execution, except situation when test fails. To see the progress of all scenarios, it is possible to use `nunit3-console.exe` from [NUnit.ConsoleRunner](https://www.nuget.org/packages/NUnit.ConsoleRunner/) package.
+
 ### LightBDD.NUnit2
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 2.x on:
 * .NET Framework (>=4.5)
@@ -136,6 +138,8 @@ The **DefaultProgressNotifier** is used by default to report execution progress 
 
 Please note that MsTest instantiates a new test instance for each test method. Because the same instance of **BDDRunner** has to be used for all tests in given test class, a dedicated **BDDRunnerFactory** class is available and it is used by **FeatureFixture** to retrieve proper **BDDRunner** instance.
 
+**Note:** Please note that `dotnet test` command does not print any output during test execution, except situation when test fails. Currently there is no alternative for MsTest, which means that test progress cannot be observed.
+
 ### LightBDD.XUnit2
 **LightBDD** supports [xUnit](http://xunit.github.io/) series 2.x on:
 * .NET Framework (>=4.5)
@@ -174,5 +178,7 @@ The **StepExecution.Current.IgnoreScenario()** method is available and it behave
 
 The **FeatureFixture** class uses **ParallelProgressNotifier** by default to report execution progress of scenarios and features.
 The **FeatureFixture** constructor requires **ITestOutputHelper** parameter to be provided in order to properly initialize progress notifiers.
+
+**Note:** Please note that `dotnet test` command does not print any output during test execution, except situation when test fails. To see the progress of all scenarios, please use `xunit.console.exe` from [xunit.runner.console](https://www.nuget.org/packages/xunit.runner.console/) package or `dotnet xunit` command.
 
 _Continue reading: [LightBDD Configuration](LightBDD-Configuration)_
