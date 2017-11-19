@@ -34,7 +34,7 @@ Scenario steps are defined as an array of delegates to step methods, where each 
 * cannot be a lambda expression nor anonymous method (while this constraint would not be enforced, when violated, the step name would be incorrectly determined),
 * does not support contextual scenarios.
 
-The example of basic scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Login_feature.cs).
+The example of basic scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Login_feature.cs).
 
 ### Extended scenarios
 
@@ -92,7 +92,7 @@ Because of higher method clarity and [Steps auto-grouping](#steps-auto-grouping)
 
 The rules for formatting parameterized step name are described in [Formatting Parameterized Steps](Formatting-Parameterized-Steps) section.
 
-The example of extended, parameterized scenario can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Invoice_feature.cs).
+The example of extended, parameterized scenario can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_feature.cs).
 
 ### Contextual scenarios
 
@@ -166,7 +166,7 @@ Scenario steps are defined in the same way as for regular [Extended scenarios](#
 * called step methods should be declared in context type (while it is more OO way and it is recommended, it is not enforced though),
 * context is instantiated before scenario execution and passed to each lambda delegate (it is shared with all steps of this scenario).
 
-The example of contextual scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Contacts_management.cs) and [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Product_spedition_feature.cs).
+The example of contextual scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Contacts_management.cs) and [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Product_spedition_feature.cs).
 
 ### Steps auto-grouping
 
@@ -237,7 +237,7 @@ The following table summarizes the differences between synchronous and asynchron
 
 * **Task RunScenarioAsync(...)**<br>
   Runs scenario asynchronously. Expects all steps to return `Task`. The scenario execution has to be awaited.<br>
-  The usage example of `RunScenarioAsync(...)` can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Payment_feature.cs).<br><br>
+  The usage example of `RunScenarioAsync(...)` can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Payment_feature.cs).<br><br>
 
   Expected step signature: `Task Given_...()`<br>
   Expected Runner usage: `await Runner.RunScenarioAsync(...)` or `return Runner.RunScenarioAsync(...)`<br>
@@ -245,7 +245,7 @@ The following table summarizes the differences between synchronous and asynchron
 
 * **Task RunScenarioActionsAsync(...)**<br>
   Runs scenario asynchronously. Allows mixing of synchronous (`void`) and asynchronous (`async void`) steps. The scenario execution has to be awaited.<br>
-  The usage example of `RunScenarioActionsAsync(...)` can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Basket_feature.cs).<br><br>
+  The usage example of `RunScenarioActionsAsync(...)` can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Basket_feature.cs).<br><br>
 
   Expected step signature: `void Given_...()` or `async void Given_...()`<br>
   Expected Runner usage: `await Runner.RunScenarioActionsAsync(...)` or `return Runner.RunScenarioActionsAsync(...)`<br>
@@ -293,6 +293,6 @@ The fluent scenario definition is:
 
 _Note: The basic syntax is available only if `.NewScenario()` is called without context._
 
-To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Invoice_history_feature.cs).
+To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_history_feature.cs).
   
 _Continue reading: [Composite Steps Definition](Composite-Steps-Definition)_

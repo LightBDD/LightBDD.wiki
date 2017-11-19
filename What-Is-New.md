@@ -62,7 +62,7 @@ Example output:
 
 _Note: The MultiAssertAttribute applies only on direct sub-steps, which means that if current scenario/step has a sub-step that is a composite, it's sub-steps will execute in normal way. The MultiAssertAttribute has to be applied explicitly on that composite step as well in order to run those sub-steps in multi-assert mode._
 
-To see example usage, please check [Calculator_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Calculator_feature.cs).
+To see example usage, please check [Calculator_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Calculator_feature.cs).
 
 #### 2. Declarative way for ignoring scenarios and steps
 
@@ -241,7 +241,7 @@ The fluent scenario definition is:
 
 _Note: The basic syntax is available only if `.NewScenario()` is called without context._
 
-To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Invoice_history_feature.cs).
+To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_history_feature.cs).
 
 ### LightBDD 2.2.0
 
@@ -393,7 +393,7 @@ Step 4: NUnit.Framework.AssertionException :   Login should succeeded
     
     at NUnit.Framework.Assert.ReportFailure(String message)
     at NUnit.Framework.Assert.That[TActual](TActual actual, IResolveConstraint expression, String message, Object[] args)
-    at LightBDD.Example.AcceptanceTests.NUnit3.Features.Login_feature.Then_the_login_operation_should_be_successful() in d:\dev\LightBDD\examples\LightBDD.Example.AcceptanceTests.NUnit3\Features\Login_feature.Steps.cs:line 58
+    at Example.LightBDD.NUnit3.Features.Login_feature.Then_the_login_operation_should_be_successful() in d:\dev\LightBDD\examples\Example.LightBDD.NUnit3\Features\Login_feature.Steps.cs:line 58
     at LightBDD.Framework.Scenarios.Basic.Implementation.BasicStepCompiler.StepExecutor.Execute(Object context, Object[] args)
 ```
 

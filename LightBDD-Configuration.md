@@ -15,14 +15,14 @@ The below examples shows how to configure LightBDD integrated with different run
 
 ```c#
 using LightBDD.Core.Configuration;
-using LightBDD.Example.AcceptanceTests.NUnit3;
+using Example.LightBDD.NUnit3;
 using LightBDD.Framework.Reporting.Configuration;
 using LightBDD.Framework.Reporting.Formatters;
 using LightBDD.NUnit3;
 
 [assembly: ConfiguredLightBddScope] // the configured scope is applied on assembly
 
-namespace LightBDD.Example.AcceptanceTests.NUnit3
+namespace Example.LightBDD.NUnit3
 {
     class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
     {
@@ -41,14 +41,14 @@ namespace LightBDD.Example.AcceptanceTests.NUnit3
 
 ```c#
 using LightBDD.Core.Configuration;
-using LightBDD.Example.AcceptanceTests.NUnit3;
+using Example.LightBDD.NUnit3;
 using LightBDD.Framework.Reporting.Configuration;
 using LightBDD.Framework.Reporting.Formatters;
 using LightBDD.NUnit2;
 
 [assembly: ConfiguredLightBddScope] // the configured scope is applied on assembly
 
-namespace LightBDD.Example.AcceptanceTests.NUnit2
+namespace Example.LightBDD.NUnit2
 {
     class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
     {
@@ -67,14 +67,14 @@ namespace LightBDD.Example.AcceptanceTests.NUnit2
 
 ```c#
 using LightBDD.Core.Configuration;
-using LightBDD.Example.AcceptanceTests.XUnit2;
+using Example.LightBDD.XUnit2;
 using LightBDD.Framework.Reporting.Configuration;
 using LightBDD.Framework.Reporting.Formatters;
 using LightBDD.XUnit2;
 
 [assembly: ConfiguredLightBddScope] // the configured scope is applied on assembly
 
-namespace LightBDD.Example.AcceptanceTests.XUnit2
+namespace Example.LightBDD.XUnit2
 {
     class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
     {
@@ -98,7 +98,7 @@ using LightBDD.Framework.Reporting.Formatters;
 using LightBDD.MsTest2;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace LightBDD.Example.AcceptanceTests.MsTest2
+namespace Example.LightBDD.MsTest2
 {
     [TestClass] // please note that [TestClass] attribute is required here
     public class LightBddIntegration

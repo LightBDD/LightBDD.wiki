@@ -86,8 +86,8 @@ SCENARIO: Ordering products
 ```
 
 To see more examples of composite steps, please take a look at:
-* [Customer journey scenario](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Customer_journey.cs)
-* [Customer journey scenario steps](https://github.com/LightBDD/LightBDD/blob/master/examples/LightBDD.Example.AcceptanceTests.NUnit3/Features/Customer_journey.Steps.cs)
+* [Customer journey scenario](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Customer_journey.cs)
+* [Customer journey scenario steps](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Customer_journey.Steps.cs)
 
 The example above shows various ways of defining composite (basic, extended, contextual, async) as well as shows that it is possible to mix them together.
 

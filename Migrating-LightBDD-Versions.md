@@ -41,7 +41,7 @@ using LightBDD.Framework;
 using LightBDD.Framework.Scenarios.Basic;
 using LightBDD.NUnit3;
 
-namespace LightBDD.Example.AcceptanceTests.NUnit3.Features
+namespace Example.LightBDD.NUnit3.Features
 {
     [FeatureDescription(
 @"In order to access personal data
@@ -75,7 +75,7 @@ using LightBDD.Framework.Commenting;
 using LightBDD.NUnit3;
 using NUnit.Framework;
 
-namespace LightBDD.Example.AcceptanceTests.NUnit3.Features
+namespace Example.LightBDD.NUnit3.Features
 {
     public partial class Login_feature : FeatureFixture
     {
