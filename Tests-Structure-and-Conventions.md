@@ -100,7 +100,7 @@ Assert.Fail() / exception|Failed|Stop|Failed|Failed
 StepExecution.Current.Bypass()|Bypassed|Continue|Passed|Bypassed
 no exceptions|Passed|Continue|Passed|Passed
 
-_Note: please note that applying underlying test framework `[Ignore]` or `[Fact(Skip="reason")]` attribute on scenario method will effect with test being ignored in the test framework, but it will not appear in the report as `Runner.RunScenario()` would be never executed._
+_Note: please note that applying underlying test framework `[Ignore]` or `[Fact(Skip="reason")]` attribute on scenario method will affect the test as being ignored in the test framework and it will not appear in the report as `Runner.RunScenario()` would be never be executed._
 
 **MultiAssertAttribute**
 
