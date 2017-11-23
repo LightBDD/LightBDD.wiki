@@ -33,9 +33,21 @@ namespace Example.LightBDD.NUnit3
                 .ReportWritersConfiguration()
                 .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
         }
+
+        protected override void OnSetUp()
+        {
+            // additional code that has to be run before any LightBDD tests
+        }
+
+        protected override void OnTearDown()
+        {
+            // additional code that has to be run after all LightBDD tests
+        }
     }
 }
 ```
+
+Note: Please note that `OnSetUp()` / `OnTearDown()` methods can be overridden to run additional code before any tests or after all tests are executed. It is worth to note that `OnTearDown()` method is executed *before* any reports are generated. 
 
 #### LightBDD.NUnit2 configuration
 
@@ -59,9 +71,21 @@ namespace Example.LightBDD.NUnit2
                 .ReportWritersConfiguration()
                 .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
         }
+
+        protected override void OnSetUp()
+        {
+            // additional code that has to be run before any LightBDD tests
+        }
+
+        protected override void OnTearDown()
+        {
+            // additional code that has to be run after all LightBDD tests
+        }
     }
 }
 ```
+
+Note: Please note that `OnSetUp()` / `OnTearDown()` methods can be overridden to run additional code before any tests or after all tests are executed. It is worth to note that `OnTearDown()` method is executed *before* any reports are generated.
 
 #### LightBDD.XUnit2 configuration
 
@@ -85,9 +109,21 @@ namespace Example.LightBDD.XUnit2
                 .ReportWritersConfiguration()
                 .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
         }
+
+        protected override void OnSetUp()
+        {
+            // additional code that has to be run before any LightBDD tests
+        }
+
+        protected override void OnTearDown()
+        {
+            // additional code that has to be run after all LightBDD tests
+        }
     }
 }
 ```
+
+Note: Please note that `OnSetUp()` / `OnTearDown()` methods can be overridden to run additional code before any tests or after all tests are executed. It is worth to note that `OnTearDown()` method is executed *before* any reports are generated.
 
 #### LightBDD.MsTest2
 
