@@ -95,4 +95,53 @@ Please note that it is possible to configure more parameter types by using **Rep
 
 The example usage of that feature is presented [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/ConfiguredLightBddScopeAttribute.cs).
 
+### Post-processing generated reports
+
+The reports are generated during LightBDD engine disposal which happens after `LightBddScopeAttribute.OnTearDown()` method is executed (in the integrations having such class - see [LightBDD Configuration](LightBDD-Configuration) for details).
+It means that `LightBddScopeAttribute.OnTearDown()` cannot be used to post-process the generated reports.
+
+As of LightBDD version 2.3.X, if generated reports have to be post-processed (for example sent via email), there are 2 methods to do it:
+* process test reports as a separate build script step, after test process is finished,
+* implement a custom decorating proxy `IReportWriter` report writer that delegates report creation to injected writers and process reports produced by them.
+
+Example custom writer:
+
+```c#
+class MyEmailingReporter : IReportWriter
+{
+    private readonly ReportFileWriter[] _writers;
+
+    public MyEmailingReporter(params ReportFileWriter[] writers)
+    {
+        _writers = writers;
+    }
+    public void Save(params IFeatureResult[] results)
+    {
+        foreach (var writer in _writers)
+            writer.Save(results);
+
+        SendEmail(_writers.Select(x => x.FullOutputPath).ToArray());
+    }
+
+    private void SendEmail(string[] attachmentPaths)
+    {
+        // send email
+    }
+}
+```
+
+Example registration:
+```c#
+protected override void OnConfigure(LightBddConfiguration configuration)
+{
+    configuration
+        .ReportWritersConfiguration()
+        .Clear() // remove defaults
+        .Add(new MyEmailingReporter(
+            new ReportFileWriter(new HtmlReportFormatter(), "~\\Reports\\HtmlReport.html"),
+            new ReportFileWriter(new XmlReportFormatter(), "~\\Reports\\XmlReport.xml")
+            ));
+}
+```
+
 _Continue reading: [Execution Time Measurement](Execution-Time-Measurement)_
