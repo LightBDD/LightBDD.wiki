@@ -27,7 +27,7 @@ It is worth to note that the dependency version upgrade brought a fix for improp
 
 #### 2. Fixed directory separator for Unix systems
 
-It is a fix for [#87](https://github.com/LightBDD/LightBDD/issues/87) issue where LightBDD was incorrectly defining path for reports under Unix systems. With this change, the default report paths uses `System.IO.Path.DirectorySeparatorChar` as directory separator.
+It is a fix for [#87](https://github.com/LightBDD/LightBDD/issues/87) issue where LightBDD was incorrectly defining path for reports on Unix systems. With this change, the default report paths uses `System.IO.Path.DirectorySeparatorChar` as directory separator.
 
 ### LightBDD 2.3.1
 
