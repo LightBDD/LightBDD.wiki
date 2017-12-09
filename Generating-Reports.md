@@ -3,7 +3,7 @@ Page version: **2.x** / [1.x](Generating-Reports-(v1.x))
 ### Default report generation
 
 After all tests are finished, the feature report files will be created in project output directory (usually bin\debug or bin\release).
-By default, "Reports\FeaturesReport.html" and "Reports\FeaturesReport.xml" files would be created.
+By default, "Reports\FeaturesReport.html" and "Reports\FeaturesReport.xml" files will be created (or "Reports/FeaturesReport.html" and "Reports/FeaturesReport.xml" on Unix systems).
 
 The HTML report is designed for readability and can be used to present the test outcome to the business.
 
