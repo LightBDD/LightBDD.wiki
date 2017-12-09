@@ -1,5 +1,7 @@
 ### Releases
-
+* [LightBDD 2.3.2](#lightbdd-232)
+  * [1. Updated LightBDD.MsTest2 to use MsTest.TestFramework 1.2.0](#1-updated-lightbddmstest2-to-use-mstesttestframework-120)
+  * [2. Fixed directory separator for Unix systems](#2-fixed-directory-separator-for-unix-systems)
 * [LightBDD 2.3.1](#lightbdd-231)
   * [1. Fixed "Tests accessing Application Settings fails on NET45x with SerializationException"](#1-fixed-tests-accessing-application-settings-fails-on-net45x-with-serializationexception)
 * [LightBDD 2.3.0](#lightbdd-230)
@@ -14,6 +16,18 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.3.2
+
+#### 1. Updated LightBDD.MsTest2 to use MsTest.TestFramework 1.2.0
+
+It is a fix for [#80](https://github.com/LightBDD/LightBDD/issues/80) issue where it was not possible to use LightBDD.MsTest2 with MsTest.TestFramework 1.2.0 as it is binary incompatible with version 1.1.18.
+
+It is worth to note that the dependency version upgrade brought a fix for improper status of ignored async scenarios (Microsoft/testfx#249).
+
+#### 2. Fixed directory separator for Unix systems
+
+It is a fix for [#87](https://github.com/LightBDD/LightBDD/issues/87) issue where LightBDD was incorrectly defining path for reports under Unix systems. With this change, the default report paths uses `System.IO.Path.DirectorySeparatorChar` as directory separator.
 
 ### LightBDD 2.3.1
 
