@@ -23,7 +23,7 @@
 
 It is a fix for [#80](https://github.com/LightBDD/LightBDD/issues/80) issue where it was not possible to use LightBDD.MsTest2 with MsTest.TestFramework 1.2.0 as it is binary incompatible with version 1.1.18.
 
-It is worth to note that the dependency version upgrade brought a fix for improper status of ignored async scenarios (Microsoft/testfx#249).
+It is worth to note that the dependency version upgrade brought a fix for improper status of ignored async scenarios ([Microsoft/testfx#249](https://github.com/Microsoft/testfx/issues/249)).
 
 #### 2. Fixed directory separator for Unix systems
 
