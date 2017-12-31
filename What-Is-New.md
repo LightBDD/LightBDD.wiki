@@ -1,7 +1,7 @@
 ### Releases
 * [LightBDD 2.3.3](#lightbdd-233)
   * [1. Simplified exception stack trace for failed scenarios](#1-simplified-exception-stack-trace-for-failed-scenarios)
-  * [2. Improved integration with NCrunch](#2-Improved-integration-with-ncrunch)
+  * [2. Improved integration with NCrunch](#2-improved-integration-with-ncrunch)
   * [3. Improved support for extension methods used as steps](#3-improved-support-for-extension-methods-used-as-steps)
   * [4. Added support for disposable scenario and step context instances](#4-added-support-for-disposable-scenario-and-step-context-instances)
 * [LightBDD 2.3.2](#lightbdd-232)
