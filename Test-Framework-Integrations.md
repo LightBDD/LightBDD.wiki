@@ -40,9 +40,11 @@ In addition to standard LightBDD behavior a following list of NUnit specific fea
 * **CategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute**,
 * **Assert.Ignore()** and **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status.
 
-The **DefaultProgressNotifier** is used by default to report execution progress for scenarios, while feature progress is not reported.
+The **DefaultProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
 
-**Note:** Please note that by default `dotnet test` command does not print any output during test execution, except situation when test fails. It is possible to force it to print output by enabling console logging with normal verbosity: `dotnet test --logger:"console;verbosity=normal"`, however the scenario output will be displayed only upon test completion not during its execution. An alternative is to use `nunit3-console.exe` from [NUnit.ConsoleRunner](https://www.nuget.org/packages/NUnit.ConsoleRunner/) package to run tests, but also in this case, the runner will print output after the test is executed.
+The **ParallelProgressNotifierProvider** is used by default to report immediate execution progress for scenarios and features, allowing to track long running tests on CI and Resharper output window.
+
+Please browse [Example.LightBDD.NUnit3](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.NUnit3) project to see it in action and learn more how to run tests from console.
 
 ### LightBDD.NUnit2
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 2.x on:
@@ -84,6 +86,9 @@ In addition to standard LightBDD behavior a following list of NUnit specific fea
 * **Assert.Ignore()** and **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status.
 
 The **DefaultProgressNotifier** is used by default to report execution progress for scenario and feature progress.
+The progress notification for LightBDD.NUnit2 allows to track long running tests on CI and Resharper output window.
+
+Please browse [Example.LightBDD.NUnit2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.NUnit2) project to see it in action and learn more how to run tests from console.
 
 ### LightBDD.MsTest2
 **LightBDD** supports [MSTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework) on:
@@ -140,6 +145,8 @@ Please note that MsTest instantiates a new test instance for each test method. B
 
 **Note:** Please note that by default `dotnet test` command does not print any output during test execution, except situation when test fails. It is possible to force it to print output by enabling console logging with normal verbosity: `dotnet test --logger:"console;verbosity=normal"`, however the scenario output will be displayed only upon test completion not during its execution.
 
+Please browse [Example.LightBDD.MsTest2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.MsTest2) project to see it in action and learn more how to run tests from console.
+
 ### LightBDD.XUnit2
 **LightBDD** supports [xUnit](http://xunit.github.io/) series 2.x on:
 * .NET Framework (>=4.5)
@@ -176,11 +183,16 @@ It is possible to make a subclass of this attribute and use it instead, which wo
 
 The **StepExecution.Current.IgnoreScenario()** method is available and it behaves like Assert.Ignore()/Assert.Inconclusive() methods in other frameworks. It stops current test execution, marking it 'Skipped' in xUnit report and 'Ignored' in LightBDD.
 
-The **FeatureFixture** class uses **ParallelProgressNotifier** by default to report execution progress of scenarios and features.
-The **FeatureFixture** constructor requires **ITestOutputHelper** parameter to be provided in order to properly initialize progress notifiers.
+The **DefaultProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
+
+The **ParallelProgressNotifier** by default to report immediate execution progress of scenarios and features (see below how to enable it for `dotnet test`).
+
+Before version 2.3.4, the **FeatureFixture** constructor required also **ITestOutputHelper** parameter to be provided in order to properly initialize progress notifiers - since 2.3.4 there is no need to provide any parameterized constructors.
 
 **Note:** Please note that by default `dotnet test` command does not print any output during test execution, except situation when test fails. It is possible to force it to print output by enabling console logging with normal verbosity: `dotnet test --logger:"console;verbosity=normal"`, however the scenario output will be displayed only upon test completion not during its execution.
 
 To see the progress of all scenarios during their execution, please use `xunit.console.exe` from [xunit.runner.console](https://www.nuget.org/packages/xunit.runner.console/) package or `dotnet xunit` command.
+
+Please browse [Example.LightBDD.XUnit2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit2) project to see it in action and learn more how to run tests from console.
 
 _Continue reading: [LightBDD Configuration](LightBDD-Configuration)_
