@@ -116,6 +116,14 @@ Please note that instances of the context will be created just before scenario e
 While the extension methods available in this namespace do not allow to run scenarios, they allow to modify scenarios to be contextual, which can be later used by other scenario types.
 Currently, only extended scenarios support contextual execution.
 
+Since version 2.3.3, LightBDD can dispose the context implementing `IDisposable` interface when it is no longer needed.
+
+The `WithContext` methods have been extended with new behavior where:
+* the `.WithContext<MyContext>()` will **always** dispose disposable context instances,
+* the `.WithContext(new MyContext())` will **not dispose context by default** as instance is passed explicitly by caller. However, as the method has now an optional parameter `bool takeOwnership = false`, it is possible to make context automatically disposed by calling `.WithContext(new MyContext(), true)`,
+* the `.WithContext(() => new MyContext())` will **dispose context by default** as factory method is being passed indicating that it will produce a new instance on each call. Similarly to method above, it is possible to change default behavior and make context not disposed by calling `.WithContext(() => new MyContext(), false)`.
+
+
 ### Extended scenarios with scenario context
 
 The extended scenario types works well from contextual scenarios allowing to execute scenarios with additional context.
