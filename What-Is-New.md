@@ -1,4 +1,8 @@
 ### Releases
+* [LightBDD 2.3.4](#lightbdd-234)
+  * [1. Implemented console immediate progress notification for LightBDD.NUnit3](#1-implemented-console-immediate-progress-notification-for-lightbddnunit3)
+  * [2. Enhanced scenario progress notification](#2-enhanced-scenario-progress-notification)
+  * [3. Lifted requirement for parameterized constructors in LightBDD.XUnit2 FeatureFixture](#3-lifted-requirement-for-parameterized-constructors-in-lightbddxunit2-featurefixture)
 * [LightBDD 2.3.3](#lightbdd-233)
   * [1. Simplified exception stack trace for failed scenarios](#1-simplified-exception-stack-trace-for-failed-scenarios)
   * [2. Improved integration with NCrunch](#2-improved-integration-with-ncrunch)
@@ -21,6 +25,116 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.3.4
+
+#### 1. Implemented console immediate progress notification for LightBDD.NUnit3
+
+With change [#34](https://github.com/LightBDD/LightBDD/issues/34), `dotnet test` or `nunit3-console.exe` commands prints now the immediate scenario progress as it occurs, allowing to track long running tests on CI.
+
+If Reshaper is used to run the test, it's output window also contains the progress messages printed as they occurs (however please note that there is a bug reported for Resharper as when tests are run in parallel, their output is incorrectly displayed: [see RSRP-466415](https://youtrack.jetbrains.com/issue/RSRP-466415)).
+
+The immediate progress is printed in following format, allowing to track scenarios executed in parallel:
+```
+Fi=000,Fa=000,Pe=003 #  1> SCENARIO: [Ticket-6] No product in stock
+Fi=000,Fa=000,Pe=003 #  2> SCENARIO: [Ticket-3] Anonymous login name should allow to log in
+Fi=000,Fa=000,Pe=003 #  3> SCENARIO: [Ticket-12] Ordering products
+Fi=000,Fa=000,Pe=003 #  2>   STEP 1/5: GIVEN the user is about to login...
+Fi=000,Fa=000,Pe=003 #  3>   STEP 1/4: GIVEN customer is logged in...
+Fi=000,Fa=000,Pe=003 #  1>   STEP 1/4: GIVEN product is out of stock...
+Fi=000,Fa=000,Pe=003 #  3>   STEP 1.1/1.5: GIVEN the user is about to login...
+Fi=000,Fa=000,Pe=003 #  2>   STEP 1/5: GIVEN the user is about to login (Passed after 13ms)
+Fi=000,Fa=000,Pe=003 #  1>   STEP 1/4: GIVEN product is out of stock (Passed after 13ms)
+```
+while the scenario summary is still printed in simple form:
+```
+Skipped  Ordering_products
+Error Message:
+ Not implemented yet
+Standard Output Messages:
+ SCENARIO: [Ticket-12] Ordering products
+   STEP 1/4: GIVEN customer is logged in...
+   STEP 1.1/1.5: GIVEN the user is about to login...
+   STEP 1.1/1.5: GIVEN the user is about to login (Passed after <1ms)
+   STEP 1.2/1.5: AND the user entered valid login...
+   STEP 1.2/1.5: AND the user entered valid login (Passed after <1ms)
+   STEP 1.3/1.5: AND the user entered valid password...
+   STEP 1.3/1.5: AND the user entered valid password (Passed after <1ms)
+...
+```
+
+Please visit [Example.LightBDD.NUnit3 sample project](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.NUnit3) to see more details on running scenarios with LightBDD.NUnit3.
+
+#### 2. Enhanced scenario progress notification
+
+As part of the work described above (issue [#34](https://github.com/LightBDD/LightBDD/issues/34)), a few more improvements have been implemented:
+* The LightBDD.XUnit2 progress notification has been changed to print scenario exection summary in simplified format:
+    ```
+    Example.LightBDD.XUnit2.Features.Login_feature.Anonymous_login_name_should_allow_to_log_in [FAIL]
+      Login should succeeded
+      Expected: True
+      Actual:   False
+      Stack Trace:
+        d:\dev\LightBDD_234\examples\Example.LightBDD.XUnit2\Features\Login_feature.Steps.cs(57,0): at Example.LightBDD.XUnit2.Features.Login_feature.Then_the_login_operation_should_be_successful()
+        d:\dev\LightBDD_234\src\LightBDD.Framework\Scenarios\Basic\Implementation\BasicStepCompiler.cs(81,0): at LightBDD.Framework.Scenarios.Basic.Implementation.BasicStepCompiler.StepExecutor.Execute(Object context, Object[] args)
+        --- End of stack trace from previous location where exception was thrown ---
+           at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+        d:\dev\LightBDD_234\src\LightBDD.Framework\Scenarios\Basic\BasicScenarioExtensions.cs(54,0): at LightBDD.Framework.Scenarios.Basic.BasicScenarioExtensions.RunScenario(IBddRunner runner, Action[] steps)
+        d:\dev\LightBDD_234\examples\Example.LightBDD.XUnit2\Features\Login_feature.cs(85,0): at Example.LightBDD.XUnit2.Features.Login_feature.Anonymous_login_name_should_allow_to_log_in()
+      Output:
+        SCENARIO: [Ticket-3] Anonymous login name should allow to log in
+          STEP 1/5: GIVEN the user is about to login...
+          STEP 1/5: GIVEN the user is about to login (Passed after <1ms)
+          STEP 2/5: AND the user entered anonymous login...
+          STEP 2/5: /* Presentation of failed scenario */
+          STEP 2/5: AND the user entered anonymous login (Passed after <1ms)
+          STEP 3/5: WHEN the user clicks login button...
+          STEP 3/5: WHEN the user clicks login button (Passed after 1s 516ms)
+          STEP 4/5: THEN the login operation should be successful...
+          STEP 4/5: THEN the login operation should be successful (Failed after 4ms)
+          SCENARIO RESULT: Failed after 1s 537ms
+    ```
+    The change affects VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
+    The immediate progress is still printed in extended form, allowing to track scenarios executed in parallel.
+
+    Please visit [Example.LightBDD.XUnit2 sample project](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit2) to see more details on running scenarios with LightBDD.XUnit2.
+* The `FeatureProgressNotifierConfiguration` and `ScenarioProgressNotifierConfiguration` has been extended with methods allowing to combine currently configured notifiers with new ones as well as clear them:
+    ```
+    configuration.Get<FeatureProgressNotifierConfiguration>()
+        .ClearNotifiers()
+        .AppendNotifiers(new CustomFeatureProgressNotifier())
+        .AppendNotifiers(new CustomFeatureProgressNotifier2());
+
+    configuration.Get<ScenarioProgressNotifierConfiguration>()
+        .ClearNotifierProviders()
+        .AppendNotifierProviders(() => new CustomScenarioProgressNotifier())
+        .AppendNotifierProviders<FeatureFixture>(fixture => new CustomScenarioProgressNotifier2(fixture));
+    ```
+* All integrations (LightBDD.NUnit2, LightBDD.NUnit3, LightBDD.XUnit2, LightBDD.MsTest2) have been updated with configuration methods allowing to apply default progress notifiers after they have been cleaned up:
+    ```
+    configuration.Get<FeatureProgressNotifierConfiguration>()
+        .ClearNotifiers()
+        .AppendFrameworkDefaultProgressNotifiers();
+
+    configuration.Get<ScenarioProgressNotifierConfiguration>()
+        .ClearNotifierProviders()
+        .AppendFrameworkDefaultProgressNotifiers();
+    ```
+
+#### 3. Lifted requirement for parameterized constructors in LightBDD.XUnit2 FeatureFixture
+
+With change [#98](https://github.com/LightBDD/LightBDD/issues/98), it is no longer required to provide a parameterized constructor for `FeatureFixture` class in LightBDD.XUnit2.
+
+Before the change a following constructor had to be added to each feature class:
+```c#
+public My_feature1(ITestOutputHelper output) : base(output)
+{
+}
+```
+
+After the change, this boilerplate code is no longer required.
+
+Finally, the [VSIX extension](https://marketplace.visualstudio.com/items?itemName=Suremaker.LightBDDforVisualStudio) feature class template for LightBDD.XUnit2 has been updated to no longer generate this constructor.
 
 ### LightBDD 2.3.3
 
