@@ -116,6 +116,7 @@ Please note that instances of the context will be created just before scenario e
 While the extension methods available in this namespace do not allow to run scenarios, they allow to modify scenarios to be contextual, which can be later used by other scenario types.
 Currently, only extended scenarios support contextual execution.
 
+#### Disposable context
 Since version 2.3.3, LightBDD can dispose the context implementing `IDisposable` interface when it is no longer needed.
 
 The `WithContext` methods have been extended with new behavior where:
