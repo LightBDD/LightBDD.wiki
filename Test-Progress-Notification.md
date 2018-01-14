@@ -119,9 +119,29 @@ It is possible to customize progress notification with following code:
 
 ```c#
 configuration.Get<FeatureProgressNotifierConfiguration>()
-	.UpdateNotifier(NoProgressNotifier.Default);
+	.UpdateNotifier(new CustomFeatureProgressNotifier());
 
 configuration.Get<ScenarioProgressNotifierConfiguration>()
-	.UpdateNotifierProvider(NoProgressNotifier.Default);
+	.UpdateNotifierProvider(() => new CustomScenarioProgressNotifier());
 ```
+
+There are following methods allowing to customize configuration:
+* `UpdateNotifier` / `UpdateNotifierProvider` - replaces existing notifier configuration with new one,
+* `ClearNotifiers` / `ClearNotifierProviders` (since 2.3.4) - clears existing notifier configuration by setting it to `NoProgressNotifier`
+* `AppendNotifiers` / `AppendNotifierProviders` (since 2.3.4) - appends 1 or more notifiers to the existing ones, allowing to combine them in easy manner,
+* `AppendFrameworkDefaultProgressNotifiers` (since 2.3.4) - appends integration specific default progress notifiers (useful if it is needed to re-apply them after using `ClearNotifiers()` / `ClearNotifierProviders` methods).
+
+Example usage of new configuration methods:
+```c#
+configuration.Get<FeatureProgressNotifierConfiguration>()
+	.ClearNotifiers() // remove defaults
+	.AppendNotifiers(new CustomFeatureProgressNotifier()) // add custom notifiers
+	.AppendNotifiers(new CustomFeatureProgressNotifier2());
+
+configuration.Get<ScenarioProgressNotifierConfiguration>()
+	.ClearNotifierProviders() // remove defaults
+	.AppendNotifierProviders(() => new CustomScenarioProgressNotifier()) // add custom notifiers
+	.AppendNotifierProviders<FeatureFixture>(fixture => new CustomScenarioProgressNotifier2(fixture));
+```
+
 _Continue reading: [Generating Reports](Generating-Reports)_
