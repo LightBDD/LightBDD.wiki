@@ -88,7 +88,7 @@ The step type can be determined here in two ways:
 * from a lambda parameter `given => ...` which gives more control of defining step type, but leaves the methods with less clear names,
 * from the method name `_ => Given_...` or `x => Given_...` which gives a bit less control of the step type, but makes methods very clear. 
 
-Because of higher method clarity and [Steps auto-grouping](#steps-auto-grouping) feature, the latter approach is suggested as best.
+Because of higher method clarity and [Steps auto-grouping](#steps-auto-grouping) feature, the latter approach is suggested as the best.
 
 The rules for formatting parameterized step name are described in [Formatting Parameterized Steps](Formatting-Parameterized-Steps) section.
 
@@ -111,10 +111,9 @@ Runner.WithContext(myContext).RunScenario(...);
 Runner.WithContext(() = > new MyContext("abc")).RunScenario(...);
 ```
 
-Please note that instances of the context will be created just before scenario execution, if LightBDD controls the creation of the context.
+Please note that instances of the context will be created just before scenario execution, when LightBDD controls the creation of the context.
 
 While the extension methods available in this namespace do not allow to run scenarios, they allow to modify scenarios to be contextual, which can be later used by other scenario types.
-Currently, only extended scenarios support contextual execution.
 
 #### Disposable context
 Since version 2.3.3, LightBDD can dispose the context implementing `IDisposable` interface when it is no longer needed.
