@@ -1,8 +1,8 @@
 Since version 2.2.0 it is possible to define composite steps that are made of other steps.
 
-The composite steps may be found useful in complex, long running scenarios (like end-to-end tests) where scenario high-level steps are composed of set of sub-steps. Normally, such complex steps would explicitly call a set of methods (usually other existing steps) to perform actions. The composite steps gives the same behaviour but with higher granularity and detail, as all of sub-steps used in composition would be included in progress notification and reports.
+The composite steps may be found useful in complex, long running scenarios (like end-to-end tests) where scenario high-level steps are composed of set of sub-steps. Normally, such complex steps explicitly call a set of methods (usually other existing steps) to perform actions. The composite step gives the same behaviour but with higher granularity and detail, as all of sub-steps used in composition would be included in progress notification and reports.
 
-When composite step is executed, all sub-steps are executed in declaration order making parent step passing if all are successful. The sub-steps would be included in progress notification as well as in final execution reports, where step number would be consist of step number in composite step, prefixed by parent step number. It is possible to make multiple level composite steps i.e. use composite step as a sub-step of higher level composite step.
+When composite step is executed, all sub-steps are executed in declaration order making parent step passing if all are successful. The sub-steps will be included in progress notification as well as in final execution reports, where step number will consist of step number in composite step prefixed by parent step number. It is possible to make multiple level composite steps i.e. use composite step as a sub-step of higher level composite step.
 
 ### Composite step definition
 
