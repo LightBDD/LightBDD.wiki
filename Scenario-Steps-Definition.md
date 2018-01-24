@@ -101,7 +101,7 @@ Namespace: **LightBDD.Framework.Scenarios.Contextual**
 Normally, the scenarios are executing with no additional context and the step methods are defined in the test class.
 Sometimes, it is required however to execute the scenarios with an additional context:
 * if the test project is structured in a way that the step methods are defined in another class while the test class contains only scenario methods,
-* if the test framework offers the ability to run tests in parallel but the test methods share the same test class instance (like it was with deprecated MbUnit).
+* if the test framework offers the ability to run tests in parallel but the test methods share the same test class instance (like it is with NUnit3 or was with deprecated MbUnit).
 
 Assuming that we have `MyContext` class, to make a scenario running with an instance of this context, one of following method has to be used:
 
