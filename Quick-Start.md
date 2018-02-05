@@ -71,7 +71,7 @@ To use them, please install [LightBDD for Visual Studio](https://marketplace.vis
 
 Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition) section.
 
-### Choosing integration
+## Choosing integration
 
 **LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / ~~[MbUnit](https://code.google.com/p/mb-unit/)~~ / [MsTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework/) / [xUnit](http://xunit.github.io/)) to run the tests.
 
@@ -103,7 +103,7 @@ or attribute extending it is defined at assembly level: [assembly:LightBddScopeA
 
 More information about supported test frameworks, differences and integration details can be found on [Test Framework Integrations](Test-Framework-Integrations) page.
 
-### Running tests
+## Running tests
 
 After underlying test framework is chosen, the LightBDD tests can be run in exactly the same way as regular tests in that framework.
 
