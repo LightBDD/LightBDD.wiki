@@ -1,8 +1,8 @@
 * [LightBDD Configuration](#lightbdd-configuration)
-  * [LightBDD.NUnit3 configuration](#lightbdd.nunit3-configuration)
-  * [LightBDD.NUnit2 configuration](#lightbdd.nunit2-configuration)
-  * [LightBDD.XUnit2 configuration](#lightbdd.xunit2-configuration)
-  * [LightBDD.MsTest2](#lightbdd.mstest2-configuration)
+  * [LightBDD.NUnit3 configuration](#lightbddnunit3-configuration)
+  * [LightBDD.NUnit2 configuration](#lightbddnunit2-configuration)
+  * [LightBDD.XUnit2 configuration](#lightbddxunit2-configuration)
+  * [LightBDD.MsTest2](#lightbddmstest2-configuration)
 * [Configurable LightBDD features](#configurable-lightbdd-features)
 
 ## LightBDD Configuration
