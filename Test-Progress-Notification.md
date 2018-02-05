@@ -1,9 +1,18 @@
 Page version: **2.x** / [1.x](Test-Progress-Notification-(v1.x))
 
+* [Progress notifiers](#progress-notifiers)
+  * [DefaultProgressNotifier](#defaultprogressnotifier)
+  * [ParallelProgressNotifier](#parallelprogressnotifier)
+  * [DelegatingFeatureProgressNotifier and DelegatingScenarioProgressNotifier](#delegatingfeatureprogressnotifier-and-delegatingscenarioprogressnotifier)
+  * [NoProgressNotifier](#noprogressnotifier)
+* [Customizing progress notification](#customizing-progress-notification)
+
 **Note:** By default, the `dotnet test` command does not print any output for pending or successful tests. 
 It is possible to force it to print output by enabling console logging with normal verbosity: `dotnet test --logger:"console;verbosity=normal"`, however the scenario output will be displayed only upon test completion not during its execution.
 
 Please check [Test Framework Integrations](Test-Framework-Integrations) page for more accurate alternatives if they are present.
+
+## Progress notifiers
 
 ### DefaultProgressNotifier
 
@@ -111,7 +120,7 @@ They do not emit any output by themselves.
 This notifier offers no notification capability and it can be used if it is desired to switch off the notification.
 By default it is used in **LightBDD.NUnit3** to disable feature level notifications as NUnit renders them after all scenarios (which is meaningless).
 
-### Customizing progress notification
+## Customizing progress notification
 
 A custom implementation of progress notification can be configured in LightBDD initialization.
 The LightBDD configuration mechanism is described in section [LightBDD Configuration](LightBDD-Configuration).
@@ -141,7 +150,8 @@ configuration.Get<FeatureProgressNotifierConfiguration>()
 configuration.Get<ScenarioProgressNotifierConfiguration>()
 	.ClearNotifierProviders() // remove defaults
 	.AppendNotifierProviders(() => new CustomScenarioProgressNotifier()) // add custom notifiers
-	.AppendNotifierProviders<FeatureFixture>(fixture => new CustomScenarioProgressNotifier2(fixture));
+	.AppendNotifierProviders<FeatureFixture>(
+		fixture => new CustomScenarioProgressNotifier2(fixture));
 ```
 
 _Continue reading: [Generating Reports](Generating-Reports)_
