@@ -1,7 +1,7 @@
 Page version: **2.x** / [1.x](Tests-Structure-and-Conventions-(v1.x))
 
 * [Test classes structure](#test-classes-structure)
-  * [TestFixture class](#testfixture-class)
+  * [Test class](#test-class)
   * [Test method](#test-method)
   * [Test method body](#test-method-body)
 * [Conventions](#conventions)
@@ -15,9 +15,9 @@ Page version: **2.x** / [1.x](Tests-Structure-and-Conventions-(v1.x))
 
 **LightBDD** is implemented on top of the well known test frameworks which makes it very easy to adopt.
 
-### TestFixture class
+### Test class
 
-TestFixture classes are treated as **Features**, where:
+Test classes are treated as **Features**, where:
 
 Code|Meaning|Notes
 -----|---------|------
