@@ -1,5 +1,16 @@
 Page version: **2.x** / [1.x](Tests-Structure-and-Conventions-(v1.x))
 
+* [Test classes structure](#test-classes-structure)
+  * [TestFixture class](#testfixture-class)
+  * [Test method](#test-method)
+  * [Test method body](#test-method-body)
+* [Conventions](#conventions)
+  * [Acceptance tests definition and implementation separation](#acceptance-tests-definition-and-implementation-separation)
+    * [Partial classes and private step methods](#partial-classes-and-private-step-methods)
+  * [Naming convention](#naming-convention)
+  * [Steps behavior](#steps-behavior)
+    * [MultiAssertAttribute](#multiassertattribute)
+
 ## Test classes structure
 
 **LightBDD** is implemented on top of the well known test frameworks which makes it very easy to adopt.
@@ -79,6 +90,14 @@ An important convention in **LightBDD** is that acceptance tests should be divid
 * implementation part containing scenario test implementation.
 With it, all tests written with **LightBDD** would be easy to read even by people who are not experts in writing code and to maintain by developers.
 
+#### Partial classes and private step methods
+
+It is suggested to use partial classes and private step methods over other ways of separating test definition and it's implementation, because it simplifies tests maintenance in future. If after requirements change some of steps become not used any more, VisualStudio (or Resharper) will help developers with keeping test code clean, by indicating unused methods.
+
+### Naming convention
+
+The **naming convention** for all names used by **LightBDD** is that the `_` character is replaced with *white space* - for more details see [DefaultNameFormatter](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Formatting/DefaultNameFormatter.cs) class.
+
 ### Steps behavior
 
 The default steps behavior is interpreted as follows:
@@ -101,16 +120,8 @@ no exceptions|Passed|Continue|Passed|Passed
 
 _Note: please note that applying underlying test framework `[Ignore]` or `[Fact(Skip="reason")]` attribute on scenario method will affect the test as being ignored in the test framework and it will not appear in the report as `Runner.RunScenario()` would be never be executed._
 
-### MultiAssertAttribute
+#### MultiAssertAttribute
 
 If **[MultiAssert]** attribute is applied on a scenario method or [composite step](Composite-Steps-Definition) method, runner will always execute all direct sub-steps of the scenario/composite irrespectively to the previous sub-step result and their failure status will be reported after all sub-steps are finished. The overall status of parent step/scenario will be set to the most severe status of its sub-steps.
-
-### Naming convention
-
-The **naming convention** for all names used by **LightBDD** is that the `_` character is replaced with *white space* - for more details see [DefaultNameFormatter](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Formatting/DefaultNameFormatter.cs) class.
-
-### Partial classes and private step methods
-
-It is suggested to use partial classes and private step methods over other ways of separating test definition and it's implementation, because it simplifies tests maintenance in future. If after requirements change some of steps become not used any more, VisualStudio (or Resharper) will help developers with keeping test code clean, by indicating unused methods.
 
 _Continue reading: [Scenario Steps Definition](Scenario-Steps-Definition)_
