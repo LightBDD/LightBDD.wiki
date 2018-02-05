@@ -1,6 +1,13 @@
 Page version: **2.x** / [1.x](Generating-Reports-(v1.x))
 
-### Default report generation
+* [Default report generation](#default-report-generation)
+* [Report generation configuration](#report-generation-configuration)
+* [Supported report formatters](#supported-report-formatters)
+* [Example projects using various report generators](#example-projects-using-various-report-generators)
+* [Parameterizing report file output path](#parameterizing-report-file-output-path)
+* [Post-processing generated reports](#post-processing-generated-reports)
+
+## Default report generation
 
 After all tests are finished, the feature report files will be created in project output directory (usually bin\debug or bin\release).
 By default, "Reports\FeaturesReport.html" and "Reports\FeaturesReport.xml" files will be created (or "Reports/FeaturesReport.html" and "Reports/FeaturesReport.xml" on Unix systems).
@@ -47,7 +54,7 @@ I want to add products to basket</Description>
 </TestResults>
 ```
 
-### Report generation configuration
+## Report generation configuration
 
 It is possible to alter default behavior and customize format and location of the reports or even use own reporting mechanism.
 The LightBDD configuration mechanism is described in [LightBDD Configuration](LightBDD-Configuration) section.
@@ -66,18 +73,18 @@ It is worth to mention that:
 
 Please note that `ReportWritersConfiguration` has `Add(IReportWriter)` method allowing to specify custom report writers that not necesarily have to be file related.
 
-### Supported report formatters
+## Supported report formatters
 
 Currently, **LightBDD** framework offers following types of **IReportFormatter** implementations, that can be used for report formatting:
 * LightBDD.Framework.Reporting.Formatters.**XmlReportFormatter** ([see example file](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.xml)),
 * LightBDD.Framework.Reporting.Formatters.**PlainTextReportFormatter** ([see example file](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.txt)),
 * LightBDD.Framework.Reporting.Formatters.**HtmlReportFormatter** ([see example file](http://htmlpreview.github.com/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
 
-### Example projects using various report generators
+## Example projects using various report generators
 
 Please browse [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) directory to see how example projects generate reports.
 
-### Parameterizing report file output path
+## Parameterizing report file output path
 
 It is possible to parameterize the output path of the report to include such information like time when tests were executed.
 The parameters of `{name:format}` format can be specified in path, where `name` is parameter name and `format` is a [Format String Component](https://msdn.microsoft.com/en-us/library/txafckwd(v=vs.110).aspx) used by String.Format() method.
@@ -95,7 +102,7 @@ Please note that it is possible to configure more parameter types by using **Rep
 
 The example usage of that feature is presented [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/ConfiguredLightBddScopeAttribute.cs).
 
-### Post-processing generated reports
+## Post-processing generated reports
 
 The reports are generated during LightBDD engine disposal which happens after `LightBddScopeAttribute.OnTearDown()` method is executed (in the integrations having such class - see [LightBDD Configuration](LightBDD-Configuration) for details).
 It means that `LightBddScopeAttribute.OnTearDown()` cannot be used to post-process the generated reports.
