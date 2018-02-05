@@ -2,7 +2,7 @@
   * [LightBDD.NUnit3 configuration](#lightbddnunit3-configuration)
   * [LightBDD.NUnit2 configuration](#lightbddnunit2-configuration)
   * [LightBDD.XUnit2 configuration](#lightbddxunit2-configuration)
-  * [LightBDD.MsTest2](#lightbddmstest2-configuration)
+  * [LightBDD.MsTest2 configuration](#lightbddmstest2-configuration)
 * [Configurable LightBDD features](#configurable-lightbdd-features)
 
 ## LightBDD Configuration
@@ -132,7 +132,7 @@ namespace Example.LightBDD.XUnit2
 
 Note: Please note that `OnSetUp()` / `OnTearDown()` methods can be overridden to run additional code before any tests or after all tests are executed. It is worth to note that `OnTearDown()` method is executed *before* any reports are generated.
 
-### LightBDD.MsTest2
+### LightBDD.MsTest2 configuration
 
 ```c#
 using LightBDD.Core.Configuration;
