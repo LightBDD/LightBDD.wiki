@@ -1,10 +1,20 @@
 Page version: **2.x** / [1.x](Formatting-Parameterized-Steps-(v1.x))
 
+* [Formatting rules for parameterized steps](#formatting-rules-for-parameterized-steps)
+  * [Parameter placement rules](#parameter-placement-rules)
+  * [Capturing step parameter values](#capturing-step-parameter-values)
+* [Formatting parameterized scenarios](#formatting-parameterized-scenarios)
+* [Formatting parameter values](#formatting-parameter-values)
+  * [Formatting with ToString method](#formatting-with-tostring-method)
+  * [Formatting with ISelfFormattable](#formatting-with-iselfformattable)
+  * [Formatting with FormatAttribute](#formatting-with-formatattribute)
+  * [Formatting with (pre)configured formatters](#formatting-with-preconfigured-formatters)
+
 LightBDD supports parameterized methods formatting for:
 * [steps](#formatting-rules-for-parameterized-steps),
 * [scenarios](#formatting-parameterized-scenarios) (since version 2.2.0).
 
-### Formatting rules for parameterized steps
+## Formatting rules for parameterized steps
 
 Parameterized steps are supported with extended step definition syntax for scenarios:
 ```c#
@@ -73,7 +83,7 @@ Scenario: Receiving invoice for products [Ticket-4] - Ignored (25ms)
 		Step 5: Not implemented yet
 ```
 
-### Formatting parameterized scenarios
+## Formatting parameterized scenarios
 
 Since version 2.2.0, a following list of integrations supports parameterized scenario names:
 * LightBDD.NUnit3
@@ -119,7 +129,7 @@ SCENARIO: Adding "3" to "-2"
   SCENARIO RESULT: Passed after 9ms
 ```
 
-### Formatting parameter values
+## Formatting parameter values
 
 LightBDD offers various ways to format parameter values, including:
 * [ToString method](#formatting-with-tostring-method),
@@ -141,7 +151,7 @@ Please also note that since version 2.3.0, there are default formatters register
 
 where their default behaviour can be customized with [(Pre)configured formatters](#formatting-with-preconfigured-formatters).
 
-#### Formatting with ToString method
+### Formatting with ToString method
 The easiest way to make custom type displaying proper text when it is used as a scenario/step parameter is to override it's **ToString**() method.
 
 Sample code:
@@ -164,14 +174,14 @@ Sample output:
 Step 1/2: GIVEN parameter "my parameter value"
 ```
 
-#### Formatting with ISelfFormattable
+### Formatting with ISelfFormattable
 Available since version 2.3.0.
 
 If parameter type requires more complex formatting than just overriding `ToString`() method, it is possible to implement `LightBDD.Core.Formatting.Values.ISelfFormattable` interface and get access to `IValueFormattingService` interface offering:
 * `CultureInfo GetCultureInfo()` method providing [configured culture info](LightBDD-Configuration#configurable-lightbdd-features) instance that should be used for formatting value,
 * `string FormatValue(object value)` method allowing to format properties/fields of the formatted class with other configured formatters.
 
-#### Formatting with FormatAttribute
+### Formatting with FormatAttribute
 
 LightBDD allows also to customize how parameters are formatted in given step/scenario method with the usage of attributes deriving from **ParameterFormatterAttribute**.
 
@@ -251,7 +261,7 @@ STEP 1/3: GIVEN collection with values "[yes], [3.15], [text]"
 
 _Note: Please note that before version 2.3.0 it was not possible to specify multiple formatting attributes on one method parameter._
 
-#### Formatting with (pre)configured formatters
+### Formatting with (pre)configured formatters
 Available since version 2.3.0.
 
 While using **ParameterFormatterAttribute** family offers lot of flexibility, it is only possible to use those attributes on specific scenario/step methods.
