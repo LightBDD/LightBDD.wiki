@@ -7,7 +7,7 @@ Page version: **2.x** / [1.x](Scenario-Steps-Definition-(v1.x))
     * [Disposable context](#disposable-context)
     * [Extended scenarios with scenario context](#extended-scenarios-with-scenario-context)
   * [Fluent scenarios](#fluent-scenarios)
-* [Steps auto-grouping](#steps-autogrouping)
+* [Steps auto-grouping](#steps-auto-grouping)
 * [Asynchronous scenario step execution](#asynchronous-scenario-step-execution)
 * [Parameterized scenarios](#parameterized-scenarios)
 
