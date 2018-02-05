@@ -1,6 +1,6 @@
 Page version: **2.x** / [1.x](Test-Framework-Integrations-(v1.x))
 
-### LightBDD.NUnit3
+## LightBDD.NUnit3
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 3.x on:
 * .NET Framework (>= 4.5)
 * .NET Standard (>=1.6)
@@ -46,7 +46,7 @@ The **ParallelProgressNotifierProvider** is used by default to report immediate 
 
 Please browse [Example.LightBDD.NUnit3](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.NUnit3) project to see it in action and learn more how to run tests from console.
 
-### LightBDD.NUnit2
+## LightBDD.NUnit2
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 2.x on:
 * .NET Framework (>=4.5)
 
@@ -90,7 +90,10 @@ The progress notification for LightBDD.NUnit2 allows to track long running tests
 
 Please browse [Example.LightBDD.NUnit2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.NUnit2) project to see it in action and learn more how to run tests from console.
 
-### LightBDD.MsTest2
+Limitations:
+* LightBDD.NUnit2 does not support capturing parameterized scenarios. While it is possible to use parameterized scenario methods, the method parameters will not be included in scenario name.
+
+## LightBDD.MsTest2
 **LightBDD** supports [MSTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework) on:
 * .NET Framework (>=4.5)
 * .NET Standard (>=1.3)
@@ -147,7 +150,7 @@ Please note that MsTest instantiates a new test instance for each test method. B
 
 Please browse [Example.LightBDD.MsTest2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.MsTest2) project to see it in action and learn more how to run tests from console.
 
-### LightBDD.XUnit2
+## LightBDD.XUnit2
 **LightBDD** supports [xUnit](http://xunit.github.io/) series 2.x on:
 * .NET Framework (>=4.5)
 * .NET Standard (>=1.3)
