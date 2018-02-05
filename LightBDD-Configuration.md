@@ -1,4 +1,11 @@
-### LightBDD Configuration
+* [LightBDD Configuration](#lightbdd-configuration)
+  * [LightBDD.NUnit3 configuration](#lightbdd.nunit3-configuration)
+  * [LightBDD.NUnit2 configuration](#lightbdd.nunit2-configuration)
+  * [LightBDD.XUnit2 configuration](#lightbdd.xunit2-configuration)
+  * [LightBDD.MsTest2](#lightbdd.mstest2-configuration)
+* [Configurable LightBDD features](#configurable-lightbdd-features)
+
+## LightBDD Configuration
 
 The LightBDD configuration mechanism has been changed in LightBDD 2.x to configuration in code.
 The concept of LightBDD scope has been introduced to explicitly control when LightBDD should initialize and cleanup, where:
@@ -11,7 +18,7 @@ Due to the different nature of underlying test frameworks, the LightBDD scope de
 
 The below examples shows how to configure LightBDD integrated with different runners.
 
-#### LightBDD.NUnit3 configuration
+### LightBDD.NUnit3 configuration
 
 ```c#
 using LightBDD.Core.Configuration;
@@ -49,7 +56,7 @@ namespace Example.LightBDD.NUnit3
 
 Note: Please note that `OnSetUp()` / `OnTearDown()` methods can be overridden to run additional code before any tests or after all tests are executed. It is worth to note that `OnTearDown()` method is executed *before* any reports are generated. 
 
-#### LightBDD.NUnit2 configuration
+### LightBDD.NUnit2 configuration
 
 ```c#
 using LightBDD.Core.Configuration;
@@ -87,7 +94,7 @@ namespace Example.LightBDD.NUnit2
 
 Note: Please note that `OnSetUp()` / `OnTearDown()` methods can be overridden to run additional code before any tests or after all tests are executed. It is worth to note that `OnTearDown()` method is executed *before* any reports are generated.
 
-#### LightBDD.XUnit2 configuration
+### LightBDD.XUnit2 configuration
 
 ```c#
 using LightBDD.Core.Configuration;
@@ -125,7 +132,7 @@ namespace Example.LightBDD.XUnit2
 
 Note: Please note that `OnSetUp()` / `OnTearDown()` methods can be overridden to run additional code before any tests or after all tests are executed. It is worth to note that `OnTearDown()` method is executed *before* any reports are generated.
 
-#### LightBDD.MsTest2
+### LightBDD.MsTest2
 
 ```c#
 using LightBDD.Core.Configuration;
@@ -158,7 +165,7 @@ namespace Example.LightBDD.MsTest2
 }
 ```
 
-### Configurable LightBDD features
+## Configurable LightBDD features
 
 * **ReportWritersConfiguration()**<br>
   Namespace: *LightBDD.Framework.Reporting.Configuration*<br>
