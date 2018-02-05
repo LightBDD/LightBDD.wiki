@@ -4,7 +4,7 @@ The composite steps may be found useful in complex, long running scenarios (like
 
 When composite step is executed, all sub-steps are executed in declaration order making parent step passing if all are successful. The sub-steps will be included in progress notification as well as in final execution reports, where step number will consist of step number in composite step prefixed by parent step number. It is possible to make multiple level composite steps i.e. use composite step as a sub-step of higher level composite step.
 
-### Composite step definition
+## Composite step definition
 
 To define a composite step, the step method has to return either `CompositeStep` or `Task<CompositeStep>` type.  
 The `CompositeStep` return value should be created in following way: `CompositeStep.DefineNew().AddSteps(...).Build()`
@@ -36,7 +36,7 @@ To learn more about basic, extended and contextual steps, please read [Scenario 
 
 _Note: The `CompositeStep.DefineNew()...Build()` does not execute sub-steps but just creates a definition of the composite. The specified sub-steps are executed by the engine just after parent step method returns. It may sound a bit confusing but allows to predefine composite steps and reuse them in various steps as well as properly build a step hierarchy to render progress and report._
 
-### Using composite steps
+## Using composite steps
 
 Composite steps can be used to describe scenarios in the same way as regular steps:
 * the [extended scenario](Scenario-Steps-Definition#extended-scenarios) syntax fully supports composite steps,
