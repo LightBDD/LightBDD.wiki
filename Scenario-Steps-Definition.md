@@ -1,6 +1,17 @@
 Page version: **2.x** / [1.x](Scenario-Steps-Definition-(v1.x))
 
-### Supported step definitions
+* [Supported step definitions](#supported-step-definitions)
+  * [Basic scenarios](#basic-scenarios)
+  * [Extended scenarios](#extended-scenarios)
+  * [Contextual scenarios](#contextual-scenarios)
+    * [Disposable context](#disposable-context)
+    * [Extended scenarios with scenario context](#extended-scenarios-with-scenario-context)
+  * [Fluent scenarios](#fluent-scenarios)
+* [Steps auto-grouping](#steps-autogrouping)
+* [Asynchronous scenario step execution](#asynchronous-scenario-step-execution)
+* [Parameterized scenarios](#parameterized-scenarios)
+
+## Supported step definitions
 
 **LightBDD** offers various ways to define scenario steps as well as support various step definitions in order to best balance scenario clarity with development needs.
 
@@ -124,18 +135,17 @@ The `WithContext` methods have been extended with new behavior where:
 * the `.WithContext(() => new MyContext())` will **dispose context by default** as factory method is being passed indicating that it will produce a new instance on each call. Similarly to method above, it is possible to change default behavior and make context not disposed by calling `.WithContext(() => new MyContext(), false)`.
 
 
-### Extended scenarios with scenario context
+#### Extended scenarios with scenario context
 
 The extended scenario types works well from contextual scenarios allowing to execute scenarios with additional context.
 
 ```c#
 Runner.WithContext<ContactsManagementContext>().RunScenario(
 
-    _ => _.Given_my_contact_book_is_filled_with_contacts(),
-    _ => _.When_I_remove_one_contact(),
-    _ => _.Then_the_contact_book_should_not_contain_removed_contact_any_more(),
-    _ => _.Then_the_contact_book_should_contains_all_other_contacts());
-
+    c => c.Given_my_contact_book_is_filled_with_contacts(),
+    c => c.When_I_remove_one_contact(),
+    c => c.Then_the_contact_book_should_not_contain_removed_contact_any_more(),
+    c => c.Then_the_contact_book_should_contains_all_other_contacts());
 
 /* ... */
 public class ContactsManagementContext
@@ -147,6 +157,8 @@ public class ContactsManagementContext
     /* ... */
 }
 ```
+
+Please note that lambda parameter has a single letter `c` name in above example. Any single letter names, including `_` will not participate in step name displayed in progress and final reports.
 
 ```c#
 Runner.WithContext<SpeditionContext>().RunScenario(
@@ -176,7 +188,51 @@ Scenario steps are defined in the same way as for regular [Extended scenarios](#
 
 The example of contextual scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Contacts_management.cs) and [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Product_spedition_feature.cs).
 
-### Steps auto-grouping
+### Fluent scenarios
+
+Namespace: **LightBDD.Framework.Scenarios.Fluent**
+
+Since 2.3.0 version, it is possible to define scenarios in a fluent way and mix basic, extended, async and sync steps together, however at the cost of test readability. 
+
+The use case for fluent scenario definitions is when the scenario is constructed in a programmatic manner (like when number of steps varies on input data or other dynamic reasons).
+
+Example code:
+
+```c#
+using LightBDD.Framework;
+using LightBDD.Framework.Scenarios.Basic;
+using LightBDD.Framework.Scenarios.Extended;
+using LightBDD.Framework.Scenarios.Fluent;
+using LightBDD.NUnit3;
+
+/* .. */
+
+[Label("Ticket-14")]
+[Scenario]
+public async Task Browsing_invoices()
+{
+    await Runner
+        .NewScenario()
+        .AddAsyncSteps(
+            _ => Given_invoice("Invoice-1"),
+            _ => Given_invoice("Invoice-2"))
+        .AddSteps(
+            When_I_request_all_historical_invoices)
+        .AddSteps(
+            _ => Then_I_should_see_invoices("Invoice-1", "Invoice-2"))
+        .RunAsync();
+}
+```
+
+The fluent scenario definition is:
+* initiated with `.NewScenario()` method that can be called directly on `Runner` or `Runner.WithContext(/* ... */)`,
+* finished with `.RunAsync()` that executes the scenario.
+
+_Note: The basic syntax is available only if `.NewScenario()` is called without context._
+
+To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_history_feature.cs).
+
+## Steps auto-grouping
 
 The step type (`given`, `when`, `then`, `setup`) is automatically detected for steps written in:
 * [Basic Scenarios](#basic-scenarios), or 
@@ -231,7 +287,7 @@ configuration.StepTypeConfiguration()
 
 It is possible to disable the auto-grouping by passing empty string as RepeatedStepReplacement.
 
-### Asynchronous scenario step execution
+## Asynchronous scenario step execution
 
 All currently present scenario types supports asynchronous step execution.
 The following table summarizes the differences between synchronous and asynchronous methods:
@@ -259,48 +315,66 @@ The following table summarizes the differences between synchronous and asynchron
   Expected Runner usage: `await Runner.RunScenarioActionsAsync(...)` or `return Runner.RunScenarioActionsAsync(...)`<br>
   Availability: basic / extended scenarios
 
-### Fluent scenarios
+## Parameterized scenarios
 
-Namespace: **LightBDD.Framework.Scenarios.Fluent**
+There are use cases where given scenario has to be executed against set of different input parameters. The testing frameworks usually have a capability to parameterize test methods and declare input values with special attributes.
 
-Since 2.3.0 version, it is possible to define scenarios in a fluent way and mix basic, extended, async and sync steps together, however at the cost of test readability. 
+LightBDD preserves that capability and allows to use test framework specific mechanisms to parameterize scenarios.
 
-The use case for fluent scenario definitions is when the scenario is constructed in a programmatic manner (like when number of steps varies on input data or other dynamic reasons).
+Below, there are few examples of parameterized scenarios:
 
-Example code:
+* LightBDD.NUnit3
+  ```c#
+  [Scenario]
+  [TestCase("EN")]
+  [TestCase("PL")]
+  [TestCase("DE")]
+  public void Displaying_home_page_in_LANG(string lang)
+  {
+      Runner.RunScenario(
+          _ => Given_a_customer_with_LANG_language_selected(lang),
+          _ => When_the_customer_opens_the_home_page(),
+          _ => Then_header_should_display_LANG_language(lang),
+          _ => Then_page_title_should_be_translated(),
+          _ => Then_all_menu_items_should_be_translated()
+          );
+  }
+  ```
+* LightBDD.XUnit2
+  ```c#
+  [Scenario]
+  [InlineData("EN")]
+  [InlineData("PL")]
+  [InlineData("DE")]
+  public void Displaying_home_page_in_LANG(string lang)
+  {
+      Runner.RunScenario(
+          _ => Given_a_customer_with_LANG_language_selected(lang),
+          _ => When_the_customer_opens_the_home_page(),
+          _ => Then_header_should_display_LANG_language(lang),
+          _ => Then_page_title_should_be_translated(),
+          _ => Then_all_menu_items_should_be_translated()
+          );
+  }
+  ```
+* LightBDD.MsTest2
+  ```c#
+  [Scenario]
+  [DataRow("EN")]
+  [DataRow("PL")]
+  [DataRow("DE")]
+  public void Displaying_home_page_in_LANG(string lang)
+  {
+      Runner.RunScenario(
+          _ => Given_a_customer_with_LANG_language_selected(lang),
+          _ => When_the_customer_opens_the_home_page(),
+          _ => Then_header_should_display_LANG_language(lang),
+          _ => Then_page_title_should_be_translated(),
+          _ => Then_all_menu_items_should_be_translated()
+          );
+  }
+  ```
 
-```c#
-using LightBDD.Framework;
-using LightBDD.Framework.Scenarios.Basic;
-using LightBDD.Framework.Scenarios.Extended;
-using LightBDD.Framework.Scenarios.Fluent;
-using LightBDD.NUnit3;
+To learn how to parameterized scenarios are rendered, please read [Formatting Parameterized Steps > Formatting Parameterized Scenarios](Formatting-Parameterized-Steps#formatting-parameterized-scenarios).
 
-/* .. */
-
-[Label("Ticket-14")]
-[Scenario]
-public async Task Browsing_invoices()
-{
-    await Runner
-        .NewScenario()
-        .AddAsyncSteps(
-            _ => Given_invoice("Invoice-1"),
-            _ => Given_invoice("Invoice-2"))
-        .AddSteps(
-            When_I_request_all_historical_invoices)
-        .AddSteps(
-            _ => Then_I_should_see_invoices("Invoice-1", "Invoice-2"))
-        .RunAsync();
-}
-```
-
-The fluent scenario definition is:
-* initiated with `.NewScenario()` method that can be called directly on `Runner` or `Runner.WithContext(/* ... */)`,
-* finished with `.RunAsync()` that executes the scenario.
-
-_Note: The basic syntax is available only if `.NewScenario()` is called without context._
-
-To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_history_feature.cs).
-  
 _Continue reading: [Composite Steps Definition](Composite-Steps-Definition)_
