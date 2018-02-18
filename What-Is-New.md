@@ -1,5 +1,5 @@
 ### Releases
-* [LightBDD 2.3.5(#lightbdd-235)
+* [LightBDD 2.3.5](#lightbdd-235)
   * [1. Updated LightBDD.XUnit2 integration to recognize xunit Category Traits](#1-updated-lightbddxunit2-integration-to-recognize-xunit-category-traits)
 * [LightBDD 2.3.4](#lightbdd-234)
   * [1. Implemented console immediate progress notification for LightBDD.NUnit3](#1-implemented-console-immediate-progress-notification-for-lightbddnunit3)
