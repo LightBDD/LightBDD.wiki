@@ -188,7 +188,7 @@ The **StepExecution.Current.IgnoreScenario()** method is available and it behave
 
 In addition to standard LightBDD behavior a following list of XUnit specific features/types are supported:
 
-* **TraitAttribute** - this attribute is recognized if used with `Category` name, i.e.: `[Trait("Category", "...")]`, and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by XUnit).
+* (since version 2.3.5) **TraitAttribute** - this attribute is recognized if used with `Category` name, i.e.: `[Trait("Category", "...")]`, and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by XUnit).
 
 The **DefaultProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
 
