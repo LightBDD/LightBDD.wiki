@@ -3,6 +3,7 @@ Page version: **2.x** / [1.x](Tests-Structure-and-Conventions-(v1.x))
 * [Test classes structure](#test-classes-structure)
   * [Test class](#test-class)
   * [Test method](#test-method)
+    * [ScenarioCategoryAttribute](#scenariocategoryattribute)
   * [Test method body](#test-method-body)
 * [Conventions](#conventions)
   * [Acceptance tests definition and implementation separation](#acceptance-tests-definition-and-implementation-separation)
@@ -24,9 +25,9 @@ Code|Meaning|Notes
 class name | feature name |preferred method names with underscores
 class level **[FeatureDescription]** attribute, NUnit **[Description]** attribute | feature description (narration) |  optional, [FeatureDescription] precedes implementation specific attributes 
 class level **[Label]** attribute | can be used to correlate feature with *ticket number* | optional, multiple allowed
-class level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute | associates all feature scenarios with a *logical group* like *business epic* | optional, multiple allowed, attribute type mixing allowed, equivalent of applying those categories to each test method in class
+class level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute, XUnit **[Trait("Category", "...")]** attribute | associates all feature scenarios with a *logical group* like *business epic* | optional, multiple allowed, attribute type mixing allowed, equivalent of applying those categories to each test method in class
 
-_Note: The LightBDD feature classes should derive from **FeatureFixture**._
+_Note: The LightBDD feature classes should derive from **FeatureFixture** type._
 
 ### Test method
 
@@ -37,10 +38,19 @@ Code|Meaning|Notes
 method level **[Scenario]** attribute | represents method to be scenario| It is equivalent of NUnit [Test], XUnit [Fact]/[Theory], MSTest [TestMethod] attributes, where test runner specific test method attributes are not supported.
 method name|scenario name|preferred method names with underscores
 method level **[Label]** attribute | can be used to correlate scenario with *ticket number* | optional, multiple allowed
-method level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute | associates scenario with a *logical group* like *business epic*| optional, multiple allowed, attribute type mixing allowed, scenario would be associated to all categories defined on test method level and class level
+method level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute, XUnit **[Trait("Category", "...")]** attribute | associates scenario with a *logical group* like *business epic*| optional, multiple allowed, attribute type mixing allowed, scenario would be associated to all categories defined on test method level and class level
 method level **[MultiAssert]** attribute | can be used to instruct runner to run all its direct sub-steps no matter of their outcome and collect results after all are finished | optional; it overrides the default behavior where scenario execution will stop on first failed/ignored step
 method level **[IgnoreScenario]** attribute | can be used to instruct runner to mark scenario as **ignored** without executing it and include it in reports | optional
 
+#### ScenarioCategoryAttribute
+
+As presented above, it is possible to categorize the scenarios by applying `[ScenarioCategory]` or underlying test framework specific category attributes on feature class or scenario method.
+Usage of those attributes will effect with including such categories in the [feature reports](Generating-Reports).
+
+Please note however that `ScenarioCategoryAttribute` is pure LightBDD concept and it is **not** recognized by the underlying frameworks, which means that it is not possible to filter tests by it when executed from command line - if such behavior is desired, please use instead native attributes:
+* `[Category]` for NUnit,
+* `[TestCategory]` for MsTest,
+* `[Trait("Category", "...")]` for XUnit.
 
 ### Test method body
 

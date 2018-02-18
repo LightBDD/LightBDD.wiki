@@ -1,4 +1,6 @@
 ### Releases
+* [LightBDD 2.3.5(#lightbdd-235)
+  * [1. Updated LightBDD.XUnit2 integration to recognize xunit Category Traits](#1-updated-lightbddxunit2-integration-to-recognize-xunit-category-traits)
 * [LightBDD 2.3.4](#lightbdd-234)
   * [1. Implemented console immediate progress notification for LightBDD.NUnit3](#1-implemented-console-immediate-progress-notification-for-lightbddnunit3)
   * [2. Enhanced scenario progress notification](#2-enhanced-scenario-progress-notification)
@@ -25,6 +27,14 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.3.5
+
+#### 1. Updated LightBDD.XUnit2 integration to recognize xunit Category Traits
+
+With change [#104](https://github.com/LightBDD/LightBDD/issues/104), `[Trait("Category", "...")]` attribute applied on Feature class or Scenario method is recognized now by LightBDD and included in reports.
+
+Additionally, the [Tests Structure and Conventions](Tests-structure-and-conventions#scenariocategoryattribute) wiki page has been updated to better describe scenario categories behavior.
 
 ### LightBDD 2.3.4
 

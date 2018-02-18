@@ -37,7 +37,7 @@ It is possible to make a subclass of this attribute and use it instead, which wo
 In addition to standard LightBDD behavior a following list of NUnit specific features/types are supported:
 
 * **DescriptionAttribute** - this attribute is recognized and have the same meaning like LightBDD **FeatureDescriptionAttribute**,
-* **CategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute**,
+* **CategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by NUnit),
 * **Assert.Ignore()** and **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status.
 
 The **DefaultProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
@@ -82,7 +82,7 @@ It is possible to make a subclass of this attribute and use it instead, which wo
 In addition to standard LightBDD behavior a following list of NUnit specific features/types are supported:
 
 * **DescriptionAttribute** - this attribute is recognized and have the same meaning like LightBDD **FeatureDescriptionAttribute**,
-* **CategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute**,
+* **CategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by NUnit),
 * **Assert.Ignore()** and **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status.
 
 The **DefaultProgressNotifier** is used by default to report execution progress for scenario and feature progress.
@@ -139,7 +139,7 @@ The class initializing LightBDD scope can customize the configuration by passing
 
 In addition to standard LightBDD behavior a following list of MsTest specific features/types are supported:
 
-* **TestCategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute**,
+* **TestCategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by MsTest),
 * **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status.
 
 The **DefaultProgressNotifier** is used by default to report execution progress for both features and scenarios.
@@ -185,6 +185,10 @@ The **LightBddScopeAttribute** is present and has to be used in test assembly in
 It is possible to make a subclass of this attribute and use it instead, which would allow to customize LightBDD configuration.
 
 The **StepExecution.Current.IgnoreScenario()** method is available and it behaves like Assert.Ignore()/Assert.Inconclusive() methods in other frameworks. It stops current test execution, marking it 'Skipped' in xUnit report and 'Ignored' in LightBDD.
+
+In addition to standard LightBDD behavior a following list of XUnit specific features/types are supported:
+
+* **TraitAttribute** - this attribute is recognized if used with `Category` name, i.e.: `[Trait("Category", "...")]`, and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by XUnit).
 
 The **DefaultProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
 
