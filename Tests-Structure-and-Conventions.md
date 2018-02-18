@@ -50,7 +50,7 @@ Usage of those attributes will effect with including such categories in the [fea
 Please note however that `ScenarioCategoryAttribute` is pure LightBDD concept and it is **not** recognized by the underlying frameworks, which means that it is not possible to filter tests by it when executed from command line - if such behavior is desired, please use instead native attributes:
 * `[Category]` for NUnit,
 * `[TestCategory]` for MsTest,
-* `[Trait("Category", "...")]` for XUnit.
+* `[Trait("Category", "...")]` for XUnit (since version 2.3.5).
 
 ### Test method body
 
