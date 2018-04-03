@@ -264,7 +264,7 @@ _Note: Please note that before version 2.3.0 it was not possible to specify mult
 ### Formatting with (pre)configured formatters
 Available since version 2.3.0.
 
-While using **ParameterFormatterAttribute** family offers lot of flexibility, it is only possible to use those attributes on specific scenario/step methods.
+While **ParameterFormatterAttribute** family offers lot of flexibility, it is only possible to use those attributes on specific scenario/step methods.
 In case where given parameter type should be formatted in particular way in all scenario/step methods, it is possible to register formatter during [LightBDD configuration](LightBDD-Configuration).
 
 The `configuration.ValueFormattingConfiguration()` offers two methods to register formatters:
