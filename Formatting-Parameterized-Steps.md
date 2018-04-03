@@ -256,7 +256,7 @@ _ => Given_collection_with_values(true, 3.15d, "text")
 
 It would render following output:
 ```
-STEP 1/3: GIVEN collection with values "[yes], [3.15], [text]"
+STEP 1/3: GIVEN collection with values "[yes], [£3.15], [text]"
 ```
 
 _Note: Please note that before version 2.3.0 it was not possible to specify multiple formatting attributes on one method parameter._
