@@ -1,4 +1,12 @@
-# Scenario and step decorators
+* [Scenario and Step decorators](#scenario-and-step-decorators)
+  * [Scenario decorators](#scenario-decorators)
+  * [Step decorators](#step-decorators)
+* [Applying decorators](#applying-decorators)
+  * [Global level](#global-level)
+  * [Class level](#class-level)
+  * [Method level](#method-level)
+
+## Scenario and Step decorators
 
 LightBDD offers a facility to decorate scenarios and steps with code extending or altering its behavior.
 The decorators can be applied on **scenario** or **step** method in following way:
@@ -14,7 +22,7 @@ in LightBDD scope| each scenario or step | first
 class level|scenarios or steps declared in class| second
 method level|that scenario or step only|third
 
-## Scenario decorators
+### Scenario decorators
 
 Scenario decorators allows to extend scenario execution with additional code.
 
@@ -50,7 +58,7 @@ The `ExecuteAsync` method body allows to provide custom logic, where `scenarioIn
 
 The `Order` property allows to specify execution order if multiple attributes are applied on a class or method.
 
-## Step decorators
+### Step decorators
 
 The step decorators implementation is similar to scenario counterparts.
 The decorator class has to implement either `IStepDecorator` or `IStepDecoratorAttribute` interfaces:
