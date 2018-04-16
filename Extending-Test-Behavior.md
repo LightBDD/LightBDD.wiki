@@ -1,4 +1,4 @@
-# Extending test behavior
+# Scenario and step decorators
 
 LightBDD offers a facility to decorate scenarios and steps with code extending or altering its behavior.
 The decorators can be applied on **scenario** or **step** method in following way:
