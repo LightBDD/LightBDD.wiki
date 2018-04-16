@@ -182,7 +182,7 @@ namespace Example.LightBDD.MsTest2
 
 * **ExecutionExtensionsConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
-  Allows to enable additional LightBDD extensions for scenario and step execution.
+  Allows to enable additional LightBDD extensions for scenario and step execution (described in [Extending test behavior](Extending-test-behavior)).
 
 * **ExceptionHandlingConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
