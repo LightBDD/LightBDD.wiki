@@ -34,7 +34,7 @@ public class MyDecorator : IScenarioDecorator
 or
 
 ```c#
-[AttributeUsage(AttributeTargets.Method)]
+[AttributeUsage(AttributeTargets.Method | AttributeTargets.Class)]
 public class MyDecoratorAttribute : Attribute, IScenarioDecoratorAttribute
 {
     public async Task ExecuteAsync(IScenario scenario, Func<Task> scenarioInvocation)
@@ -69,9 +69,9 @@ void OnConfigure(LightBDDConfiguration cfg)
 {
   cfg.ExecutionExtensionsConfiguration()
       .EnableScenarioDecorator<MyScenarioDecorator>()
-      .EnableScenarioDecorator( ()=> new MyComplexScenarioDecorator("param1", "param2"))
+      .EnableScenarioDecorator( () => new MyComplexScenarioDecorator("param1", "param2"))
       .EnableStepDecorator<MyStepDecorator>()
-      .EnableStepDecorator( ()=> new MyComplexStepDecorator("param1", "param2"));
+      .EnableStepDecorator( () => new MyComplexStepDecorator("param1", "param2"));
 }
 ```
 
@@ -83,7 +83,7 @@ Since version 2.3.6, the decorators can be applied on class level, affecting all
 
 ```c#
 [MyScenarioDecorator1]
-[MyScenarioDecorator2(Order=2)]
+[MyScenarioDecorator2(Order = 2)]
 [MyStepDecorator]
 [MyStepDecorator2]
 public class My_feature : FeatureFixture
@@ -113,7 +113,7 @@ The decorators can be applied on method level as well, affecting only the annota
 public class My_feature : FeatureFixture
 {
     [MyScenarioDecorator1]
-    [MyScenarioDecorator2(Order=2)]
+    [MyScenarioDecorator2(Order = 2)]
     [Scenario]
     public void My_scenario_1() { /*...*/ }
 
