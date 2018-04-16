@@ -1,4 +1,6 @@
 ### Releases
+* [LightBDD 2.3.6](#lightbdd-236)
+  * [1. Allowed IStepDecoratorAttribute and IScenarioDecoratorAttribute to be applied on class level](#1-allowed-istepdecoratorattribute-and-iscenariodecoratorattribute-to-be-applied-on-class-level)
 * [LightBDD 2.3.5](#lightbdd-235)
   * [1. Updated LightBDD.XUnit2 integration to recognize xunit Category Traits](#1-updated-lightbddxunit2-integration-to-recognize-xunit-category-traits)
 * [LightBDD 2.3.4](#lightbdd-234)
@@ -27,6 +29,14 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.3.6
+
+#### 1. Allowed IStepDecoratorAttribute and IScenarioDecoratorAttribute to be applied on class level
+
+With change [#108](https://github.com/LightBDD/LightBDD/issues/108) it is now possible to apply decorator attributes implementing `IStepDecoratorAttribute` and/or `IScenarioDecoratorAttribute` on class level to cover all the scenarios or steps declared in that class.
+
+The wiki pages have been updated with [Extending Test Behavior](Extending-Test-Behavior) section covering this topic.
 
 ### LightBDD 2.3.5
 
