@@ -1,6 +1,7 @@
 * [Scenario and Step decorators](#scenario-and-step-decorators)
   * [Scenario decorators](#scenario-decorators)
   * [Step decorators](#step-decorators)
+* [Exception handling](#exception-handling)
 * [Applying decorators](#applying-decorators)
   * [Global level](#global-level)
   * [Class level](#class-level)
@@ -87,6 +88,12 @@ public class MyDecoratorAttribute : Attribute, IStepDecoratorAttribute
     public int Order { get; set; }
 }
 ```
+
+## Exception handling
+
+For both decorator types, any exception thrown by the scenario or step code will be wrapped in `ScenarioExecutionException` instance. Because of that, any decorators expecting exceptions should catch this exception instead and check `InnerException` property.
+
+At the same time it is allowed to throw any type of exception from the decorator, as it will be wrapped with `ScenarioExecutionException` internally by LightBDD.
 
 ## Applying decorators
 
