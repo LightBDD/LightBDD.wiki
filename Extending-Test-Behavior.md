@@ -56,6 +56,28 @@ The step decorators implementation is similar to scenario counterparts.
 The decorator class has to implement either `IStepDecorator` or `IStepDecoratorAttribute` interfaces:
 
 ```c#
+public class MyDecorator : IStepDecorator
+{
+    public async Task ExecuteAsync(IStep step, Func<Task> stepInvocation)
+    {
+        await stepInvocation();
+    }
+}
+```
+
+or
+
+```c#
+[AttributeUsage(AttributeTargets.Method | AttributeTargets.Class)]
+public class MyDecoratorAttribute : Attribute, IStepDecoratorAttribute
+{
+    public async Task ExecuteAsync(IStep step, Func<Task> stepInvocation)
+    {
+        await stepInvocation();
+    }
+        
+    public int Order { get; set; }
+}
 ```
 
 ## Applying decorators
