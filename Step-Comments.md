@@ -42,4 +42,4 @@ SCENARIO: [Ticket-7] Successful addition
 
 All comments would be also included in the reports ([see example reports](https://github.com/LightBDD/LightBDD/wiki/Generating-Reports#supported-report-formatters)).
 
-_Continue reading: [Test framework integrations](Test-Framework-Integrations)_
+_Continue reading: [Extending test behavior](Extending-test-behavior)_
