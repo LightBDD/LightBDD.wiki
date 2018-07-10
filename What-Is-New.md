@@ -1,4 +1,11 @@
 ### Releases
+* [LightBDD 2.4.0](#lightbdd-240)
+  * [1. Added in-line verifiable parameters](#1-added-in-line-verifiable-parameters)
+  * [2. Added tabular parameters](#2-added-tabular-parameters)
+  * [3. Added DI container support](#3-added-di-container-support)
+  * [4. Added Fixie integration](#4-added-fixie-integration)
+  * [5. Added experimental inter-class test execution for LightBDD.XUnit2](#5-added-experimental-inter-class-test-execution-for-lightbddxunit2)
+  * [6. StepExecution.Current.Comment() does not work after leaving sub-step in composite step](#6-stepexecutioncurrentcomment-does-not-work-after-leaving-sub-step-in-composite-step)
 * [LightBDD 2.3.6](#lightbdd-236)
   * [1. Allowed IStepDecoratorAttribute and IScenarioDecoratorAttribute to be applied on class level](#1-allowed-istepdecoratorattribute-and-iscenariodecoratorattribute-to-be-applied-on-class-level)
 * [LightBDD 2.3.5](#lightbdd-235)
@@ -29,6 +36,57 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.4.0
+
+#### 1. Added in-line verifiable parameters
+
+With change [#38](https://github.com/LightBDD/LightBDD/issues/38) it is possible to use in-line verifiable parameters allowing to:
+* perform verification of all step parameters before failing the step,
+* report parameter validation failure in the step name, rather than in the summary block.
+
+Let's consider following scenario:
+
+```c#
+Runner.RunScenario(
+  _ => Given_a_user_with_id_name_surname_and_email(124, "Joe", "Johnson","jj@gmail.com"),
+  _ => When_I_request_user_details_for_id(124),
+  _ => Then_I_should_receive_user_with_id_name_surname_and_email(124, "Joe", "Johnson","jj@gmail.com")
+);
+```
+
+Before LightBDD 2.4.0, the then step had to be implemented as follows:
+```c#
+void Then_I_should_receive_user_with_id_name_surname_and_email(int id, string name, string surname, string email)
+{
+   Assert.That(_receivedUser.Id, Is.EqualTo(id), "Wrong ID");
+   Assert.That(_receivedUser.Name, Is.EqualTo(name), "Wrong name");
+   Assert.That(_receivedUser.Surname, Is.EqualTo(surname), "Wrong surname");
+   Assert.That(_receivedUser.Email, Is.EqualTo(email), "Wrong email");
+}
+```
+... where any of the assertion failure were stopping step execution, giving no information about other assertions.
+
+With LightBDD 2.4.0, it is possible to implement that step as follows:
+```c#
+void Then_I_should_receive_user_with_id_name_surname_and_email(Verifiable<int> id, Verifiable<string> name, Verifiable<string> surname, Verifiable<string> email)
+{
+   id.SetActual(_receivedUser.Id);
+   name.SetActual(_receivedUser.Name);
+   surname.SetActual(_receivedUser.Surname);
+   email.SetActual(_receivedUser.Email);
+}
+```
+
+#### 2. Added tabular parameters
+
+#### 3. Added DI container support
+
+#### 4. Added Fixie integration
+
+#### 5. Added experimental inter-class test execution for LightBDD.XUnit2
+
+#### 6. StepExecution.Current.Comment() does not work after leaving sub-step in composite step
 
 ### LightBDD 2.3.6
 
