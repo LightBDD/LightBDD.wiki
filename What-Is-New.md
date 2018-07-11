@@ -110,6 +110,7 @@ Below, there are sample progress messages and report:
 The above example shows usage of `Verifiable<T>` class (from `LightBDD.Framework.Parameters` namespace).
 
 As presented above, the `Verifiable<T>` class has an implicit operator, allowing to initialize it with `T` value, i.e.: `Verifiable<int> myVerifiable = 5;`
+
 Such assignment will make a verifiable instance expecting actual value to be equal `5`.
 
 While it is handy for most of the cases, the LightBDD 2.4.0 got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (from `LightBDD.Framework.Expectations` namespace).
