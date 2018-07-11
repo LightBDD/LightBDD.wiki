@@ -1,7 +1,7 @@
 ### Releases
 * [LightBDD 2.4.0](#lightbdd-240)
   * [1. Added in-line verifiable parameters](#1-added-in-line-verifiable-parameters)
-    * [Verifiable class and Expect.To expressions](#verifiable-class-and-expecttoexpressions)
+    * [Verifiable class and Expect.To expressions](#verifiable-class-and-expectto-expressions)
   * [2. Added tabular parameters](#2-added-tabular-parameters)
   * [3. Added DI container support](#3-added-di-container-support)
   * [4. Added Fixie integration](#4-added-fixie-integration)
