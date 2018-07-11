@@ -1,6 +1,7 @@
 ### Releases
 * [LightBDD 2.4.0](#lightbdd-240)
   * [1. Added in-line verifiable parameters](#1-added-in-line-verifiable-parameters)
+    * [Verifiable class and Expect.To expressions](#verifiable-class-and-expecttoexpressions)
   * [2. Added tabular parameters](#2-added-tabular-parameters)
   * [3. Added DI container support](#3-added-di-container-support)
   * [4. Added Fixie integration](#4-added-fixie-integration)
@@ -38,6 +39,10 @@
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
 
 ### LightBDD 2.4.0
+
+Hello, I am happy to announce the LightBDD 2.4.0 that introduces few new concepts described below.
+
+As this is bigger release, the documentation will get updated with a small delay over the next few days. In the meantime, feel free to browse the highlights presented below.
 
 #### 1. Added in-line verifiable parameters
 
@@ -78,15 +83,353 @@ void Then_I_should_receive_user_with_id_name_surname_and_email(Verifiable<int> i
 }
 ```
 
+When executed, the `SetActual()` methods will perform the comparison against the expectations, however they will not throw in case of failure, allowing whole step to execute.
+The verification outcomes will be captured by LightBDD after step finish where any failures (including situation where `SetActual()` has not been called at all) will:
+* make step to fail,
+* get included in-line in step name,
+* get included in step error details.
+
+Below, there are sample progress messages and report:
+```
+  SCENARIO: Retrieving user details
+  STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com"...
+  STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com" (Passed after 13ms)
+  STEP 2/3: WHEN I request user details for id "124"...
+  STEP 2/3: WHEN I request user details for id "124" (Passed after <1ms)
+  STEP 3/3: THEN I should receive user with id "expected: equals '124'" name "expected: equals 'Joe'" surname "expected: equals 'Johnson'" and email "expected: equals 'jj@gmail.com'"...
+  STEP 3/3: THEN I should receive user with id "124" name "Joe" surname "expected: equals 'Johnson', but got: 'JOHNSON'" and email "expected: equals 'jj@gmail.com', but got: 'JJ@GMAIL.COM'" (Failed after 7ms)
+  SCENARIO RESULT: Failed after 120ms
+    Step 3: System.InvalidOperationException : Parameter 'surname' verification failed: expected: equals 'Johnson', but got: 'JOHNSON'
+    	Parameter 'email' verification failed: expected: equals 'jj@gmail.com', but got: 'JJ@GMAIL.COM'
+```
+
+[[images/what-is-new-verifiable.png]]
+
+##### Verifiable class and Expect.To expressions
+
+The above example shows usage of `Verifiable<T>` class (from `LightBDD.Framework.Parameters` namespace).
+
+As presented above, the `Verifiable<T>` class has an implicit operator, allowing to initialize it with `T` value, i.e.: `Verifiable<int> myVerifiable = 5;`
+Such assignment will make a verifiable instance expecting actual value to be equal `5`.
+
+While it is handy for most of the cases, the LightBDD 2.4.0 got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (from `LightBDD.Framework.Expectations` namespace).
+
+Let's see following example:
+
+```c#
+Runner.RunScenario(
+    _ => Given_a_user_with_id_name_surname_and_email(124, "Joe", "Johnson", "jj@gmail.com"),
+    _ => When_I_request_user_details_for_id(124),
+    _ => Then_I_should_receive_user_with_id_name_surname_and_email(
+        124, "Joe",
+        Expect.To.Not.BeEmpty<string>(),
+        Expect.To.MatchIgnoreCase("[a-z]+@([a-z]+)(\\.[a-z]+)+")));
+```
+and the outcome:
+```
+SCENARIO: Retrieving user details
+  STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com"...
+  STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com" (Passed after 13ms)
+  STEP 2/3: WHEN I request user details for id "124"...
+  STEP 2/3: WHEN I request user details for id "124" (Passed after <1ms)
+  STEP 3/3: THEN I should receive user with id "expected: equals '124'" name "expected: equals 'Joe'" surname "expected: not empty" and email "expected: matches '[a-z]+@([a-z]+)(\.[a-z]+)+' ignore case"...
+  STEP 3/3: THEN I should receive user with id "124" name "Joe" surname "JOHNSON" and email "JJ@GMAIL.COM" (Passed after 6ms)
+  SCENARIO RESULT: Passed after 99ms
+```
+
 #### 2. Added tabular parameters
+
+In additions to the verifiable parameters and the expectation expressions described above, the change [#70](https://github.com/LightBDD/LightBDD/issues/70) introduces tabular parameters in three forms:
+* `InputTable<TRow>` allowing to pass collections to the step methods, that will be rendered nicely in progress and the reports,
+* `VerifiableDataTable<TRow>` allowing to define expected collection that, will be compared to the actual collection in the step, on the row and column basis,
+* `TableValidator<TRow>` allowing to define expectation for all columns, that will have to be fulfilled for each provided actual row value.
+
+It also provides a static class `Table` (`LightBDD.Framework.Parameters` namespace) allowing to build those tabular parameters in easy way.
+
+Let's take a look at the example:
+
+```c#
+[Scenario]
+public void Retrieving_user_details()
+{
+    Runner.RunScenario(
+
+        _ => Given_users(Table.For(
+            new User(1, "Joe", "Andersen", "jj@foo.com"),
+            new User(2, "Henry", "Hansen", "henry123@foo.com"),
+            new User(3, "Marry", "Davis", "ma31@bar.com"),
+            new User(4, "Monica", "Larsen", "monsmi22@bar.com"))),
+
+        _ => When_I_search_for_users_by_surname_pattern(".*sen"),
+
+        _ => Then_I_should_receive_users(Table.ExpectData(
+            new User(1, "Josh", "Andersen", "jj@foo.com"),
+            new User(2, "Henry", "Hansen", "henry123@foo.com"))));
+}
+
+// Implementation
+private InputTable<User> _users;
+private User[] _received;
+
+private void When_I_search_for_users_by_surname_pattern(string pattern)
+{
+    _received = _users.Where(x => Regex.IsMatch(x.Surname, pattern)).ToArray();
+}
+
+private void Given_users(InputTable<User> users)
+{
+    _users = users;
+}
+
+void Then_I_should_receive_users(VerifiableDataTable<User> users)
+{
+    users.SetActual(_received);
+}
+
+class User
+{
+    public User(int id, string name, string surname, string email)
+    {
+        Id = id;
+        Name = name;
+        Surname = surname;
+        Email = email;
+    }
+    public int Id { get; }
+    public string Name { get; }
+    public string Surname { get; }
+    public string Email { get; }
+}
+```
+
+The given step uses parameter of type `InputTable<User>` which is instantiated with `Table.For()` method.
+
+The then step uses parameter of type `VerifiableDataTable<User>` which is instantiated with `Table.ExpectData()` method and, similarly to `Verifiable<T>` type, gets the actual value provided with `users.SetActual()` method.
+
+When executed, the progress and report will be as follows:
+```
+SCENARIO: Retrieving user details
+  STEP 1/3: GIVEN users "<table>"...
+  STEP 1/3: GIVEN users "<table>" (Passed after 13ms)
+    users:
+    +----------------+--+------+--------+
+    |Email           |Id|Name  |Surname |
+    +----------------+--+------+--------+
+    |jj@foo.com      |1 |Joe   |Andersen|
+    |henry123@foo.com|2 |Henry |Hansen  |
+    |ma31@bar.com    |3 |Marry |Davis   |
+    |monsmi22@bar.com|4 |Monica|Larsen  |
+    +----------------+--+------+--------+
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen"...
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen" (Passed after 6ms)
+  STEP 3/3: THEN I should receive users "<table>"...
+  STEP 3/3: THEN I should receive users "<table>" (Failed after 24ms)
+    users:
+    +-+-----------------------+--------+-------------+-------------+
+    |#|Email                  |Id      |Name         |Surname      |
+    +-+-----------------------+--------+-------------+-------------+
+    |!|jj@foo.com             |1       |Joe/Josh     |Andersen     |
+    |=|henry123@foo.com       |2       |Henry        |Hansen       |
+    |+|monsmi22@bar.com/<none>|4/<none>|Monica/<none>|Larsen/<none>|
+    +-+-----------------------+--------+-------------+-------------+
+  SCENARIO RESULT: Failed after 196ms
+    Step 3: System.InvalidOperationException : Parameter 'users' verification failed: [0].Name: expected: equals 'Josh', but got: 'Joe'
+    		[2].Email: unexpected value
+    		[2].Id: unexpected value
+    		[2].Name: unexpected value
+    		[2].Surname: unexpected value
+```
+
+[[images/what-is-new-tables.png]]
+
+While `VerifiableDataTable<T>` allows to compare expected and actual collections, the `TableValidator<T>` allows to validate all actual records.
+
+```c#
+[Scenario]
+public void Retrieving_user_details()
+{
+    Runner.RunScenario(
+
+        _ => Given_users(Table.For(
+            new User(0, "Joe", "Andersen", "jj@foo.com"),
+            new User(2, "Henry", "Hansen", "henry123@foo2.com"),
+            new User(3, "Marry", "Davis", "ma31@bar.com"),
+            new User(4, "Monica", "Larsen", "monsmi22@bar.com"))),
+
+        _ => When_I_search_for_users_by_surname_pattern(".*sen"),
+
+        _ => Then_I_should_receive_users(Table.Validate<User>(builder => builder
+            .WithColumn(x => x.Id, Expect.To.BeGreaterThan(0))
+            .WithColumn(x => x.Name, Expect.To.Not.BeEmpty())
+            .WithColumn(x => x.Surname, Expect.To.BeLikeIgnoreCase("*sen"))
+            .WithColumn(x => x.Email, Expect.To.MatchIgnoreCase("[\\w]+@([a-z]+)(\\.[a-z]+)+"))
+        )));
+}
+
+// Implementation
+void Then_I_should_receive_users(TableValidator<User> users)
+{
+    users.SetActual(_received);
+}
+```
+
+```
+SCENARIO: Retrieving user details
+  STEP 1/3: GIVEN users "<table>"...
+  STEP 1/3: GIVEN users "<table>" (Passed after 19ms)
+    users:
+    +-----------------+--+------+--------+
+    |Email            |Id|Name  |Surname |
+    +-----------------+--+------+--------+
+    |jj@foo.com       |0 |Joe   |Andersen|
+    |henry123@foo2.com|2 |Henry |Hansen  |
+    |ma31@bar.com     |3 |Marry |Davis   |
+    |monsmi22@bar.com |4 |Monica|Larsen  |
+    +-----------------+--+------+--------+
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen"...
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen" (Passed after 6ms)
+  STEP 3/3: THEN I should receive users "<table>"...
+  STEP 3/3: THEN I should receive users "<table>" (Failed after 18ms)
+    users:
+    +-+------------------+------+--------+-----------------------------------------------------------------+
+    |#|Id                |Name  |Surname |Email                                                            |
+    +-+------------------+------+--------+-----------------------------------------------------------------+
+    |!|0/greater than '0'|Joe   |Andersen|jj@foo.com                                                       |
+    |!|2                 |Henry |Hansen  |henry123@foo2.com/matches '[\w]+@([a-z]+)(\.[a-z]+)+' ignore case|
+    |=|4                 |Monica|Larsen  |monsmi22@bar.com                                                 |
+    +-+------------------+------+--------+-----------------------------------------------------------------+
+  SCENARIO RESULT: Failed after 216ms
+    Step 3: System.InvalidOperationException : Parameter 'users' verification failed: [0].Id: expected: greater than '0', but got: '0'
+    		[1].Email: expected: matches '[\w]+@([a-z]+)(\.[a-z]+)+' ignore case, but got: 'henry123@foo2.com'
+```
+
+[[images/what-is-new-tables2.png]]
+
+#### Table customization
+
+The `Table` class allows to customize the created tables by:
+* defining the list of columns to display, including automatic detection as well as manual specification,
+* defining the key column(s) that will be used in expected-actual row comparison (where otherwise, the row order is used).
+
+As mentioned above, the columns can be automatically detected, where following rules are used:
+* if row is simple type, one column `Item` is inferred,
+* if row type implements `IDictionary<string,object>` (which includes `ExpandoObject` type), the dictionary keys will be used as columns,
+* if row type itself is a collection implementing `IList`, the longest collection will be used to generate columns with names like `[N]` (also the `Length` column will be added),
+* finally, if none of above is true, the rows type will be scanned for fields and properties which will be used as columns.
+
+Finally, the tables themselves support async provisioning of the actual values and `VerifiableDataTable<T>` offers the `SetActual*()` overloads with lookup function, allowing to find the actual row for given expected row.
 
 #### 3. Added DI container support
 
+With change [#59](https://github.com/LightBDD/LightBDD/issues/59), LightBDD 2.4.0 got support for DI containers:
+* a basic DI container has been implemented in LightBDD itself,
+* a LightBDD.Autofac package has been provided if more advanced DI capabilities are needed,
+* the `Runner.WithContext<T>()` method has been changed, so that `T` no longer have to have parameterless constructor (DI is used to resolve the dependencies),
+* the `StepExecution.GetScenarioDependencyResolver()` has been introduced to get access to DI container in non-contextual scenarios,
+* the `ResourcePool` and `ResourceProvider` helper types has been added, that, when used with DI, allows to better manage access to heavy but limited resources.
+
+#### Container scopes
+
+The LightBDD DI containers are designed with multiple scopes support.
+Every time when a new scenario is run, or new composite-step is executed the new container scope is created (with the information about it's parent).
+Any dependencies created then are added to the actual scope and disposed when composite-step or scenario is finished.
+
+#### DI container implementations
+
+By default, LightBDD uses the `BasicDependencyContainer` which offers following functionality:
+* it allows to resolve types (classes and structures) with 1 public constructor,
+* it supports constructor dependency injections,
+* it supports singleton registrations in LightBDD configuration code: `configuration.DependencyContainerConfiguration().UseDefaultContainer(cfg => cfg.RegisterInstance(new MySingleton(), new RegistrationOptions()));`,
+* it supports disposal of dependencies upon disposal, if dependency implements `IDisposable` interface,
+* it supports container scopes.
+
+If more complex DI is needed, it is possible to use `LightBDD.Autofac` package and use Autofac container, which can be registered as follows:
+```c#
+configuration.DependencyContainerConfiguration().UseAutofac(autofacBuilder);
+```
+
+#### Accessing container
+
+The `Runner.WithContext<T>()` method (as well as composite-step equivalent) has been changed to use DI to instantiate the context. It means that context can now have parameterized constructor, which dependencies will be injected by the container.
+
+For the steps that does not use context objects, it is possible to use `StepExecution.GetScenarioDependencyResolver()` in order to get the container and resolve dependencies manually.
+
+#### ResourcePool and ResourceProvider
+
+There are scenarios where some heavy dependencies have to be used (such as selenium drivers). Their characteristic is that they can be used by 1 test at a time and they are very costly to create.
+
+The `ResourcePool<T>` class fits well to this scenario. It allows to create a pool of such objects that will be lent for the scenario for the execution, but given back after the test is done.
+
+The `LightBDD.AcceptanceTests` project uses it currently to speed-up the test execution.
+
+The sample registration code is here:
+```c#
+public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration.ReportWritersConfiguration()
+            .Add(new ReportFileWriter(new PlainTextReportFormatter(), "~" + Path.DirectorySeparatorChar + "Reports" + Path.DirectorySeparatorChar + "FeaturesReport.txt"));
+
+        configuration.DependencyContainerConfiguration().UseDefaultContainer(ConfigureContainer);
+    }
+
+    private void ConfigureContainer(ContainerConfigurator config)
+    {
+        config.RegisterInstance(new ResourcePool<ChromeDriver>(CreateDriver), new RegistrationOptions());
+    }
+
+    private ChromeDriver CreateDriver()
+    {
+        var driver = new ChromeDriver();
+        driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromMilliseconds(0);
+        return driver;
+    }
+}
+```
+
+... and the sample usage is here:
+```c#
+// the context is created for each scenario
+
+public class HtmlReportContext
+{
+    private readonly ResourceHandle<ChromeDriver> _driverHandle;
+
+    public HtmlReportContext(ResourceHandle<ChromeDriver> driverHandle)
+    {
+        _driverHandle = driverHandle;
+        HtmlFileName = Path.GetFullPath(BaseDirectory + Path.DirectorySeparatorChar + Guid.NewGuid() + ".html");
+        ResultBuilder = new ResultBuilder();
+    }
+
+    public async Task When_a_html_report_is_opened()
+    {
+        Driver = await _driverHandle.ObtainAsync(); // this will obtain the resource
+        Driver.Navigate().GoToUrl(HtmlFileName);
+        Driver.EnsurePageIsLoaded();
+    }
+}
+```
+
 #### 4. Added Fixie integration
+
+With change [#67](https://github.com/LightBDD/LightBDD/issues/67) it is possible now to use LightBDD with [Fixie](http://fixie.github.io/) framework by using new `LightBDD.Fixie2` package!
+
+To see sample usage, please take a look at the [Example.LightBDD.Fixie2 project](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.Fixie2).
 
 #### 5. Added experimental inter-class test execution for LightBDD.XUnit2
 
+With change [#117](https://github.com/LightBDD/LightBDD/issues/117) it is possible now to add [assembly: ClassCollectionBehavior(AllowTestParallelization = true)] attribute, that will make all the scenario methods (including parameterized scenarios) to run in parallel, if:
+* test class does not implement `IClassFixture` nor `ICollectionFixture` attribute,
+* test class does not have defined named collection `[Collection]` attribute,
+* parallelization is enabled on xunit level.
+
+Please note that xunit itself does not support inter-class parallel test execution and this attribute is rather experimental.
+
 #### 6. StepExecution.Current.Comment() does not work after leaving sub-step in composite step
+
+This change is a bug fix [#120](https://github.com/LightBDD/LightBDD/issues/120) that was causing `StepExecution.Current.Comment()` to throw if used in composite steps. Please check the issue itself for more details.
 
 ### LightBDD 2.3.6
 
