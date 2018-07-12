@@ -421,7 +421,11 @@ To see sample usage, please take a look at the [Example.LightBDD.Fixie2 project]
 
 #### 5. Added experimental inter-class test execution for LightBDD.XUnit2
 
-With change [#117](https://github.com/LightBDD/LightBDD/issues/117) it is possible now to add [assembly: ClassCollectionBehavior(AllowTestParallelization = true)] attribute, that will make all the scenario methods (including parameterized scenarios) to run in parallel, if:
+With change [#117](https://github.com/LightBDD/LightBDD/issues/117) it is possible now to add 
+```c#
+[assembly: ClassCollectionBehavior(AllowTestParallelization = true)]
+``` 
+attribute, that will make all the scenario methods (including parameterized scenarios) to run in parallel, if:
 * test class does not implement `IClassFixture` nor `ICollectionFixture` attribute,
 * test class does not have defined named collection `[Collection]` attribute,
 * parallelization is enabled on xunit level.
