@@ -1,4 +1,7 @@
 ### Releases
+* [LightBDD 2.4.1](#lightbdd-241)
+  * [1. Added Microsoft DI compatible containers integration](#1-added-microsoft-di-compatible-containers-integration)
+  * [2. Improved experience with running parameterized scenarios in LightBDD.XUnit2](#2-improved-experience-with-running-parameterized-scenarios-in-lightbddxunit2)
 * [LightBDD 2.4.0](#lightbdd-240)
   * [1. Added in-line verifiable parameters](#1-added-in-line-verifiable-parameters)
     * [Verifiable class and Expect.To expressions](#verifiable-class-and-expectto-expressions)
@@ -37,6 +40,40 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.4.1
+
+#### 1. Added Microsoft DI compatible containers integration
+
+With change [#122](https://github.com/LightBDD/LightBDD/issues/122) it is now possible to configure LightBDD to use any DI container that is compatible with `Microsoft.Extensions.DependencyInjection.Abstractions` and implements `IServiceProvider` interface.
+
+Below, there is a sample code showing usage of the new integration:
+```c#
+using LightBDD.Extensions.DependencyInjection;
+
+public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+	protected override void OnConfigure(LightBddConfiguration configuration)
+	{
+		IServiceProvider container = new ServiceCollection()
+			/* .Add... */
+			.BuildServiceProvider();
+
+		configuration.DependencyContainerConfiguration().UseContainer(container);
+		/* ... */
+	}
+	/* ... */
+}
+```
+
+_More details will be provided in documentation on wiki..._
+
+#### 2. Improved experience with running parameterized scenarios in LightBDD.XUnit2
+
+With change [#123](https://github.com/LightBDD/LightBDD/issues/123) the experience of running parameterized LightBDD.XUnit2 scenarios has been improved significantly:
+* the parameterized scenarios are pre-enumerated now before execution, that improves the experience of running them from Resharper,
+* the `preEnumerateTheories` flag (described [on xunit configration wiki page](https://xunit.github.io/docs/configuring-with-json)) is honored now by LightBDD,
+* the skipped cases, such as: `[InlineData(123, Skip="reason")]` are properly handled now, making scenario case skipped.
 
 ### LightBDD 2.4.0
 
