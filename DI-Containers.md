@@ -56,8 +56,59 @@ protected override void OnConfigure(LightBddConfiguration configuration)
 Please check [DI implementations](#di-implementations) section to learn how to integrate with specific DI implementations.
 
 # DI usage
+
 ## Using DI containers in contextual scenarios
+
+The contextual scenarios and composite steps are the places where DI can be used in most seamless way.
+
+Since version 2.4.0 the `WithContext<T>()` parameter-less methods has been modified to use DI to instantiate the `T` context and now they are capable of instantiating context having parameterized constructors.
+
+Let's look at following code:
+```c#
+public class MyContext
+{
+  public MyContext(MyDependency1 dependency1, MyDependency2 dependency2) { /* ... */ }
+}
+
+public class My_feature: FeatureFixture
+{
+  public void My_scenario()
+  {
+    Runner
+      .WithContext<MyContext>() //use DI
+      .RunScenario( /* ... */ );
+  }
+
+  private CompositeStep Given_customer_is_logged_in()
+  {
+    return CompositeStep
+      .DefineNew()
+      .WithContext<MyContext>() //use DI
+      .AddSteps( /* ... */ )
+      .Build();
+  }
+}
+```
+
+In both cases, the `.WithContext<MyContext>()` will use DI to resolve `MyContext` and it's dependencies.
+
 ## Programmatic access to DI container
+
+In the situations where there is no explicit scenario/step context, it is still possible to use DI to resolve some dependencies programmatically within any **step method**:
+```c#
+public class My_feature: FeatureFixture
+{
+  private ApiClient _apiClient;
+
+  private void Given_an_api_client()
+  {
+    _apiClient = StepExecution.GetScenarioDependencyResolver().Resolve<ApiClient>();
+  }
+}
+```
+
+Please note that this method will fail with exception if used outside of the step method.
+
 ## Access to DI container from decorators
 # DI implementations
 ## Default DI container
