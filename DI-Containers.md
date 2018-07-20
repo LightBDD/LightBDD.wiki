@@ -138,6 +138,42 @@ class MyStepDecorator : IStepDecorator
 Please note that unlike `StepExecution.GetScenarioDependencyResolver()`, the `DependencyResolver` property of step decorator will return a current scope resolver (so will work properly for composite steps).
 
 # DI implementations
+
 ## Default DI container
+
+The default DI container (called also `BasicDependencyContainer`) is used by LightBDD if no DI is configured.
+
+It offers following features:
+* allows to resolve types (classes and structures) with 1 public constructor,
+* supports constructor dependency injections,
+* supports singleton registrations, 
+* supports disposal of dependencies upon disposal, if dependency implements IDisposable interface,
+* supports container scopes.
+
+To use `BasicDependencyContainer` no additional configuration, nor explicit types registration is needed. Upon type resolution, it will analyze it's constructor and try to resolve all dependencies by either:
+* returning the registered singleton instance (if configured),
+* instantiating the dependency using it's constructor.
+
+Please note that `BasicDependencyContainer` only operates on concrete types, so it does not support automatic instantiation of interfaces or abstract classes, unless they are explicitly registered.
+
+To register singletons in `BasicDependencyContainer` a following code is needed:
+
+```c#
+protected override void OnConfigure(LightBddConfiguration configuration)
+{
+   configuration.DependencyContainerConfiguration()
+      .UseDefaultContainer(cfg => 
+      {
+         cfg.RegisterInstance(new MySingleton(), new RegistrationOptions());
+         cfg.RegisterInstance(new MyOtherSingleton(), new RegistrationOptions().ExternallyOwned().As<IOtherSingleton>().As<ISomethigElse>());
+      });
+}
+```
+
+Please note that `RegistrationOptions` allows to customize the registration, where:
+* `new RegistrationOptions()` means registering type as self, where DI should dispose it if it implements `IDisposable` interface,
+* `.ExternallyOwned()` means that type should never be disposed by DI,
+* `.As<T>()` allows to register the type as base class or interface.
+
 ## LightBDD.Autofac
 ## LightBDD.Extensions.DependencyInjection
