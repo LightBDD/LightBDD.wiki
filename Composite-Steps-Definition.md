@@ -91,4 +91,4 @@ To see more examples of composite steps, please take a look at:
 
 The example above shows various ways of defining composite (basic, extended, contextual, async) as well as shows that it is possible to mix them together.
 
-_Continue reading: [Formatting Parameterized Steps](Formatting-Parameterized-Steps)_
+_Continue reading: [DI Containers](DI-Containers)_
