@@ -3,6 +3,7 @@
 * [[Tests Structure and Conventions]]
 * [[Scenario Steps Definition]]
 * [[Composite Steps Definition]]
+* [[DI Containers]]
 * [[Formatting Parameterized Steps]]
 * [[Test Progress Notification]]
 * [[Generating Reports]]
