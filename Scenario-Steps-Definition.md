@@ -138,7 +138,7 @@ The `WithContext` methods have been extended with new behavior where:
 #### Dependency injection
 Since version 2.4.0, LightBDD supports DI containers and dependency injection for the context instances, where the `WithContext<T>()` methods has been modified to use DI container to instantiate the `T` instance.
 
-To learn more about dependency injection in LightBDD, please read [DI containers](DI-containers).
+To learn more about dependency injection in LightBDD, please read [DI Containers](DI-Containers) section.
 
 #### Extended scenarios with scenario context
 
