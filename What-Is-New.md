@@ -361,14 +361,14 @@ Finally, the tables themselves support async provisioning of the actual values a
 
 With change [#59](https://github.com/LightBDD/LightBDD/issues/59), LightBDD 2.4.0 got support for DI containers:
 * a basic DI container has been implemented in LightBDD itself,
-* a LightBDD.Autofac package has been provided if more advanced DI capabilities are needed,
-* the `Runner.WithContext<T>()` method has been changed, so that `T` no longer have to have parameterless constructor (DI is used to resolve the dependencies),
+* the `LightBDD.Autofac` package has been provided if more advanced DI capabilities are needed,
+* the `Runner.WithContext<T>()` method has been changed, so that `T` no longer has to have parameterless constructor (DI is used to resolve the dependencies),
 * the `StepExecution.GetScenarioDependencyResolver()` has been introduced to get access to DI container in non-contextual scenarios,
 * the `ResourcePool` and `ResourceProvider` helper types has been added, that, when used with DI, allows to better manage access to heavy but limited resources.
 
 #### Container scopes
 
-The LightBDD DI containers are designed with multiple scopes support.
+The LightBDD DI containers are designed to support multiple scopes.
 Every time when a new scenario is run, or new composite-step is executed the new container scope is created (with the information about it's parent).
 Any dependencies created then are added to the actual scope and disposed when composite-step or scenario is finished.
 
@@ -388,7 +388,7 @@ configuration.DependencyContainerConfiguration().UseAutofac(autofacBuilder);
 
 #### Accessing container
 
-The `Runner.WithContext<T>()` method (as well as composite-step equivalent) has been changed to use DI to instantiate the context. It means that context can now have parameterized constructor, which dependencies will be injected by the container.
+The `Runner.WithContext<T>()` method (as well as composite-step equivalent) has been changed to use DI to instantiate the context. It means that context can now have parameterized constructor, where dependencies will be injected by the container.
 
 For the steps that does not use context objects, it is possible to use `StepExecution.GetScenarioDependencyResolver()` in order to get the container and resolve dependencies manually.
 
@@ -462,7 +462,7 @@ With change [#117](https://github.com/LightBDD/LightBDD/issues/117) it is possib
 ```c#
 [assembly: ClassCollectionBehavior(AllowTestParallelization = true)]
 ``` 
-attribute, that will make all the scenario methods (including parameterized scenarios) to run in parallel, if:
+attribute, that will make all the scenario methods (including parameterized scenarios) to run in parallel, as long as:
 * test class does not implement `IClassFixture` nor `ICollectionFixture` attribute,
 * test class does not have defined named collection `[Collection]` attribute,
 * parallelization is enabled on xunit level.
