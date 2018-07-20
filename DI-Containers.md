@@ -109,7 +109,34 @@ public class My_feature: FeatureFixture
 
 Please note that this method will fail with exception if used outside of the step method.
 
+Please note also that this method will always return the scenario-scope resolver object, even if called from composite step.
+
 ## Access to DI container from decorators
+
+Since version 2.4.0, it is possible also to access DI dependency resolver from the scenario and step decorators:
+
+```c#
+class MyScenarioDecorator : IScenarioDecorator
+{
+    public async Task ExecuteAsync(IScenario scenario, Func<Task> scenarioInvocation)
+    {
+        var dependency = scenario.DependencyResolver.Resolve<MyDependency>();
+        /* ... */
+    }
+}
+
+class MyStepDecorator : IStepDecorator
+{
+    public async Task ExecuteAsync(IStep step, Func<Task> stepInvocation)
+    {
+        var dependency = step.DependencyResolver.Resolve<MyDependency>();
+        /* ... */
+    }
+}
+```
+
+Please note that unlike `StepExecution.GetScenarioDependencyResolver()`, the `DependencyResolver` property of step decorator will return a current scope resolver (so will work properly for composite steps).
+
 # DI implementations
 ## Default DI container
 ## LightBDD.Autofac
