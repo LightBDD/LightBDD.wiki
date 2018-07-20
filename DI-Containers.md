@@ -40,7 +40,20 @@ Finally, container scopes are hierarchical, which means that they are aware of t
 
 ## Configuring DI container
 
+The DI container can be configured during LightBDD configuration with following code:
+```c#
+protected override void OnConfigure(LightBddConfiguration configuration)
+{
+    configuration.DependencyContainerConfiguration()
+        .UseXXX(); //choose your container and configure it
+}
+```
 
+...where `UseXXX()` method represents chosen DI implementation.
+
+**Please note** that the DI configuration is an optional step. If no explicit configuration is made, the [default DI container](#default-di-container) will be used by LightBDD, offering some basic DI capability.
+
+Please check [DI implementations](#di-implementations) section to learn how to integrate with specific DI implementations.
 
 # DI usage
 ## Using DI containers in contextual scenarios
