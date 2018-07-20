@@ -161,12 +161,12 @@ To register singletons in `BasicDependencyContainer` a following code is needed:
 ```c#
 protected override void OnConfigure(LightBddConfiguration configuration)
 {
-   configuration.DependencyContainerConfiguration()
-      .UseDefaultContainer(cfg => 
-      {
-         cfg.RegisterInstance(new MySingleton(), new RegistrationOptions());
-         cfg.RegisterInstance(new MyOtherSingleton(), new RegistrationOptions().ExternallyOwned().As<IOtherSingleton>().As<ISomethigElse>());
-      });
+  configuration.DependencyContainerConfiguration()
+    .UseDefaultContainer(cfg => 
+    {
+       cfg.RegisterInstance(new MySingleton(), new RegistrationOptions());
+       cfg.RegisterInstance(new MyOtherSingleton(), new RegistrationOptions().ExternallyOwned().As<IOtherSingleton>().As<ISomethigElse>());
+    });
 }
 ```
 
@@ -176,4 +176,52 @@ Please note that `RegistrationOptions` allows to customize the registration, whe
 * `.As<T>()` allows to register the type as base class or interface.
 
 ## LightBDD.Autofac
+
+For the scenarios where more advanced DI is needed, it is possible to install the `LightBDD.Autofac` package and use `Autofac` DI.
+
+To install the `Autofac` DI, one of following code is needed:
+```c#
+protected override void OnConfigure(LightBddConfiguration configuration)
+{
+  var builder = new ContainerBuilder();
+  builder.Register...();
+  var container = builder.Build()
+
+  configuration.DependencyContainerConfiguration()
+    .UseAutofac(container);
+}
+
+// OR
+
+protected override void OnConfigure(LightBddConfiguration configuration)
+{
+  configuration.DependencyContainerConfiguration()
+    .UseAutofac(ConfigureContainer);
+}
+
+ContainerBuilder ConfigureContainer()
+{
+  var builder = new ContainerBuilder();
+  builder.Register...();
+  return builder;
+}
+```
+
 ## LightBDD.Extensions.DependencyInjection
+
+Since version 2.4.1, it is possible also to use any DI container that is compatible with `Microsoft.Extensions.DependencyInjection.Abstractions` and implements `IServiceProvider` interface.
+
+To do this, the `LightBDD.Extensions.DependencyInjection` package has to be installed.
+
+The following code shows how to integrate with Microsoft DI from `Microsoft.Extensions.DependencyInjection` package:
+
+```c#
+protected override void OnConfigure(LightBddConfiguration configuration)
+{
+  var serviceCollection = new ServiceCollection();
+  serviceCollection.Add...();
+
+  configuration.DependencyContainerConfiguration()
+    .UseContainer(serviceCollection.BuildServiceProvider());
+}
+```
