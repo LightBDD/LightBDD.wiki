@@ -4,6 +4,7 @@
 * [DI usage](#di-usage)
   * [Using DI containers in contextual scenarios](#using-di-containers-in-contextual-scenarios)
   * [Programmatic access to DI container](#programmatic-access-to-di-container)
+  * [Access to DI container from decorators](#access-to-di-container-from-decorators)
 * [DI implementations](#di-implementations)
   * [Default DI container](#default-di-container)
   * [LightBDD.Autofac](#lightbddautofac)
@@ -38,9 +39,13 @@ When scope is created, it is shared between all steps belonging to the scenario 
 Finally, container scopes are hierarchical, which means that they are aware of their parent and depending on configuration can use dependencies specified in higher scopes for injections.
 
 ## Configuring DI container
+
+
+
 # DI usage
 ## Using DI containers in contextual scenarios
 ## Programmatic access to DI container
+## Access to DI container from decorators
 # DI implementations
 ## Default DI container
 ## LightBDD.Autofac
