@@ -19,7 +19,23 @@ By default, LightBDD uses a very basic implementation of DI container (that does
  
 ## How does DI work in LightBDD
 
+LightBDD uses the hierarchical (scoped) container approach.
 
+### Root container
+
+The root container is configured and instantiated during LightBDD configuration. This is the time when any singleton instances are configured in the container.
+
+The root container is disposed after LightBDD finish execution of all scenarios, after report generation.
+
+### Container scopes
+
+For every scenario, a new container scope is instantiated, that is later used to resolve any dependencies needed by the scenario. The lifespan of that scope is the scenario, where any new instances resolved within the scope will have a chance to be disposed after scenario finish (depending on the configuration and container implementation).
+
+Similarly to scenarios, a new container scope is also created for every [composite step](Composite-Steps-Definition) (no matter if it uses own context or not).
+
+When scope is created, it is shared between all steps belonging to the scenario or composite step.
+
+Finally, container scopes are hierarchical, which means that they are aware of their parent and depending on configuration can use dependencies specified in higher scopes for injections.
 
 ## Configuring DI container
 # DI usage
