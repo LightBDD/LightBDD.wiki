@@ -73,13 +73,14 @@ Please also note that **LightBDD** supports various step method signatures, whic
 
 ## Choosing integration
 
-**LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / ~~[MbUnit](https://code.google.com/p/mb-unit/)~~ / [MsTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework/) / [xUnit](http://xunit.github.io/)) to run the tests.
+**LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / [MsTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework/) / [xUnit](http://xunit.github.io/) / [Fixie](http://fixie.github.io/)) to run the tests.
 
 In order to integrate with chosen test framework, one of the following nuget package has to be added to the test project:
 * LightBDD.NUnit3
 * LightBDD.NUnit2
 * LightBDD.XUnit2
 * LightBDD.MsTest2
+* LightBDD.Fixie2
 
 After chosen package is added, please add following code to the test assembly to enable the integration:
 * For **NUnit 2/3** or **xUnit 2** integration: `[assembly: LightBddScope]`
@@ -94,7 +95,16 @@ After chosen package is added, please add following code to the test assembly to
       public static void Cleanup() { LightBddScope.Cleanup(); }
   }
   ```
+* For **Fixie 2** integration:
+  ```c#
+  internal class WithLightBddConventions : LightBddDiscoveryConvention
+  {
+  }
 
+  internal class ConfiguredLightBddScope : LightBddScope
+  {
+  }
+  ```
 If tests are run without integration in place, their execution will fail with message like following one (NUnit3 example):
 ```
 LightBddScopeAttribute is not defined in the project. Please ensure that following attribute, 
