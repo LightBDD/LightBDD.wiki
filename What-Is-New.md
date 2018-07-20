@@ -45,7 +45,7 @@
 
 #### 1. Added Microsoft DI compatible containers integration
 
-With change [#122](https://github.com/LightBDD/LightBDD/issues/122) it is now possible to configure LightBDD to use any DI container that is compatible with `Microsoft.Extensions.DependencyInjection.Abstractions` and implements `IServiceProvider` interface.
+With change [#122](https://github.com/LightBDD/LightBDD/issues/122) it is now possible to install `LightBDD.Extensions.DependencyInjection` package and configure LightBDD to use any DI container that is compatible with `Microsoft.Extensions.DependencyInjection.Abstractions` and implements `IServiceProvider` interface.
 
 Below, there is a sample code showing usage of the new integration:
 ```c#
@@ -66,7 +66,7 @@ public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
 }
 ```
 
-_More details will be provided in documentation on wiki..._
+For more information, please check the [DI Containers](https://github.com/LightBDD/LightBDD/wiki/DI-Containers#lightbddextensionsdependencyinjection) wiki page.
 
 #### 2. Improved experience with running parameterized scenarios in LightBDD.XUnit2
 
@@ -449,6 +449,8 @@ public class HtmlReportContext
     }
 }
 ```
+
+For more information, please check the [DI Containers](https://github.com/LightBDD/LightBDD/wiki/DI-Containers) wiki page.
 
 #### 4. Added Fixie integration
 
