@@ -10,7 +10,17 @@
   * [LightBDD.Extensions.DependencyInjection](#lightbddextensionsdependencyinjection)
 
 # DI containers support
+
+Since version 2.4.0 it is possible now to use DI containers with LightBDD. 
+
+The main scenario for DI is to resolve context instances for the [contextual scenarios](Scenario-Steps-Definition#contextual-scenarios) and [contextual composite steps](Composite-Steps-Definition), however it is also possible to use DI in standard scenarios.
+
+By default, LightBDD uses a very basic implementation of DI container (that does not require any package dependencies), however it offers also few integrations with mature DI implementations.
+ 
 ## How does DI work in LightBDD
+
+
+
 ## Configuring DI container
 # DI usage
 ## Using DI containers in contextual scenarios
