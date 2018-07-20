@@ -134,6 +134,10 @@ The `WithContext` methods have been extended with new behavior where:
 * the `.WithContext(new MyContext())` will **not dispose context by default** as instance is passed explicitly by caller. However, as the method has now an optional parameter `bool takeOwnership = false`, it is possible to make context automatically disposed by calling `.WithContext(new MyContext(), true)`,
 * the `.WithContext(() => new MyContext())` will **dispose context by default** as factory method is being passed indicating that it will produce a new instance on each call. Similarly to method above, it is possible to change default behavior and make context not disposed by calling `.WithContext(() => new MyContext(), false)`.
 
+#### Dependency injection
+Since version 2.4.0, LightBDD supports DI containers and dependency injection for the context instances, where the `WithContext<T>()` methods has been modified to use DI container to instantiate the `T` instance.
+
+To learn more about dependency injection in LightBDD, please read [DI containers](DI-containers).
 
 #### Extended scenarios with scenario context
 
