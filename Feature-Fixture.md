@@ -13,7 +13,8 @@ In order to do that, please check **FeatureFixture** implementation for specific
 * [LightBDD.NUnit2/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.NUnit2/FeatureFixture.cs),
 * [LightBDD.NUnit3/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.NUnit3/FeatureFixture.cs),
 * [LightBDD.MsTest2/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.MsTest2/FeatureFixture.cs),
-* [LightBDD.XUnit2/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.XUnit2/FeatureFixture.cs).
+* [LightBDD.XUnit2/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.XUnit2/FeatureFixture.cs),
+* [LightBDD.Fixie2/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Fixie2/FeatureFixture.cs).
 
 Please note that it is possible to install class templates and project templates from [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/99be2036-a6b3-462c-9111-3ca31a317da2).
 
