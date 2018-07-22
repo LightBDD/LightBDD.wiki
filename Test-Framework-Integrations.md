@@ -208,4 +208,98 @@ To see the progress of all scenarios during their execution, please use `xunit.c
 
 Please browse [Example.LightBDD.XUnit2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit2) project to see it in action and learn more how to run tests from console.
 
+## LightBDD.Fixie2
+**LightBDD** supports [Fixie](http://fixie.github.io/) series 2.x on:
+* .NET Framework (>=4.5.2)
+* .NET Core (>=2.0)
+
+```c#
+internal class WithLightBddConventions : LightBddDiscoveryConvention
+{
+}
+
+internal class ConfiguredLightBddScope : LightBddScope
+{
+}
+
+[FeatureDescription(
+@"In order to buy products
+As a customer
+I want to add products to basket")]
+[Label("Story-4")]
+public partial class Basket_feature: FeatureFixture
+{
+    [Scenario]
+    [Label("Ticket-6")]
+    [ScenarioCategory(Categories.Sales)]
+    public void No_product_in_stock()
+    {
+        Runner.RunScenario(
+            Given_product_is_out_of_stock,
+            When_customer_adds_it_to_the_basket,
+            Then_the_product_addition_should_be_unsuccessful,
+            Then_the_basket_should_not_contain_the_product);
+    }
+}
+```
+
+The [Scenario] attribute describes LightBDD scenario methods.
+
+The **LightBddDiscoveryConvention** type has to be extended in the test assembly in order to support LightBDD conventions.
+When extended, it is possible to pass category filter that will make only scenarios with matching `[ScenarioCategory("...")]` attributes run:
+```c#
+internal class WithLightBddConventions : LightBddDiscoveryConvention
+{
+    /// <summary>
+    /// This constructor allows to specify category filters.
+    /// </summary>
+    public WithLightBddConventions(string[] category)
+    {
+        IncludeCategories(category);
+    }
+}
+```
+
+The **LightBddScope** type has to be extended in the test assembly in order to properly execute LightBDD scenarios.
+When extended, it offers a set of methods to configure LightBDD as well as run code during startup/shutdown:
+```c#
+internal class ConfiguredLightBddScope : LightBddScope
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        /* ... */
+    }
+
+    protected override void OnSetUp()
+    {
+        /* ... */
+    }
+
+    protected override void OnTearDown()
+    {
+        /* ... */
+    }
+}
+```
+
+The **StepExecution.Current.IgnoreScenario()** method is available and stops current test execution, marking it 'Skipped' in Fixie and 'Ignored' in LightBDD reports.
+
+The **InlineCaseAttribute** allows to specify parameters for the parameterized scenarios:
+```c#
+[Scenario]
+[InlineCase(true)]
+[InlineCase(false)]
+public void Given_flag_is_in_state([FormatBoolean("on","off")bool state)
+{
+}
+```
+It is also possible to make more complex scenario case source attributes by implementing own attributes with `IScenarioCaseSourceAttribute` interface (see [example](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Fixie2/InlineCase.cs)).
+
+
+The **ParallelProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
+
+The immediate execution progress of scenarios and features is not available at this moment.
+
+Please browse [Example.LightBDD.Fixie2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.Fixie2) project to see it in action and learn more how to run tests from console.
+
 _Continue reading: [LightBDD Configuration](LightBDD-Configuration)_
