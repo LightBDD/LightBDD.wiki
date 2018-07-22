@@ -266,12 +266,15 @@ public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
 {
     protected override void OnConfigure(LightBddConfiguration configuration)
     {
-        configuration.DependencyContainerConfiguration().UseDefaultContainer(ConfigureContainer);
+        configuration.DependencyContainerConfiguration()
+            .UseDefaultContainer(ConfigureContainer);
     }
 
     private void ConfigureContainer(ContainerConfigurator config)
     {
-        config.RegisterInstance(new ResourcePool<ChromeDriver>(CreateDriver), new RegistrationOptions());
+        config.RegisterInstance(
+            new ResourcePool<ChromeDriver>(CreateDriver),
+            new RegistrationOptions());
     }
 
     private ChromeDriver CreateDriver()
@@ -291,14 +294,17 @@ public class HtmlReportContext
 {
     private readonly ResourceHandle<ChromeDriver> _driverHandle;
 
-    public HtmlReportContext(ResourceHandle<ChromeDriver> driverHandle) // Injected by DI container
+    // Injected by DI container
+    public HtmlReportContext(ResourceHandle<ChromeDriver> driverHandle)
     {
         _driverHandle = driverHandle;
     }
 
     public async Task Given_page_is_open()
     {
-        Driver = await _driverHandle.ObtainAsync(); // this obtains the resource from the pool
+        // this obtains the resource from the pool
+        Driver = await _driverHandle.ObtainAsync();
+
         Driver.Navigate().GoToUrl( /* ... */);
     }
 }
