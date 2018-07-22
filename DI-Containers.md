@@ -266,9 +266,6 @@ public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
 {
     protected override void OnConfigure(LightBddConfiguration configuration)
     {
-        configuration.ReportWritersConfiguration()
-            .Add(new ReportFileWriter(new PlainTextReportFormatter(), "~" + Path.DirectorySeparatorChar + "Reports" + Path.DirectorySeparatorChar + "FeaturesReport.txt"));
-
         configuration.DependencyContainerConfiguration().UseDefaultContainer(ConfigureContainer);
     }
 
@@ -297,15 +294,12 @@ public class HtmlReportContext
     public HtmlReportContext(ResourceHandle<ChromeDriver> driverHandle) // Injected by DI container
     {
         _driverHandle = driverHandle;
-        HtmlFileName = Path.GetFullPath(BaseDirectory + Path.DirectorySeparatorChar + Guid.NewGuid() + ".html");
-        ResultBuilder = new ResultBuilder();
     }
 
-    public async Task When_a_html_report_is_opened()
+    public async Task Given_page_is_open()
     {
         Driver = await _driverHandle.ObtainAsync(); // this obtains the resource from the pool
-        Driver.Navigate().GoToUrl(HtmlFileName);
-        Driver.EnsurePageIsLoaded();
+        Driver.Navigate().GoToUrl( /* ... */);
     }
 }
 ```
