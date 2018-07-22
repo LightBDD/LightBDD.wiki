@@ -396,7 +396,7 @@ For the steps that does not use context objects, it is possible to use `StepExec
 
 There are scenarios where some heavy dependencies have to be used (such as selenium drivers). Their characteristic is that they can be used by 1 test at a time and they are very costly to create.
 
-The `ResourcePool<T>` class fits well to this scenario. It allows to create a pool of such objects that will be lent for the scenario for the execution, but given back after the test is done.
+The `ResourcePool<T>` class fits well to this scenario. It allows to create a pool of such objects that will be lent for the scenario execution, but given back after the test is done.
 
 The `LightBDD.AcceptanceTests` project uses it currently to speed-up the test execution.
 
