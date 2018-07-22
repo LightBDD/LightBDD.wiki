@@ -152,7 +152,7 @@ Please browse [Example.LightBDD.MsTest2](https://github.com/LightBDD/LightBDD/tr
 
 ## LightBDD.XUnit2
 **LightBDD** supports [xUnit](http://xunit.github.io/) series 2.x on:
-* .NET Framework (>=4.5)
+* .NET Framework (>=4.5.2)
 * .NET Standard (>=1.3)
 
 ```c#
@@ -188,7 +188,13 @@ The **StepExecution.Current.IgnoreScenario()** method is available and it behave
 
 In addition to standard LightBDD behavior a following list of XUnit specific features/types are supported:
 
-* (since version 2.3.5) **TraitAttribute** - this attribute is recognized if used with `Category` name, i.e.: `[Trait("Category", "...")]`, and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by XUnit).
+* (since version 2.3.5) **TraitAttribute** - this attribute is recognized if used with `Category` name, i.e.: `[Trait("Category", "...")]`, and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by XUnit),
+* (since version 2.4.0) **ClassCollectionBehaviorAttribute** - this is an experimental, assembly-level attribute enabling parallel execution of all tests and test cases in test class, as long as all following conditions are meet:
+  * test class does not implement `IClassFixture` nor `ICollectionFixture` attribute,
+  * test class does not have defined named collection `[Collection]` attribute,
+  * parallelization is enabled on xunit level.
+
+  Example usage: `[assembly: ClassCollectionBehavior(AllowTestParallelization = true)]`
 
 The **DefaultProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
 
