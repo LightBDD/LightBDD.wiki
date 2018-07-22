@@ -3,6 +3,7 @@
   * [LightBDD.NUnit2 configuration](#lightbddnunit2-configuration)
   * [LightBDD.XUnit2 configuration](#lightbddxunit2-configuration)
   * [LightBDD.MsTest2 configuration](#lightbddmstest2-configuration)
+  * [LightBDD.Fixie2 configuration](#lightbddfixie2-configuration)
 * [Configurable LightBDD features](#configurable-lightbdd-features)
 
 ## LightBDD Configuration
@@ -165,11 +166,44 @@ namespace Example.LightBDD.MsTest2
 }
 ```
 
+### LightBDD.Fixie2 configuration
+
+```c#
+using LightBDD.Core.Configuration;
+using LightBDD.Framework.Reporting.Configuration;
+using LightBDD.Framework.Reporting.Formatters;
+using LightBDD.MsTest2;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace Example.LightBDD.Fixie2
+{
+    internal class ConfiguredLightBddScope : LightBddScope
+    {
+        protected override void OnConfigure(LightBddConfiguration configuration)
+        {
+            configuration
+                .ReportWritersConfiguration()
+                .AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
+        }
+
+        protected override void OnSetUp()
+        {
+            // additional code that has to be run before any LightBDD tests
+        }
+
+        protected override void OnTearDown()
+        {
+            // additional code that has to be run after all LightBDD tests
+        }
+    }
+}
+```
+
 ## Configurable LightBDD features
 
 * **ReportWritersConfiguration()**<br>
   Namespace: *LightBDD.Framework.Reporting.Configuration*<br>
-  Allows to configure reports that will be generated after all tests (described in [Generating Reports](Generating-Reports)).
+  Allows to configure reports that will be generated after all tests (described in [Generating Reports](Generating-Reports) section).
 
 * **CultureInfoProviderConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
@@ -177,12 +211,12 @@ namespace Example.LightBDD.MsTest2
 
 * **StepTypeConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
-  Allows to configure predefined step types and repeated step replacement (described in [Scenario Steps Definition](Scenario-Steps-Definition#Steps-auto-grouping)).
+  Allows to configure predefined step types and repeated step replacement (described in [Scenario Steps Definition](Scenario-Steps-Definition#Steps-auto-grouping) section).
   Since version 2.2.0 it allows also to specify a method determining if given lambda parameter name should be used as step type or not.
 
 * **ExecutionExtensionsConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
-  Allows to enable additional LightBDD extensions for scenario and step execution (described in [Extending test behavior](Extending-test-behavior)).
+  Allows to enable additional LightBDD extensions for scenario and step execution (described in [Extending test behavior](Extending-test-behavior) section).
 
 * **ExceptionHandlingConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
@@ -191,7 +225,7 @@ namespace Example.LightBDD.MsTest2
 
 * **FeatureProgressNotifierConfiguration()**<br>
   Namespace: *LightBDD.Framework.Notification.Configuration*<br>
-  Allows to configure feature progress notification (described in [Test Progress Notification](Test-Progress-Notification)).
+  Allows to configure feature progress notification (described in [Test Progress Notification](Test-Progress-Notification) section).
 
 * **NameFormatterConfiguration()**<br>
   Namespace: *LightBDD.Framework.Formatting.Configuration*<br>
@@ -201,5 +235,10 @@ namespace Example.LightBDD.MsTest2
   Namespace: *LightBDD.Core.Configuration*<br>
   Availability: since version 2.3.0
   Allows to configure default formatters used to format scenarios/step parameters.
+
+* **DependencyContainerConfiguration()**<br>
+  Namespace: *LightBDD.Core.Configuration*<br>
+  Availability: since version 2.4.0
+  Allows to configure DI container used by LightBDD (described in [DI Containers](DI-Containers) section).
 
 _Continue reading: [Migrating LightBDD Versions](Migrating-LightBDD-Versions)_
