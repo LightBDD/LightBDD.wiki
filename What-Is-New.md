@@ -400,21 +400,21 @@ The `ResourcePool<T>` class fits well to this scenario. It allows to create a po
 
 The `LightBDD.AcceptanceTests` project uses it currently to speed-up the test execution.
 
-The sample registration code is here:
+The sample registration code is as follows ([source](https://github.com/LightBDD/LightBDD/blob/master/test/LightBDD.AcceptanceTests/ConfiguredLightBddScopeAttribute.cs)):
 ```c#
 public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
 {
     protected override void OnConfigure(LightBddConfiguration configuration)
     {
-        configuration.ReportWritersConfiguration()
-            .Add(new ReportFileWriter(new PlainTextReportFormatter(), "~" + Path.DirectorySeparatorChar + "Reports" + Path.DirectorySeparatorChar + "FeaturesReport.txt"));
-
-        configuration.DependencyContainerConfiguration().UseDefaultContainer(ConfigureContainer);
+        configuration.DependencyContainerConfiguration()
+            .UseDefaultContainer(ConfigureContainer);
     }
 
     private void ConfigureContainer(ContainerConfigurator config)
     {
-        config.RegisterInstance(new ResourcePool<ChromeDriver>(CreateDriver), new RegistrationOptions());
+        config.RegisterInstance(
+            new ResourcePool<ChromeDriver>(CreateDriver),
+            new RegistrationOptions());
     }
 
     private ChromeDriver CreateDriver()
@@ -426,7 +426,7 @@ public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
 }
 ```
 
-... and the sample usage is here:
+... and the sample usage is here ([source](https://github.com/LightBDD/LightBDD/blob/master/test/LightBDD.AcceptanceTests/Features/HtmlReportContext.cs#L72)):
 ```c#
 // the context is created for each scenario
 
@@ -437,15 +437,14 @@ public class HtmlReportContext
     public HtmlReportContext(ResourceHandle<ChromeDriver> driverHandle)
     {
         _driverHandle = driverHandle;
-        HtmlFileName = Path.GetFullPath(BaseDirectory + Path.DirectorySeparatorChar + Guid.NewGuid() + ".html");
-        ResultBuilder = new ResultBuilder();
+        /* ... */
     }
 
     public async Task When_a_html_report_is_opened()
     {
-        Driver = await _driverHandle.ObtainAsync(); // this will obtain the resource
-        Driver.Navigate().GoToUrl(HtmlFileName);
-        Driver.EnsurePageIsLoaded();
+        // this will obtain the resource
+        Driver = await _driverHandle.ObtainAsync();
+        /* ... */
     }
 }
 ```
