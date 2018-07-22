@@ -170,10 +170,9 @@ namespace Example.LightBDD.MsTest2
 
 ```c#
 using LightBDD.Core.Configuration;
+using LightBDD.Fixie2;
 using LightBDD.Framework.Reporting.Configuration;
 using LightBDD.Framework.Reporting.Formatters;
-using LightBDD.MsTest2;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Example.LightBDD.Fixie2
 {
