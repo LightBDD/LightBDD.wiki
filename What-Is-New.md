@@ -364,7 +364,7 @@ With change [#59](https://github.com/LightBDD/LightBDD/issues/59), LightBDD 2.4.
 * the `LightBDD.Autofac` package has been provided if more advanced DI capabilities are needed,
 * the `Runner.WithContext<T>()` method has been changed, so that `T` no longer has to have parameterless constructor (DI is used to resolve the dependencies),
 * the `StepExecution.GetScenarioDependencyResolver()` has been introduced to get access to DI container in non-contextual scenarios,
-* the `ResourcePool` and `ResourceProvider` helper types has been added, that, when used with DI, allows to better manage access to heavy but limited resources.
+* the `ResourcePool` and `ResourceHandle` helper types has been added, that, when used with DI, allows to better manage access to heavy but limited resources.
 
 #### Container scopes
 
@@ -392,7 +392,7 @@ The `Runner.WithContext<T>()` method (as well as composite-step equivalent) has 
 
 For the steps that does not use context objects, it is possible to use `StepExecution.GetScenarioDependencyResolver()` in order to get the container and resolve dependencies manually.
 
-#### ResourcePool and ResourceProvider
+#### ResourcePool and ResourceHandle
 
 There are scenarios where some heavy dependencies have to be used (such as selenium drivers). Their characteristic is that they can be used by 1 test at a time and they are very costly to create.
 
