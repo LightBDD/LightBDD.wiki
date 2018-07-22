@@ -9,6 +9,8 @@
   * [Default DI container](#default-di-container)
   * [LightBDD.Autofac](#lightbddautofac)
   * [LightBDD.Extensions.DependencyInjection](#lightbddextensionsdependencyinjection)
+* [Support classes](#support-classes)
+  * [ResourcePool and ResourceHandle](#resourcepool-and-resourcehandle)
 
 # DI containers support
 
@@ -223,6 +225,86 @@ protected override void OnConfigure(LightBddConfiguration configuration)
 
   configuration.DependencyContainerConfiguration()
     .UseContainer(serviceCollection.BuildServiceProvider());
+}
+```
+
+# Support classes
+## ResourcePool and ResourceHandle
+
+There are scenarios where some heavy dependencies have to be used (such as selenium drivers). Their characteristic is that they can be used by 1 test at a time and they are very costly to create.
+
+The `ResourcePool<T>` class fits well to this scenario. It allows to create a pool of such objects that will be lent for the scenario execution (via `ResourceHandle<T>`), and given back after the test is done.
+
+### ResourcePool
+The `ResourcePool<T>` can be initialized in 2 ways:
+* `ResourcePool(TResource[] resources, bool takeOwnership = true)` creates the pool with pre-set array of resources, where `takeOwnership` flag specifies if pool is responsible for disposing the resources,
+* `ResourcePool(Func<TResource> resourceFactory, int limit = int.MaxValue)` creates the pool with resource factory function being able to instantiate new resource and `limit` parameter specifying maximal number of resources that can be managed by the pool. In this mode, the pool will start with no resources, where the resources will be instantiated on request, up to the specified limit.
+
+### ResourceHandle
+
+To use the `ResourcePool<T>`, a handle has to be created by one of the following method:
+* `ResourceHandle<TResource> handle = pool.CreateHandle();`
+* `ResourceHandle<TResource> handle = new ResourceHandle(pool);`
+
+The `ResourceHandle<T>` allows to obtain the resource from the pool via `Task<TResource> ObtainAsync()` method, where the resource is being obtained during first call to `ObtainAsync()` while subsequent calls returns the same instance of the resource.
+
+The `ObtainAsync()` method works in following way:
+* returns the resource if handle already have it obtained via previous call to `ObtainAsync()`, otherwise
+* if resource pool have free resources, it obtains the first free resource, taking it off the pool, otherwise
+* if resource pool has method to create resource and the limit has not been reached yet, it request a new resource to be created, otherwise
+* it will await on the pool until any resource get returned to the pool or until timeout (if specified).
+
+The obtained resource is returned back to the pool upon handle disposal (done manually or by DI).
+
+### ResourcePool example usage
+
+The sample registration code is here:
+```c#
+public class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration.ReportWritersConfiguration()
+            .Add(new ReportFileWriter(new PlainTextReportFormatter(), "~" + Path.DirectorySeparatorChar + "Reports" + Path.DirectorySeparatorChar + "FeaturesReport.txt"));
+
+        configuration.DependencyContainerConfiguration().UseDefaultContainer(ConfigureContainer);
+    }
+
+    private void ConfigureContainer(ContainerConfigurator config)
+    {
+        config.RegisterInstance(new ResourcePool<ChromeDriver>(CreateDriver), new RegistrationOptions());
+    }
+
+    private ChromeDriver CreateDriver()
+    {
+        var driver = new ChromeDriver();
+        driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromMilliseconds(0);
+        return driver;
+    }
+}
+```
+
+... and the sample usage is here:
+```c#
+// the context is created for each scenario
+
+public class HtmlReportContext
+{
+    private readonly ResourceHandle<ChromeDriver> _driverHandle;
+
+    public HtmlReportContext(ResourceHandle<ChromeDriver> driverHandle) // Injected by DI container
+    {
+        _driverHandle = driverHandle;
+        HtmlFileName = Path.GetFullPath(BaseDirectory + Path.DirectorySeparatorChar + Guid.NewGuid() + ".html");
+        ResultBuilder = new ResultBuilder();
+    }
+
+    public async Task When_a_html_report_is_opened()
+    {
+        Driver = await _driverHandle.ObtainAsync(); // this obtains the resource from the pool
+        Driver.Navigate().GoToUrl(HtmlFileName);
+        Driver.EnsurePageIsLoaded();
+    }
 }
 ```
 
