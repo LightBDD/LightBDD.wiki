@@ -457,6 +457,8 @@ With change [#67](https://github.com/LightBDD/LightBDD/issues/67) it is possible
 
 To see sample usage, please take a look at the [Example.LightBDD.Fixie2 project](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.Fixie2).
 
+The wiki page describing integration with Fixie can be found in [Test Framework Integrations](Test-Framework-Integrations#lightbddfixie2) wiki section.
+
 #### 5. Added experimental inter-class test execution for LightBDD.XUnit2
 
 With change [#117](https://github.com/LightBDD/LightBDD/issues/117) it is possible now to add 
