@@ -238,7 +238,7 @@ The `ResourcePool<T>` class fits well to this scenario. It allows to create a po
 ### ResourcePool
 The `ResourcePool<T>` can be initialized in 2 ways:
 * `ResourcePool(TResource[] resources, bool takeOwnership = true)` creates the pool with pre-set array of resources, where `takeOwnership` flag specifies if pool is responsible for disposing the resources,
-* `ResourcePool(Func<TResource> resourceFactory, int limit = int.MaxValue)` creates the pool with resource factory function being able to instantiate new resource and `limit` parameter specifying maximal number of resources that can be managed by the pool. In this mode, the pool will start with no resources, where the resources will be instantiated on request, up to the specified limit.
+* `ResourcePool(Func<TResource> resourceFactory, int limit = int.MaxValue)` creates the pool with resource factory function being able to instantiate new resource and `limit` parameter specifying maximum number of resources that can be managed by the pool. In this mode, the pool will start with no resources, where the resources will be instantiated on request, up to the specified limit.
 
 ### ResourceHandle
 
@@ -249,10 +249,12 @@ To use the `ResourcePool<T>`, a handle has to be created by one of the following
 The `ResourceHandle<T>` allows to obtain the resource from the pool via `Task<TResource> ObtainAsync()` method, where the resource is being obtained during first call to `ObtainAsync()` while subsequent calls returns the same instance of the resource.
 
 The `ObtainAsync()` method works in following way:
-* returns the resource if handle already have it obtained via previous call to `ObtainAsync()`, otherwise
-* if resource pool have free resources, it obtains the first free resource, taking it off the pool, otherwise
-* if resource pool has method to create resource and the limit has not been reached yet, it request a new resource to be created, otherwise
-* it will await on the pool until any resource get returned to the pool or until timeout (if specified).
+* returns the resource, if handle already have it obtained via previous call to `ObtainAsync()`, otherwise
+* if resource pool has free resources, it obtains the first one, taking it off the pool, otherwise
+* if resource pool has method to create resource and the limit has not been reached yet, it obtains it by requesting a new resource to be created, otherwise
+* it will await until any resource get returned to the pool or until timeout (if specified).
+
+*Note:* There is a `Task<TResource> ObtainAsync(CancellationToken token)` overload, allowing to specify the cancellation token.
 
 The obtained resource is returned back to the pool upon handle disposal (done manually or by DI).
 
