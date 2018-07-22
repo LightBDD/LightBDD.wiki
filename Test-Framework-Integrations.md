@@ -243,7 +243,7 @@ public partial class Basket_feature: FeatureFixture
 }
 ```
 
-The [Scenario] attribute describes LightBDD scenario methods.
+The **[Scenario]** attribute describes LightBDD scenario methods.
 
 The **LightBddDiscoveryConvention** type has to be extended in the test assembly in order to support LightBDD conventions.
 When extended, it is possible to pass category filter that will make only scenarios with matching `[ScenarioCategory("...")]` attributes run:
