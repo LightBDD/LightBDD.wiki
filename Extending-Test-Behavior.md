@@ -10,6 +10,7 @@
 ## Scenario and Step decorators
 
 LightBDD offers a facility to decorate scenarios and steps with code extending or altering its behavior.
+
 The decorators can be applied on **scenario** or **step** method in following way:
 * as an attribute on the method,
 * (since 2.3.6) as an attribute on the class,
@@ -57,6 +58,11 @@ public class MyDecoratorAttribute : Attribute, IScenarioDecoratorAttribute
 
 The `ExecuteAsync` method body allows to provide custom logic, where `scenarioInvocation` delegate has to be called to proceed with the invocation.
 
+The `scenario` parameter gives access to:
+* `IScenarioInfo Info` property allowing to retrieve details about scenario,
+* (since version 2.4.0) `IDependencyResolver DependencyResolver` property allowing to access [DI dependency resolver](DI-Containers),
+* (since version 2.4.0) `object Context` property allowing to access context object, if specified.
+
 The `Order` property allows to specify execution order if multiple attributes are applied on a class or method.
 
 ### Step decorators
@@ -88,6 +94,12 @@ public class MyDecoratorAttribute : Attribute, IStepDecoratorAttribute
     public int Order { get; set; }
 }
 ```
+
+The `step` parameter gives access to:
+* `IScenarioInfo Info` property allowing to retrieve details about scenario,
+* `void Comment(string comment)` method allowing to comment step,
+* (since version 2.4.0) `IDependencyResolver DependencyResolver` property allowing to access [DI dependency resolver](DI-Containers),
+* (since version 2.4.0) `object Context` property allowing to access context object, if specified.
 
 ## Exception handling
 
