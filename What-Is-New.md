@@ -1,4 +1,10 @@
 ### Releases
+* [LightBDD 2.4.2](#lightbdd-242)
+  * [1. Integration with SourceLink](#1-integration-with-sourcelink)
+  * [2. Added State type to guard shared state from NullReferenceException](#2-added-state-type-to-guard-shared-state-from-nullreferenceexception)
+  * [3. Support for parallel scenario progress notification in LightBDD.MsTest2](#3-support-for-parallel-scenario-progress notification-in-lightbddmstest2)
+  * [4. Corrected report writers to support properly absolute and UNC paths](#4-corrected-report-writers-to-support-properly-absolute-and-unc-paths)
+  * [5. Features gets reported multiple times in LightBDD.XUnit2](#5-features-gets-reported-multiple-times-in-lightbddxunit2)
 * [LightBDD 2.4.1](#lightbdd-241)
   * [1. Added Microsoft DI compatible containers integration](#1-added-microsoft-di-compatible-containers-integration)
   * [2. Improved experience with running parameterized scenarios in LightBDD.XUnit2](#2-improved-experience-with-running-parameterized-scenarios-in-lightbddxunit2)
@@ -40,6 +46,93 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.4.2
+
+#### 1. Integration with SourceLink
+
+With change [#135](https://github.com/LightBDD/LightBDD/issues/135) LightBDD packages are integrated now with [SourceLink](https://github.com/dotnet/sourcelink) which should make debugging seamless for people using Visual Studio 15.3+ or other tools supporting it.
+
+#### 2. Added State type to guard shared state from NullReferenceException
+
+With change [#134](https://github.com/LightBDD/LightBDD/issues/134) the `LightBDD.Framework.State<T>` struct has been added to help protecting shared state fields from accessing without former initialization.
+
+The `State<T>` struct offers following members:
+* `IsInitialized` property returning false if state has not been initialized,
+* `GetValue()` method retrieving value or throwing meaningful exception for uninitialized state (it's possible to specify the member name that will be included in exception)
+* `GetValueOrDefault(T defaultValue = default(T))` method returning default value if state is not initialized or has `null` value (in case `T` is a reference type),
+* implicit conversions from `T` and to `T`, allowing code like:
+  ```c#
+  State<int> _field;
+  /* ... */
+  _field = 5; // sets value
+  /* ... */
+  int variable = _field; // gets value or throws if not initialized
+  ```
+
+Usage patterns:
+
+1. Simple usage when state is only set or get
+```c#
+class My_feature: FeatureFixture
+{
+    private State<int> _productId;
+    private State<Product> _product;
+
+    public void Given_product_id(int id)
+    {
+        // implicit cast
+        _productId = id;
+    }
+
+    public void When_product_is_loaded()
+    {
+        // implicit cast of State<int> _id to int - it will throw meaningful exception if uninitialized
+        _product = GetProductById(_id);
+    }
+}
+```
+2. If additional operations are made on state, it's better to wrap it in property returning `T` type
+```c#
+public class My_feature: FeatureFixture
+{
+    private State<Product> _product;
+
+    //will throw meaningful exception if used without former initialization
+    private Product Product => _product.GetValue(nameof(Product));
+
+    public void When_I_request_a_product_by_reference(string reference)
+    {
+        //it's possible to assign Product to State<Product> field
+        _product = _client.GetProduct(reference);
+    }
+
+    public void Then_the_product_should_have_name(string name)
+    {
+        Assert.That(Product.Name, Is.EqualTo(name));
+    }
+}
+```
+
+#### 3. Support for parallel scenario progress notification in LightBDD.MsTest2
+
+With change [#128](https://github.com/LightBDD/LightBDD/issues/128), LightBDD.MsTest2 uses now [TestContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting.testcontext).[WriteLine()](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting.testcontext.writeline) method to notify execution progress, which allows proper output capture in scenarios run in parallel.
+
+In addition to that, the `FeatureFixture` class has been extended with `TestContext` property allowing to use it in all scenarios.
+
+#### 4. Corrected report writers to support properly absolute and UNC paths
+
+With fix [#137](https://github.com/LightBDD/LightBDD/issues/137), report file writers supports now absolute path specification as well as UNC paths for the generated report.
+
+Let's see following cases to understand better the fix:
+
+* specifying path like `\reports\result.html` on Windows will make it expanded with the working directory drive letter, but preserve the rest as is, so for current directory being `d:\temp` it would be: `d:\reports\result.html`,
+* specifying absolute path on Linux, like `/out/result.html` will make it being used as is, i.e `/out/result.html`,
+* specifying path starting from two backslashes will make it being treated as UNC and path will be left as is, i.e. `\\machine\reports\result.html` will produce `\\machine\reports\result.html`.
+
+#### 5. Features gets reported multiple times in LightBDD.XUnit2
+
+With fix [#127](https://github.com/LightBDD/LightBDD/issues/127) the race condition around reporting start of feature processing has been fixed. While fix is general, the bug was only observable in LightBDD.XUnit2, due to the fact how LightBDD integrates with xunit.
 
 ### LightBDD 2.4.1
 
