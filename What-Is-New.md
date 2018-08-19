@@ -116,7 +116,7 @@ public class My_feature: FeatureFixture
 
 #### 3. Support for parallel scenario progress notification in LightBDD.MsTest2
 
-With change [#128](https://github.com/LightBDD/LightBDD/issues/128), LightBDD.MsTest2 uses now [TestContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting.testcontext).[WriteLine()](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting.testcontext.writeline) method to notify execution progress, which allows proper output capture in scenarios run in parallel.
+With change [#128](https://github.com/LightBDD/LightBDD/issues/128), LightBDD.MsTest2 uses now [TestContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting.testcontext).[WriteLine()](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting.testcontext.writeline) method to notify execution progress, which allows proper output capture in scenarios running in parallel.
 
 In addition to that, the `FeatureFixture` class has been extended with `TestContext` property allowing to use it in all scenarios.
 
