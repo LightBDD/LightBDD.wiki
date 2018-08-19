@@ -122,13 +122,15 @@ In addition to that, the `FeatureFixture` class has been extended with `TestCont
 
 #### 4. Corrected report writers to support properly absolute and UNC paths
 
-With fix [#137](https://github.com/LightBDD/LightBDD/issues/137), report file writers supports now absolute path specification as well as UNC paths for the generated report.
+With fix [#137](https://github.com/LightBDD/LightBDD/issues/137), report file writers can be now properly configured with absolute and UNC paths.
 
 Let's see following cases to understand better the fix:
 
 * specifying path like `\reports\result.html` on Windows will make it expanded with the working directory drive letter, but preserve the rest as is, so for current directory being `d:\temp` it would be: `d:\reports\result.html`,
-* specifying absolute path on Linux, like `/out/result.html` will make it being used as is, i.e `/out/result.html`,
-* specifying path starting from two backslashes will make it being treated as UNC and path will be left as is, i.e. `\\machine\reports\result.html` will produce `\\machine\reports\result.html`.
+* specifying absolute path like `/out/result.html` on Linux will make it being used as is, i.e `/out/result.html`,
+* specifying path starting from two backslashes will make it being treated as UNC and left as is, i.e. `\\machine\reports\result.html` will produce `\\machine\reports\result.html`.
+
+To read more about reports configuration, please check the [Generating Reports](https://github.com/LightBDD/LightBDD/wiki/Generating-Reports#report-generation-configuration) wiki page.
 
 #### 5. Features gets reported multiple times in LightBDD.XUnit2
 
