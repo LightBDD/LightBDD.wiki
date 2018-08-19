@@ -2,7 +2,7 @@
 * [LightBDD 2.4.2](#lightbdd-242)
   * [1. Integration with SourceLink](#1-integration-with-sourcelink)
   * [2. Added State type to guard shared state from NullReferenceException](#2-added-state-type-to-guard-shared-state-from-nullreferenceexception)
-  * [3. Support for parallel scenario progress notification in LightBDD.MsTest2](#3-support-for-parallel-scenario-progress notification-in-lightbddmstest2)
+  * [3. Support for parallel scenario progress notification in LightBDD.MsTest2](#3-support-for-parallel-scenario-progress-notification-in-lightbddmstest2)
   * [4. Corrected report writers to support properly absolute and UNC paths](#4-corrected-report-writers-to-support-properly-absolute-and-unc-paths)
   * [5. Features gets reported multiple times in LightBDD.XUnit2](#5-features-gets-reported-multiple-times-in-lightbddxunit2)
 * [LightBDD 2.4.1](#lightbdd-241)
