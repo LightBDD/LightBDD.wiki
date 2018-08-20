@@ -140,11 +140,12 @@ The class initializing LightBDD scope can customize the configuration by passing
 In addition to standard LightBDD behavior a following list of MsTest specific features/types are supported:
 
 * **TestCategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by MsTest),
-* **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status.
+* **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status,
+* (since 2.4.2) FeatureFixture exposes `TestContext` property giving access to test context.
 
 The **DefaultProgressNotifier** is used by default to report execution progress for both features and scenarios.
 
-Please note that MsTest instantiates a new test instance for each test method. Because the same instance of **BDDRunner** has to be used for all tests in given test class, a dedicated **BDDRunnerFactory** class is available and it is used by **FeatureFixture** to retrieve proper **BDDRunner** instance.
+**Note:** Please note that MsTest instantiates a new test instance for each test method. Because the same instance of **BDDRunner** has to be used for all tests in given test class, a dedicated **BDDRunnerFactory** class is available and it is used by **FeatureFixture** to retrieve proper **BDDRunner** instance.
 
 **Note:** Please note that by default `dotnet test` command does not print any output during test execution, except situation when test fails. It is possible to force it to print output by enabling console logging with normal verbosity: `dotnet test --logger:"console;verbosity=normal"`, however the scenario output will be displayed only upon test completion not during its execution.
 
