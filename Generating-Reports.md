@@ -68,8 +68,13 @@ configuration
 ```
 
 It is worth to mention that:
-* specified directory would be automatically created if does not exist yet,
+* the relative paths are resolved against working directory **at startup** of the LightBDD tests,
+* (since version 2.4.2) the paths starting with root directory will be expanded with working directory drive under Windows (i.e. `\temp\output.html` will be resolved to `d:\temp\output.html` if the working directory drive letter is `d:\`),
+* (since version 2.4.2) the UNC paths (i.e. `\\machine\directory\file.html`) are preserved,
+* the absolute paths are preserved (since version 2.4.2 on UNIX systems),
 * the `~` represents `AppContext.BaseDirectory` and it is suggested to use in configured paths, as the test runners may not set current working directory properly.
+
+Finally, the specified directory will be automatically created if does not exist yet.
 
 Please note that `ReportWritersConfiguration` has `Add(IReportWriter)` method allowing to specify custom report writers that not necesarily have to be file related.
 
