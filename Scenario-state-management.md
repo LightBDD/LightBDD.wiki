@@ -2,8 +2,10 @@
   * [Sharing state via feature fixture members](#sharing-state-via-feature-fixture-members)
   * [Sharing state via context members](#sharing-state-via-context-members)
   * [Sharing state via step method parameters](#sharing-state-via-step-method-parameters)
+* [Practices and patterns](#practices-and-patterns)
   * [Business vs internal state](#business-vs-internal-state)
   * [Ensuring state is initialized](#ensuring-state-is-initialized)
+  * [Maintaining code readability](#maintaining-code-readability)
 
 ## Scenario state management
 
@@ -29,7 +31,7 @@ LightBDD allows to share scenario state between steps in following ways:
 
 ### Sharing state via feature fixture members
 
-Using feature fixture members is the easiest and most typical way of sharing state between scenario steps. It bases on the same concept that is used in writing regular unit tests, where test class methods uses class fields and properties to hold state they are working on. NUnit users are definitely familiar with the `[SetUp]/[TearDown]` attributes and the methods preparing / cleaning-up the system under test to execute test against. XUnit users would think here about using constructors and `IDisposable` interfaces. Regardless the test framework, users writes also helper methods that modifies the test state and are used by multiple tests within the test class.
+Using feature fixture members is the easiest and most typical way of sharing state between scenario steps. It bases on the same concept that is used in writing regular unit tests, where test class methods uses class fields and properties to hold state they are working on. NUnit users are definitely familiar with the `[SetUp]/[TearDown]` attributes and the methods preparing / cleaning-up the system under test to execute test against. XUnit users would think here about using constructors and `IDisposable` interfaces. Regardless the test framework, users write also helper methods that modifies the test state and are used by multiple tests within the test class.
 
 In LightBDD, the same approach can be used, where the `given` steps initializes test object state, `when` steps performs action against the system and `then` steps performs asserts the outcome.
 
@@ -80,6 +82,8 @@ public class Basket_management : FeatureFixture
 
 ..TBD...
 
+## Practices and patterns
+
 ### Business vs internal state
 
 ..TBD...
@@ -87,3 +91,9 @@ public class Basket_management : FeatureFixture
 ### Ensuring state is initialized
 
 ..TBD...
+
+### Maintaining code readability
+
+..TBD.. (talk on keeping features small and focused on similar logic and state, encapsulate state to context objects if needed, split classes, read next page)
+
+_Continue reading: [Code reuse patterns in LightBDD](code-reuse-patterns-in-lightbdd)_
