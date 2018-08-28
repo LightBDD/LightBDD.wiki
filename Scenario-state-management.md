@@ -12,7 +12,7 @@ The typical scenario is composed of setup (`given`), action (`when`) and asserti
 In LightBDD, such scenario steps are represented by methods. While in some cases it is possible to write steps not interacting directly with themselves, in most cases they have to share some state, like in this scenario:
 ```c#
 Runner.RunScenario(
-    Given_a_basket,
+    Given_an_empty_basket,
     When_I_add_blue_sweater,
     And_I_add_red_sweater,
     Then_the_basket_should_contain_two_sweaters
@@ -29,7 +29,48 @@ LightBDD allows to share scenario state between steps in following ways:
 
 ### Sharing state via feature fixture members
 
-..TBD...
+Using feature fixture members is the easiest and most typical way of sharing state between scenario steps. It bases on the same concept that is used in writing regular unit tests, where test class methods uses class fields and properties to hold state they are working on. NUnit users are definitely familiar with the `[SetUp]/[TearDown]` attributes and the methods preparing / cleaning-up the system under test to execute test against. XUnit users would think here about using constructors and `IDisposable` interfaces. Regardless the test framework, users writes also helper methods that modifies the test state and are used by multiple tests within the test class.
+
+In LightBDD, the same approach can be used, where the `given` steps initializes test object state, `when` steps performs action against the system and `then` steps performs asserts the outcome.
+
+A very simplistic implementation of the above scenario could look like this:
+```c#
+public class Basket_management : FeatureFixture
+{
+    [Scenario]
+    public void Adding_items()
+    {
+        Runner.RunScenario(
+            Given_an_empty_basket,
+            When_I_add_red_sweater,
+            And_I_add_blue_sweater,
+            Then_the_basket_should_contain_two_sweaters);
+    }
+
+    /* Steps part */
+    private Basket _basket;
+
+    private void Given_an_empty_basket()
+    {
+        _basket = new Basket();
+    }
+
+    private void When_I_add_red_sweater()
+    {
+        _basket.Add(new Sweater("red"));
+    }
+
+    private void And_I_add_blue_sweater()
+    {
+        _basket.Add(new Sweater("blue"));
+    }
+
+    private void Then_the_basket_should_contain_two_sweaters()
+    {
+        Assert.Equal(2, _basket.Items.OfType<Sweater>().Count());
+    }
+}
+```
 
 ### Sharing state via context members
 
