@@ -76,7 +76,96 @@ public class Basket_management : FeatureFixture
 
 ### Sharing state via context members
 
-..TBD...
+Sometimes using the feature class to share state is not suitable.
+
+Let's take a look at following code:
+```c#
+public class Basket_management : FeatureFixture
+{
+    [Scenario]
+    public void Adding_items()
+    {
+        Runner.RunScenario(
+            Given_an_empty_basket,
+            When_I_add_red_sweater,
+            And_I_add_blue_sweater,
+            Then_the_basket_should_contain_two_sweaters);
+    }
+
+    [Scenario]
+    public void Removing_items()
+    {
+        Runner.RunScenario(
+            Given_a_basket_with_red_sweater,
+            When_I_remove_the_sweater,
+            Then_the_basket_should_be_empty);
+    }
+
+    /* Steps part */
+    private Basket _basket;
+
+    private void Given_an_empty_basket()
+    {
+        _basket = new Basket();
+    }
+
+    private void Given_a_basket_with_red_sweater()
+    {
+        Given_an_empty_basket();
+        When_I_add_red_sweater();
+    }
+
+    private void When_I_add_red_sweater()
+    {
+        _basket.Add(new Sweater("red"));
+    }
+
+    private void And_I_add_blue_sweater()
+    {
+        _basket.Add(new Sweater("blue"));
+    }
+
+    private void When_I_remove_the_sweater()
+    {
+        _basket.Remove(_basket.Items.OfType<Sweater>().First());
+    }
+
+    private void Then_the_basket_should_contain_two_sweaters()
+    {
+        Assert.AreEqual(2, _basket.Items.OfType<Sweater>().Count());
+    }
+
+    private void Then_the_basket_should_be_empty()
+    {
+        Assert.IsEmpty(_basket.Items);
+    }
+}
+```
+
+This time, there are two scenarios. If we implement basket and run it with nunit 3 or xunit 2 (after porting `Assert` code to xunit) the tests will pass.
+
+However, if we decide to run all our tests in parallel by adding `[assembly: Parallelizable(ParallelScope.All)]` in nunit,  we may get a following outcome:
+```
+SCENARIO: Removing items
+  STEP 1/3: GIVEN a basket with red sweater...
+  STEP 1/3: GIVEN a basket with red sweater (Passed after 11ms)
+  STEP 2/3: WHEN I remove the sweater...
+  STEP 2/3: WHEN I remove the sweater (Passed after 1ms)
+  STEP 3/3: THEN the basket should be empty...
+  STEP 3/3: THEN the basket should be empty (Failed after 63ms)
+  SCENARIO RESULT: Failed after 117ms
+    Step 3: NUnit.Framework.AssertionException :   Expected: <empty>
+    	  But was:  < <BasketTests.Sweater>, <BasketTests.Sweater> >
+    	
+    	at BasketTests.Basket_management.Then_the_basket_should_be_empty()
+    	at LightBDD.Framework.Scenarios.Basic.Implementation.BasicStepCompiler.StepExecutor.Execute(Object context, Object[] args)
+```
+
+We are getting this issue because nunit is using the same instance of the test class, and because we requested to run all the test methods in parallel, we have got the race condition between scenarios accessing and overriding the `_basket` field of the same instance. _By the way, if we use `[assembly: ClassCollectionBehavior(AllowTestParallelization = true)]` attribute (described on [Test-Framework-Integrations wiki page, LightBDD.XUnit2 section](Test-Framework-Integrations#lightbddxunit2)) and run the same tests with xunit framework, they will pass despite running in parallel as xunit instantiates the test class object per test._
+
+In such situation, it is possible to define context objects and use them in [scenario](Scenario-Steps-Definition#contextual-scenarios) (or [composite step](Composite-Steps-Definition)) while still using the favorite test framework.
+
+..TBC...
 
 ### Sharing state via step method parameters
 
