@@ -37,6 +37,8 @@ In LightBDD, the same approach can be used, where the `given` steps initializes 
 
 A very simplistic implementation of the above scenario could look like this:
 ```c#
+using LightBDD.Framework.Scenarios.Basic;
+
 public class Basket_management : FeatureFixture
 {
     [Scenario]
@@ -165,7 +167,93 @@ We are getting this issue because nunit is using the same instance of the test c
 
 In such situation, it is possible to define context objects and use them in [scenario](Scenario-Steps-Definition#contextual-scenarios) (or [composite step](Composite-Steps-Definition)) while still using the favorite test framework.
 
-..TBC...
+Conceptually, sharing the state with context classes is not much different than via feature fixture members, except the fact that state and step methods are implemented in the context class. The context class is instantiated in each scenario method and used to call all the steps.
+
+```c#
+using LightBDD.Framework.Scenarios.Contextual;
+using LightBDD.Framework.Scenarios.Extended;
+
+class BasketContext
+{
+    private Basket _basket;
+
+    public void Given_an_empty_basket()
+    {
+        _basket = new Basket();
+    }
+
+    public void Given_a_basket_with_red_sweater()
+    {
+        Given_an_empty_basket();
+        When_I_add_red_sweater();
+    }
+
+    public void When_I_add_red_sweater()
+    {
+        _basket.Add(new Sweater("red"));
+    }
+
+    public void And_I_add_blue_sweater()
+    {
+        _basket.Add(new Sweater("blue"));
+    }
+
+    public void When_I_remove_the_sweater()
+    {
+        _basket.Remove(_basket.Items.OfType<Sweater>().First());
+    }
+
+    public void Then_the_basket_should_contain_two_sweaters()
+    {
+        Assert.AreEqual(2, _basket.Items.OfType<Sweater>().Count());
+    }
+
+    public void Then_the_basket_should_be_empty()
+    {
+        Assert.IsEmpty(_basket.Items);
+    }
+}
+
+public class Basket_management : FeatureFixture
+{
+    [Scenario]
+    public void Adding_items()
+    {
+        Runner
+            .WithContext<BasketContext>()
+            .RunScenario(
+                x => x.Given_an_empty_basket(),
+                x => x.When_I_add_red_sweater(),
+                x => x.And_I_add_blue_sweater(),
+                x => x.Then_the_basket_should_contain_two_sweaters());
+    }
+
+    [Scenario]
+    public void Removing_items()
+    {
+        Runner
+            .WithContext<BasketContext>()
+            .RunScenario(
+                x => x.Given_a_basket_with_red_sweater(),
+                x => x.When_I_remove_the_sweater(),
+                x => x.Then_the_basket_should_be_empty());
+    }
+}
+```
+
+As it is presented above, steps and the `_basket` field has been extracted to `BasketContext` and the steps have been made public.
+
+Each scenario implementation has been changed as well:
+* `.WithContext<BasketContext>()` has been added to instruct runner that scenario uses context object,
+* `.RunScenario()` has been changed to use [extended syntax](Scenario-Steps-Definition#extended-scenarios) to allow calling steps on the context instance via `x` lambda parameter.
+
+After this change, scenarios are executed against different instances of the context classes, making them passing even if run in parallel in nunit.
+
+The usage of context classes, while more complex, brings additional benefits as well:
+* it allows to encapsulate the logic around specific features and use in various fixtures, without need of using inheritance hierarchy (so it is cleaner and more flexible),
+* it works well with steps implemented as extension methods, so the example `x => x.Then_response_should_have_status_code(HttpStatusCode.Ok)` step could be implemented as extension method and used on any context class, as long as it is related to handling HTTP requests,
+* it allows to use dependency injections, described on the [DI Containers](DI-Containers#using-di-containers-in-contextual-scenarios) wiki page,
+* finally, it allows to compose context objects, which is described [later in this page](#composing-context-objects).
 
 ### Sharing state via step method parameters
 
@@ -178,6 +266,8 @@ In such situation, it is possible to define context objects and use them in [sce
 ..TBD...
 
 ### Ensuring state is initialized
+
+### Composing context objects
 
 ..TBD...
 
