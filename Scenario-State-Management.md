@@ -546,6 +546,27 @@ public class My_feature: FeatureFixture
 
 ### Maintaining code readability
 
-..TBD.. (talk on keeping features small and focused on similar logic and state, encapsulate state to context objects if needed, split classes, read next page)
+Maintaining code readability is an important aspect of writing test suite.
+
+Below there are few suggestions of how to keep LightBDD scenarios clean:
+
+1. The fixture classes should contain scenarios build around similar logic and use similar set of state members.
+If scenarios belonging to the same class use different set of fields/properties for keeping state, such class becomes more difficult to maintain and understand. In such situation it's worth considering to split the class into smaller parts.
+
+2. Keep step methods small and simple by extracting common logic out
+Each project is simple and clean in the beginning. Over the time, the step methods are getting bigger and often the code gets duplicated in other feature class or step that does similar but not the same job.  
+In such situation it is worth to identify such code duplicates and extract them into separate, generic purpose methods. If code was duplicated within the same class, that would be enough, however if it was duplicated across different fixtures, it is worth considering following actions:
+* move the logic out to helper utility classes (common examples are: `XXXApiClient` for web apis, `LoginPageDriver` for Selenium UI tests, etc.) and instantiate them when needed,
+* extract the logic out to extension methods, where the extension method could be a helper method working on `HttpClient` or even the step method itself (which works pretty well with context classes),
+
+3. Use context classes for heavier tests
+Sometimes extracting a few methods is not enough. If a whole group of the same fields and steps is used in many fixtures, it is worth to extract them all into dedicated context classes and use it instead.
+
+4. Use composite steps if step implementation refers to other steps
+Often it happens that we write a step method that is composed from other steps in order to simplify usage. Sometimes it happen that such step is doing a lot of stuff which also means that it may take a while to execute it as well as it may fail due to many reasons. The [composite steps](Composite-Steps-Definition) are designed to increase the transparency of such step by including all of the sub-steps in the progress execution logs and reports.
+
+5. Avoid using inheritance as a way to sharing common code
+At the beginning of the project it is tempting to make a base class with a few common step methods and fields and make all features deriving from it. While it looks OK at that stage, over the time it tends to grow causing fixture classes to have deep inheritance tree and leading to code duplication as at some point it would be needed to derive from multiple base classes which is not possible in C#.  
+Over the time it appears that all of the previously described solutions are much better than inheritance, as they are more flexible.
 
 _Continue reading: [Code reuse patterns in LightBDD](code-reuse-patterns-in-lightbdd)_
