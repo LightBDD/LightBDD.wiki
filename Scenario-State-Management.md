@@ -259,7 +259,112 @@ The usage of context classes, while more complex, brings additional benefits as 
 
 The [extended scenario syntax](Scenario-Steps-Definition#extended-scenarios) allows to use parameterized steps and pass state this way.
 
-..TBD...
+The parameterized steps allows to reduce the number of methods by making them more generic purpose:
+```c#
+public class Basket_management : FeatureFixture
+{
+    [Scenario]
+    public void Adding_items()
+    {
+        Runner.RunScenario(
+            _ => Given_an_empty_basket(),
+            _ => When_I_add_COLOR_sweater("red"),
+            _ => When_I_add_COLOR_sweater("blue"),
+            _ => Then_the_basket_should_contain_COUNT_sweaters(2));
+    }
+
+    /* Steps part */
+    private Basket _basket;
+
+    private void Given_an_empty_basket()
+    {
+        _basket = new Basket();
+    }
+
+    private void When_I_add_COLOR_sweater(string color)
+    {
+        _basket.Add(new Sweater(color));
+    }
+
+    private void Then_the_basket_should_contain_COUNT_sweaters(int count)
+    {
+        Assert.Equal(count, _basket.Items.OfType<Sweater>().Count());
+    }
+}
+```
+
+```
+SCENARIO: Adding items
+  STEP 1/4: GIVEN an empty basket...
+  STEP 1/4: GIVEN an empty basket (Passed after 10ms)
+  STEP 2/4: WHEN I add "red" sweater...
+  STEP 2/4: WHEN I add "red" sweater (Passed after <1ms)
+  STEP 3/4: AND I add "blue" sweater...
+  STEP 3/4: AND I add "blue" sweater (Passed after <1ms)
+  STEP 4/4: THEN the basket should contain "2" sweaters...
+  STEP 4/4: THEN the basket should contain "2" sweaters (Passed after 4ms)
+  SCENARIO RESULT: Passed after 66ms
+```
+
+The above example represents the most typical usage of parameterized steps, where all parameters are constants specified in the scenario. LightBDD allows however to make scenarios a bit more dynamic, as it allows to pass any expressions (almost*) as step parameters, including ones using scenario state.
+
+_* any expressions that can be represented as [expression tree](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/expression-trees/) are supported, except ref/out method calls_
+
+Let's see the following example to visualize it better:
+```c#
+public class Basket_management : FeatureFixture
+{
+    [Scenario]
+    public void Pricing_basket()
+    {
+        Runner.RunScenario(
+            _ => Given_an_empty_basket(),
+            _ => When_I_add_COLOR_sweater_with_price_EUR("red", 20),
+            _ => When_I_add_COLOR_sweater_with_price_EUR("blue", 15),
+            _ => Then_all_items_in_the_basket_should_cost_EUR(_basket.Items.Sum(x => x.Price)),
+
+            _ => When_I_add_COLOR_sweater_with_price_EUR("yellow", 20),
+            _ => Then_all_items_in_the_basket_should_cost_EUR(_basket.Items.Sum(x => x.Price)));
+    }
+
+    /* Steps part */
+
+    private Basket _basket;
+
+    private void Given_an_empty_basket()
+    {
+        _basket = new Basket();
+    }
+
+    private void When_I_add_COLOR_sweater_with_price_EUR(string color, int price)
+    {
+        _basket.Add(new Sweater(color, price));
+    }
+
+    private void Then_all_items_in_the_basket_should_cost_EUR(int cost)
+    {
+        Assert.Equal(cost, _basket.TotalCost);
+    }
+}
+```
+```
+SCENARIO: Pricing basket
+  STEP 1/6: GIVEN an empty basket...
+  STEP 1/6: GIVEN an empty basket (Passed after 11ms)
+  STEP 2/6: WHEN I add "red" sweater with price "20" EUR...
+  STEP 2/6: WHEN I add "red" sweater with price "20" EUR (Passed after <1ms)
+  STEP 3/6: AND I add "blue" sweater with price "15" EUR...
+  STEP 3/6: AND I add "blue" sweater with price "15" EUR (Passed after <1ms)
+  STEP 4/6: THEN all items in the basket should cost "35" EUR...
+  STEP 4/6: THEN all items in the basket should cost "35" EUR (Passed after 4ms)
+  STEP 5/6: WHEN I add "yellow" sweater with price "20" EUR...
+  STEP 5/6: WHEN I add "yellow" sweater with price "20" EUR (Passed after <1ms)
+  STEP 6/6: THEN all items in the basket should cost "55" EUR...
+  STEP 6/6: THEN all items in the basket should cost "55" EUR (Passed after <1ms)
+  SCENARIO RESULT: Passed after 74ms
+```
+
+As presented above, the `Then_all_items_in_the_basket_should_cost_EUR()` step uses the **current** basket state to calculate the expected cost. This is because all the parameters evaluation is done during step execution. _It is worth to mention that an additional effort has been made to ensure that parameter expression is evaluated once, so even the side effect expressions are safe to use (as long as this is the developer intention)._
 
 ## Practices and patterns
 
