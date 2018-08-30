@@ -4,7 +4,8 @@
   * [Sharing state via step method parameters](#sharing-state-via-step-method-parameters)
 * [Practices and patterns](#practices-and-patterns)
   * [Business vs internal state](#business-vs-internal-state)
-  * [Ensuring state is initialized](#ensuring-state-is-initialized)
+  * [Ensuring state is initialized before use](#ensuring-state-is-initialized-before-use)
+  * [Composing context objects](#composing-context-objects)
   * [Maintaining code readability](#maintaining-code-readability)
 
 ## Scenario state management
@@ -306,7 +307,8 @@ SCENARIO: Adding items
   SCENARIO RESULT: Passed after 66ms
 ```
 
-The above example represents the most typical usage of parameterized steps, where all parameters are constants specified in the scenario. LightBDD allows however to make scenarios a bit more dynamic, as it allows to pass any expressions (almost*) as step parameters, including ones using scenario state.
+The above example represents the most typical usage of parameterized steps, where all parameters are constants specified in the scenario.  
+LightBDD allows however to make scenarios a bit more dynamic, as it allows to pass any expressions _(almost*)_ as step parameters, including ones using scenario state.
 
 _* any expressions that can be represented as [expression tree](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/expression-trees/) are supported, except ref/out method calls_
 
@@ -364,15 +366,184 @@ SCENARIO: Pricing basket
   SCENARIO RESULT: Passed after 74ms
 ```
 
-As presented above, the `Then_all_items_in_the_basket_should_cost_EUR()` step uses the **current** basket state to calculate the expected cost. This is because all the parameters evaluation is done during step execution. _It is worth to mention that an additional effort has been made to ensure that parameter expression is evaluated once, so even the side effect expressions are safe to use (as long as this is the developer intention)._
+As presented above, the `Then_all_items_in_the_basket_should_cost_EUR()` step uses the **current** basket state to calculate the expected cost. This is because all the parameters evaluation is done during step execution.  
+_It is worth to mention that an additional effort has been made to ensure that parameter expression is evaluated once, so even the side effect expressions are safe to use (as long as this is the developer intention)._
 
 ## Practices and patterns
 
 ### Business vs internal state
 
-..TBD...
+As it was described above, LightBDD supports various ways of sharing state within the scenario. Those ways could be grouped into two kinds:
+* state shared behind the scene via class members,
+* state shared explicitly via step parameters.
 
-### Ensuring state is initialized
+The difference here is that state shared via step parameters affects the readability of the scenario as well as is **always** visible in scenario [execution progress](Test-Progress-Notification) as well as in [reports](https://github.com/LightBDD/LightBDD/wiki/Generating-Reports).
+
+Because of the above, there are following recommendations:
+
+Use **state shared explicitly** if:
+* displaying state adds value from the scenario perspective (`WHEN I add "yellow" sweater with price "20" EUR`), and
+* state value can be represented as readable text, or used advance parameter types (tabular, verifiable etc), and
+* expression obtaining state to pass as parameter is simple and readable.
+
+Use **state shared via class members** if:
+* state represent internal implementation detail (like: Id of item added to the basket), or
+* state cannot be represented as readable text (`WHEN I add "red" sweater with price "Demo.Tests.Price"`), or
+* state does not add any value to the scenario (`WHEN I add "red" sweater [basket: "Demo.Tests.Basket"]`).
+
+Generally, the rule of thumb is to use step parameters, if those parameter values are part of the scenario from the business perspective (`"red" sweater`, `"5" items in basket` etc.), but avoid them if they would make scenario unreadable or introduce unnecessary noise (`item with id "4f648637-6292-49a6-9889-41c9d10b087b"`).
+
+### Ensuring state is initialized before use
+
+The [Scenario state management](#scenario-state-management) section describes that state sharing can be done via class members, where steps like `Given_` or `When_` usually sets those members values to proper state while `Then_` steps verifies it.  
+One of the downside of this approach is that it's pretty easy to write the scenario where steps will try to access the members that has not been initialized before, causing `NullReferenceException` to be thrown.
+
+Let's take a look at this code:
+```c#
+public class My_feature : FeatureFixture
+{
+    private Customer _customer;
+
+    private void Given_customer_management_window_is_open() { /* ... */ }
+
+    private void When_I_load_customer_using_email(string email)
+    {
+        _customer = LoadCustomerByEmail(email);
+    }
+
+    private void When_update_customer_with_phone(string phone)
+    {
+        _customer.Phone = phone;
+        SaveCustomer(_customer);
+    }
+
+    private void Then_customer_phone_should_have_value(string value)
+    {
+        Assert.Equal(value, _customer.Phone);
+    }
+
+    /* ... */
+}
+```
+If we run this scenario:
+```c#
+Runner.RunScenario(
+  _ => Given_customer_management_window_is_open(),
+  _ => When_update_customer_with_phone("123456"), // <- customer is not loaded
+  _ => Then_customer_phone_should_have_value("123456")
+);
+```
+... we will get:
+```
+SCENARIO: Updating customer phone number
+  STEP 1/3: GIVEN customer management window is open...
+  STEP 1/3: GIVEN customer management window is open (Passed after 14ms)
+  STEP 2/3: WHEN update customer with phone "123456"...
+  STEP 2/3: WHEN update customer with phone "123456" (Failed after 4ms)
+  SCENARIO RESULT: Failed after 104ms
+    Step 2: System.NullReferenceException : Object reference not set to an instance of an object.
+    	at Demo.Tests.My_feature.When_update_customer_with_phone(String phone)
+```
+
+With LightBDD 2.4.2 it is possible to use `State<T>` helper struct that will protect members from access without former initialization:
+```c#
+public class My_feature : FeatureFixture
+{
+    private State<Customer> _customer;
+    private Customer Customer => _customer.GetValue(nameof(Customer));
+
+    private void Given_customer_management_window_is_open() { /* ... */ }
+
+    private void When_I_load_customer_using_email(string email)
+    {
+        _customer = LoadCustomerByEmail(email);
+    }
+
+    private void When_update_customer_with_phone(string phone)
+    {
+        Customer.Phone = phone;
+        SaveCustomer(_customer);
+    }
+
+    private void Then_customer_phone_should_have_value(string value)
+    {
+        Assert.Equal(value, Customer.Phone);
+    }
+
+    /* ... */
+}
+```
+
+If we run the same scenario now, we will get more meaningful exception:
+```
+SCENARIO: Updating customer phone number
+  STEP 1/3: GIVEN customer management window is open...
+  STEP 1/3: GIVEN customer management window is open (Passed after 10ms)
+  STEP 2/3: WHEN update customer with phone "123456"...
+  STEP 2/3: WHEN update customer with phone "123456" (Failed after 1ms)
+  SCENARIO RESULT: Failed after 86ms
+    Step 2: System.InvalidOperationException : The Customer state is not initialized.
+    	at LightBDD.Framework.State`1.GetValue(String memberName)
+    	at Demo.Tests.My_feature.get_Customer()
+    	at Demo.Tests.My_feature.When_update_customer_with_phone(String phone)
+```
+
+The `State<T>` is a struct with following members:
+* `IsInitialized` property returning false if state has not been initialized,
+* `GetValue()` method retrieving value or throwing meaningful exception for uninitialized state (it's possible to specify the member name that will be included in exception)
+* `GetValueOrDefault(T defaultValue = default(T))` method returning default value if state is not initialized or has `null` value (in case `T` is a reference type),
+* implicit conversions from `T` and to `T`, allowing code like:
+  ```c#
+  State<int> _field;
+  /* ... */
+  _field = 5; // sets value
+  /* ... */
+  int variable = _field; // gets value or throws if not initialized
+  ```
+Usage patterns:
+
+1. Simple usage when state is only set or get
+```c#
+class My_feature: FeatureFixture
+{
+    private State<int> _productId;
+    private State<Product> _product;
+
+    public void Given_product_id(int id)
+    {
+        // implicit cast
+        _productId = id;
+    }
+
+    public void When_product_is_loaded()
+    {
+        // implicit cast of State<int> _id to int - it will throw meaningful exception if uninitialized
+        _product = GetProductById(_id);
+    }
+}
+```
+
+2. If additional operations are made on state, it's better to wrap it in property returning `T` type
+```c#
+public class My_feature: FeatureFixture
+{
+    private State<Product> _product;
+
+    //will throw meaningful exception if used without former initialization
+    private Product Product => _product.GetValue(nameof(Product));
+
+    public void When_I_request_a_product_by_reference(string reference)
+    {
+        //it's possible to assign Product to State<Product> field
+        _product = _client.GetProduct(reference);
+    }
+
+    public void Then_the_product_should_have_name(string name)
+    {
+        Assert.That(Product.Name, Is.EqualTo(name));
+    }
+}
+```
 
 ### Composing context objects
 
