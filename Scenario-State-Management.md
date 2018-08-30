@@ -5,7 +5,6 @@
 * [Practices and patterns](#practices-and-patterns)
   * [Business vs internal state](#business-vs-internal-state)
   * [Ensuring state is initialized before use](#ensuring-state-is-initialized-before-use)
-  * [Composing context objects](#composing-context-objects)
   * [Maintaining code readability](#maintaining-code-readability)
 
 ## Scenario state management
@@ -251,7 +250,7 @@ Each scenario implementation has been changed as well:
 After this change, scenarios are executed against different instances of the context classes, making them passing even if run in parallel in nunit.
 
 The usage of context classes, while more complex, brings additional benefits as well:
-* it allows to encapsulate the logic around specific features and use in various fixtures, without need of using inheritance hierarchy (so it is cleaner and more flexible),
+* it allows to encapsulate the logic around specific features and use it in various fixtures, without need of using inheritance hierarchy (so it is cleaner and more flexible),
 * it works well with steps implemented as extension methods, so the example `x => x.Then_response_should_have_status_code(HttpStatusCode.Ok)` step could be implemented as extension method and used on any context class, as long as it is related to handling HTTP requests,
 * it allows to use dependency injections, described on the [DI Containers](DI-Containers#using-di-containers-in-contextual-scenarios) wiki page,
 * finally, it allows to compose context objects, which is described [later in this page](#composing-context-objects).
@@ -544,10 +543,6 @@ public class My_feature: FeatureFixture
     }
 }
 ```
-
-### Composing context objects
-
-..TBD...
 
 ### Maintaining code readability
 
