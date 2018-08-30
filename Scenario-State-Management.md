@@ -569,4 +569,4 @@ Often it happens that we write a step method that is composed from other steps i
 At the beginning of the project it is tempting to make a base class with a few common step methods and fields and make all features deriving from it. While it looks OK at that stage, over the time it tends to grow causing fixture classes to have deep inheritance tree and leading to code duplication as at some point it would be needed to derive from multiple base classes which is not possible in C#.  
 All of the previously described solutions are much better than inheritance, as they offer more flexibility.
 
-_Continue reading: [Code reuse patterns in LightBDD](code-reuse-patterns-in-lightbdd)_
+_Continue reading: [Test framework integrations](Test-Framework-Integrations)_
