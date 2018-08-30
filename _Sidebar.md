@@ -11,6 +11,7 @@
 * [[Feature Fixture]]
 * [[Step Comments]]
 * [[Extending Test Behavior]]
+* [[Scenario State Management]]
 * [[Test Framework Integrations]]
   * [NUnit 3](Test-Framework-Integrations#lightbddnunit3)
   * [NUnit 2](Test-Framework-Integrations#lightbddnunit2)
