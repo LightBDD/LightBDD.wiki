@@ -257,6 +257,8 @@ The usage of context classes, while more complex, brings additional benefits as 
 
 ### Sharing state via step method parameters
 
+The [extended scenario syntax](Scenario-Steps-Definition#extended-scenarios) allows to use parameterized steps and pass state this way.
+
 ..TBD...
 
 ## Practices and patterns
