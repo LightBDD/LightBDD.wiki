@@ -188,4 +188,4 @@ When multiple decorators are applied, the `Order` property values would be used 
 
 Note: the decorator has to extend `Attribute` type and implement `I...DecoratorAttribute` interface to be applicable on class level.
 
-_Continue reading: [Scenario state management](Scenario-State-Management)_
+_Continue reading: [Test framework integrations](Test-Framework-Integrations)_
