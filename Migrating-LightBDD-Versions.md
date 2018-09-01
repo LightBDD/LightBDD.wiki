@@ -476,3 +476,5 @@ The basic scenarios (from `LightBDD.Framework.Scenarios.Basic` namespace) does n
 
 In case of migration issues please browse [the LightBDD examples code](https://github.com/LightBDD/LightBDD/tree/master/examples) to see how projects looks with LightBDD 2, or ask on [project issues page](https://github.com/LightBDD/LightBDD/issues) for details.
 In case of any functionality missing in LightBDD version 2, please feel free to ask on [project issues page](https://github.com/LightBDD/LightBDD/issues).
+
+_Continue reading: [Scenario state management](Scenario-State-Management)_
