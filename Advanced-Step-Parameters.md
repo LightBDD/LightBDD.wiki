@@ -6,7 +6,7 @@
   * [InputTable](#inputtable)
   * [VerifiableDataTable](#verifiabledatatable)
   * [TableValidator](#tablevalidator)
-  * [Configuring table columns](#configuring-table-columns)
+  * [Building tables](#building-tables)
 
 ## Inline Verifiable Parameters
 
@@ -172,7 +172,7 @@ The `InputTable<TRow>` can be instantiated in following way:
 * with `ToTable()` extension method executed on any `IEnumerable<T>`, e.g. `list.Where(x => x.Name != "Bob").ToTable()` and optionally allowing to configure displayed columns,
 * with `ToTable()` extension method executed on `IReadOnlyDictionary<TKey, TValue>`, e.g. `dictionary.ToTable()`, where created table will include `Key` column as well as columns inferred from `TValue` type.
 
-To learn about supported `TRow` types, inferring and configuring columns, please read [Configuring table columns](#configuring-table-columns) section.
+To learn about supported `TRow` types, inferring and configuring columns, please read [Building tables](#building-tables) section.
 
 **Example usage**
 
@@ -247,7 +247,7 @@ The `VerifiableDataTable<TRow>` can be instantiated in similar way to `InputTabl
 * with `ToVerifiableDataTable()` extension method executed on any `IEnumerable<T>`, e.g. `list.Where(x => x.Name != "Bob").ToVerifiableDataTable()` and optionally allowing to configure displayed columns,
 * with `ToVerifiableDataTable()` extension method executed on `IReadOnlyDictionary<TKey, TValue>`, e.g. `dictionary.ToVerifiableDataTable()`, where created table will include `Key` column as well as columns inferred from `TValue` type.
 
-To learn about supported `TRow` types, inferring and configuring columns, please read [Configuring table columns](#configuring-table-columns) section.
+To learn about supported `TRow` types, inferring and configuring columns, please read [Building tables](#building-tables) section.
 
 **Setting actual value**
 
@@ -481,6 +481,6 @@ SCENARIO: Retrieving user details
 ```
 [[images/advanced-steps-parameters-tablevalidator.png]]
 
-### Configuring table columns
+### Building tables
 
 _Continue reading: [Expectation Expressions](Expectation-Expressions)_
