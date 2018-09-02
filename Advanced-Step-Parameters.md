@@ -161,7 +161,7 @@ LightBDD 2.4.0 has introduced tabular parameters support, offering ways of passi
 
 ### InputTable
 
-The `InputTable<TRow>` allows to pass a tabular collection of `TRow` rows to a step method, where the table content will be included in progress notification and in the reports.
+The `InputTable<TRow>` (from `LightBDD.Framework.Parameters` namespace) allows to pass a tabular collection of `TRow` rows to a step method, where the table content will be included in progress notification and in the reports.
 
 As the `InputTable<TRow>` implements `IReadOnlyList<TRow>` interface, it can be used as a normal list to work with its items.
 
@@ -235,7 +235,153 @@ SCENARIO: Retrieving user details
 [[images/advanced-steps-parameters-inputtable.png]]
 
 ### VerifiableDataTable
-TBD
+
+The `VerifiableDataTable<TRow>` is a mixture of `InputTable<TRow>` and `Verifiable<T>` concepts. It allows to define expected collection, which will be compared against actual collection provided in the step method body, similarly to the comparison done in `Verifiable<T>`.  
+Unlike `Verifiable<T>`, the data comparison is performed here on row level (with ability to detect matching, surplus and missing rows) as well as column level (where each cell comparison is reported separately).  
+Similarly to `InputTable<TRow>`, the provided parameter value is presented in tabular format in execution progress notifications and reports.
+
+**Instantiation**
+
+The `VerifiableDataTable<TRow>` can be instantiated in similar way to `InputTable<TRow>`:
+* with `Table.ExpectData()` method accepting array of `TRow` items e.g. `Table.ExpectData(new User(1, "Bob"), new User(2, "Jenny"), new User(3, "John"))` and optionally allowing to configure displayed columns,
+* with `ToVerifiableDataTable()` extension method executed on any `IEnumerable<T>`, e.g. `list.Where(x => x.Name != "Bob").ToVerifiableDataTable()` and optionally allowing to configure displayed columns,
+* with `ToVerifiableDataTable()` extension method executed on `IReadOnlyDictionary<TKey, TValue>`, e.g. `dictionary.ToVerifiableDataTable()`, where created table will include `Key` column as well as columns inferred from `TValue` type.
+
+To learn about supported `TRow` types, inferring and configuring columns, please read [Configuring table columns](#configuring-table-columns) section.
+
+**Setting actual value**
+
+The `VerifiableDataTable<TRow>` offers a set of `SetActual()` methods to specify actual value:
+* `void SetActual(IEnumerable<TRow> actualRows)` - it sets the `actualRows` and matches them against the expected rows using matching logic described below;
+* `Task SetActualAsync(Func<Task<IEnumerable<TRow>>> actualRowsProvider)` - it evaluates `actualRowsProvider` asynchronously to obtain the actual rows then matches them against the expected rows using matching logic described below;
+* `void SetActual(Func<TRow, TRow> actualRowLookup)` - it iterates over every expected row and calls `actualRowLookup` function to identify actual row value; This method is useful in scenarios where actual collection is not known, but can be calculated for the expected equivalent;
+* `Task SetActualAsync(Func<TRow, Task<TRow>> actualRowLookup)` - this method works exactly the same way as previous one, except fact that `actualRowLookup` is evaluated asynchronously, where evaluation calls are awaited concurrently with `Task.WhenAll()`,
+
+Any exceptions occurring during row or column evaluations are captured and are included in the outcome, but won't cause `SetActual()` method to throw.  
+Similarly to `InputTable<TRow>` it is possible to call `SetActual*()` method only once, where any other call will fail with `InvalidOperationException`.
+
+**Row matching**
+
+During matching, the order of expected and actual rows is preserved (items are not sorted).  
+For each expected row a first matching actual row is selected:
+* the rows will match if all key column values are the same (where hash code is used in comparison),
+* if no key columns are present or multiple actual rows matches, the first will be selected,
+* the selected row will no longer participate in lookup for other expected rows.
+
+If no matching actual row is found, the row would be marked as `missing`.  
+Any not matched actual rows will be marked as `surplus`.
+
+_Please note that `SetActual*()` method using `actualRowLookup` function does not follow this approach, as it is matching rows directly with that lookup function._
+
+**Key columns**
+
+The key columns are used in row matching as well as in displaying table in the reports / progress.
+
+The `VerifiableDataTable<TRow>` can have 0, 1 or more key columns specified, where it is possible to specify them in 2 ways:
+* by creating table with `ToVerifiableDataTable()` extension method executed on `IReadOnlyDictionary<TKey, TValue>`, where `Key` column would have the key flag,
+* by selecting key columns during table creation with `Action<IVerifiableDataTableBuilder<TRow>> definitionBuilder` configuration function like as follows:
+  ```c#
+  Table.ExpectData(
+      x => x.WithInferredColumns()
+            .WithKey(c => c.Id)
+            .WithKey(c => c.Surname),
+      new User(1, "Josh", "Andersen", "jj@foo.com"),
+      new User(2, "Henry", "Hansen", "henry123@foo.com"))
+  ```
+
+**Column validation**
+
+When `VerifiableDataTable<TRow>` is created without any customization, the columns are compared with the standard equality method.
+
+The other comparison method can be selected with `Action<IVerifiableDataTableBuilder<TRow>> definitionBuilder` configuration function:
+```c#
+Table.ExpectData(
+    x => x.WithInferredColumns()
+          .WithColumn(c => c.Name, Expect.To.BeLikeIgnoreCase),
+          .WithColumn(c => c.Surname, Expect.To.BeLikeIgnoreCase),
+    new User(1, "Josh", "Andersen", "jj@foo.com"),
+    new User(2, "Henry", "Hansen", "henry123@foo.com"))
+```
+
+**Example**
+
+```c#
+public class User_management : FeatureFixture
+{
+    [Scenario]
+    public void Retrieving_user_details()
+    {
+        Runner.RunScenario(
+
+            _ => Given_users(Table.For(
+                new User(1, "Joe", "Andersen", "jj@foo.com"),
+                new User(2, "Henry", "Hansen", "henry123@foo.com"),
+                new User(3, "Marry", "Davis", "ma31@bar.com"),
+                new User(4, "Monica", "Larsen", "monsmi22@bar.com"))),
+
+            _ => When_I_search_for_users_by_surname_pattern(".*sen"),
+
+            _ => Then_I_should_receive_users(Table.ExpectData(
+                new User(1, "Josh", "Andersen", "jj@foo.com"),
+                new User(2, "Henry", "Hansen", "henry123@foo.com"))));
+    }
+
+    // Implementation
+    private InputTable<User> _users;
+    private User[] _received;
+
+    private void When_I_search_for_users_by_surname_pattern(string pattern)
+    {
+        _received = _users.Where(x => Regex.IsMatch(x.Surname, pattern)).ToArray();
+    }
+
+    private void Given_users(InputTable<User> users)
+    {
+        _users = users;
+    }
+
+    void Then_I_should_receive_users(VerifiableDataTable<User> users)
+    {
+        users.SetActual(_received);
+    }
+}
+```
+```
+SCENARIO: Retrieving user details
+  STEP 1/3: GIVEN users "<table>"...
+  STEP 1/3: GIVEN users "<table>" (Passed after 12ms)
+    users:
+    +----------------+--+------+--------+
+    |Email           |Id|Name  |Surname |
+    +----------------+--+------+--------+
+    |jj@foo.com      |1 |Joe   |Andersen|
+    |henry123@foo.com|2 |Henry |Hansen  |
+    |ma31@bar.com    |3 |Marry |Davis   |
+    |monsmi22@bar.com|4 |Monica|Larsen  |
+    +----------------+--+------+--------+
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen"...
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen" (Passed after 51ms)
+  STEP 3/3: THEN I should receive users "<table>"...
+  STEP 3/3: THEN I should receive users "<table>" (Failed after 27ms)
+    users:
+    +-+-----------------------+--------+-------------+-------------+
+    |#|Email                  |Id      |Name         |Surname      |
+    +-+-----------------------+--------+-------------+-------------+
+    |!|jj@foo.com             |1       |Joe/Josh     |Andersen     |
+    |=|henry123@foo.com       |2       |Henry        |Hansen       |
+    |+|monsmi22@bar.com/<none>|4/<none>|Monica/<none>|Larsen/<none>|
+    +-+-----------------------+--------+-------------+-------------+
+  SCENARIO RESULT: Failed after 237ms
+    Step 3: System.InvalidOperationException : Parameter 'users' verification failed: [0].Name: expected: equals 'Josh', but got: 'Joe'
+    		[2].Email: unexpected value
+    		[2].Id: unexpected value
+    		[2].Name: unexpected value
+    		[2].Surname: unexpected value
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.VerifyParameters()
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.<InvokeStepMethodAsync>d__29.MoveNext()
+```
+[[images/advanced-steps-parameters-verifiabledatatable.png]]
+
 ### TableValidator
 TBD
 ### Configuring table columns
