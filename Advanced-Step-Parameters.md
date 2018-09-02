@@ -1,5 +1,5 @@
 * [Inline Verifiable Parameters](#inline-verifiable-parameters)
-  * [Verifiable class characteristics](#verifiable-class-characteristic)
+  * [Verifiable class characteristics](#verifiable-class-characteristics)
   * [Verifiable class usage example](#verifiable-class-usage-example)
   * [Verifiable class and Expect.To expressions](#verifiable-class-and-expectto-expressions)
 * [InputTable](#inputtable)
@@ -19,7 +19,7 @@ The `Verifiable<T>` class represents a verifiable expectation of type `T` that h
 
 **Instantiation**
 
-The class bases on [Expectation expressions](Expectation-Expressions) and it can be instantiated in following ways:
+The class bases on [expectation expressions](Expectation-Expressions) and it can be instantiated in following ways:
 * from `T` value by using implicit operator, e.g. `Verifiable<int> verifiable = 5;`, which is an equivalent of `Verifiable<int> verifiable = new Verifiable<int>(Expect.To.Equal(5));`,
 * from `Expectation<T>` by using implicit operator, e.g. `Verifiable<int> lessThan5 = Expect.To.BeLessThan(5);`,
 * from `IExpectation<T>` by using `ToVerifiable()` method, e.g. `var lessThan5 = Expect.To.BeLessThan(5).ToVerifiable()`,
@@ -128,7 +128,7 @@ The above example based on fact that the `Verifiable<T>` class has an implicit o
 
 Such assignment will make a verifiable instance expecting actual value to be equal `5`.
 
-While it is handy for most of the cases, the LightBDD 2.4.0 got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (from `LightBDD.Framework.Expectations` namespace).
+While it is handy for most of the cases, the LightBDD 2.4.0 got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (described on [expectation expressions](Expectation-Expressions) wiki page).
 
 Let's see following example:
 
