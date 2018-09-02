@@ -7,8 +7,6 @@
 * Step parameters
   * [[Formatting Parameterized Steps]]
   * [[Advanced Step Parameters]]
-    * [Verifiable Parameters](#Advanced-Step-Parameters#inline-verifiable-parameters)
-    * [Tabular Parameters](#Advanced-Step-Parameters#tabular-parameters)
 * [[Test Progress Notification]]
 * [[Generating Reports]]
 * [[Execution Time Measurement]]
