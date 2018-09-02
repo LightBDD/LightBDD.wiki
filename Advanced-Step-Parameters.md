@@ -641,4 +641,4 @@ The builders offers 3 kinds of methods to use:
 Please note here that it is possible to mix `WithInferredColumns()` with `WithColumn()` and `WithKey()`, where columns created explicitly will take precedence over inferred ones (i.e. they will override them).
 
 
-_Continue reading: [Expectation Expressions](Expectation-Expressions)_
+_Continue reading: [Test Progress Notification](Test-Progress-Notification)_
