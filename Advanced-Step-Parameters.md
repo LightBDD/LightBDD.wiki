@@ -255,7 +255,7 @@ The `VerifiableDataTable<TRow>` offers a set of `SetActual()` methods to specify
 * `void SetActual(IEnumerable<TRow> actualRows)` - it sets the `actualRows` and matches them against the expected rows using matching logic described below;
 * `Task SetActualAsync(Func<Task<IEnumerable<TRow>>> actualRowsProvider)` - it evaluates `actualRowsProvider` asynchronously to obtain the actual rows then matches them against the expected rows using matching logic described below;
 * `void SetActual(Func<TRow, TRow> actualRowLookup)` - it iterates over every expected row and calls `actualRowLookup` function to identify actual row value; This method is useful in scenarios where actual collection is not known, but can be calculated for the expected equivalent;
-* `Task SetActualAsync(Func<TRow, Task<TRow>> actualRowLookup)` - this method works exactly the same way as previous one, except fact that `actualRowLookup` is evaluated asynchronously, where evaluation calls are awaited concurrently with `Task.WhenAll()`,
+* `Task SetActualAsync(Func<TRow, Task<TRow>> actualRowLookup)` - this method works exactly the same way as previous one, except fact that `actualRowLookup` is evaluated asynchronously, where evaluation calls are awaited concurrently with `Task.WhenAll()` (which is suitable for longer lookup calls),
 
 Any exceptions occurring during row or column evaluations are captured and are included in the outcome, but won't cause `SetActual()` method to throw.  
 Similarly to `InputTable<TRow>` it is possible to call `SetActual*()` method only once, where any other call will fail with `InvalidOperationException`.
