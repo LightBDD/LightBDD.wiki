@@ -346,4 +346,4 @@ SCENARIO: My scenario
   SCENARIO RESULT: Passed after 54ms
 ```
 
-_Continue reading: [Test Progress Notification](Test-Progress-Notification)_
+_Continue reading: [Advanced Step Parameters](Advanced-Step-Parameters)_
