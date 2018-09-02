@@ -6,6 +6,7 @@
   * [InputTable](#inputtable)
   * [VerifiableDataTable](#verifiabledatatable)
   * [TableValidator](#tablevalidator)
+  * [Configuring table columns](#configuring-table-columns)
 
 ## Inline Verifiable Parameters
 
@@ -158,15 +159,23 @@ SCENARIO: Retrieving user details
 
 LightBDD 2.4.0 has introduced tabular parameters support, offering ways of passing as well as verifying more complex, tabular data.
 
-### Constructing tabular
-
 ### InputTable
 
 The `InputTable<TRow>` allows to pass a tabular collection of `TRow` rows to a step method, where the table content will be included in progress notification and in the reports.
 
 As the `InputTable<TRow>` implements `IReadOnlyList<TRow>` interface, it can be used as a normal list to work with its items.
 
-Example usage:
+**Instantiation**
+
+The `InputTable<TRow>` can be instantiated in following way:
+* with `Table.For()` method accepting array of `TRow` items e.g. `Table.For(new User(1, "Bob"), new User(2, "Jenny"), new User(3, "John"))` and optionally allowing to configure displayed columns,
+* with `ToTable()` extension method executed on any `IEnumerable<T>`, e.g. `list.Where(x => x.Name != "Bob").ToTable()` and optionally allowing to configure displayed columns,
+* with `ToTable()` extension method executed on `IReadOnlyDictionary<TKey, TValue>`, e.g. `dictionary.ToTable()`, where created table will include `Key` column as well as columns inferred from `TValue` type.
+
+To learn about supported `TRow` types, inferring and configuring columns, please read [Configuring table columns](#configuring-table-columns) section.
+
+**Example usage**
+
 ```c#
 class User
 {
@@ -229,5 +238,6 @@ SCENARIO: Retrieving user details
 TBD
 ### TableValidator
 TBD
+### Configuring table columns
 
 _Continue reading: [Expectation Expressions](Expectation-Expressions)_
