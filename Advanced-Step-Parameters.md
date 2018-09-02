@@ -25,7 +25,8 @@ Runner.RunScenario(
 
 Before LightBDD 2.4.0, the then step had to be implemented as follows:
 ```c#
-private void Then_I_should_receive_user_with_id_name_surname_and_email(int id, string name, string surname, string email)
+private void Then_I_should_receive_user_with_id_name_surname_and_email(
+    int id, string name, string surname, string email)
 {
     Assert.Equal(id, _receivedUser.Id);
     Assert.Equal(name, _receivedUser.Name);
@@ -87,6 +88,7 @@ SCENARIO: Retrieving user details
     	at LightBDD.Core.Execution.Implementation.RunnableStep.<InvokeStepMethodAsync>d__29.MoveNext()
 ```
 [[images/advanced-steps-parameters-verifiable1.png]]
+_Please note here that even though the name and surname verification failed, the email has been successfully verified and this fact was reported._
 
 ### Verifiable class and Expect.To expressions
 
