@@ -2,9 +2,10 @@
   * [Verifiable class characteristics](#verifiable-class-characteristics)
   * [Verifiable class usage example](#verifiable-class-usage-example)
   * [Verifiable class and Expect.To expressions](#verifiable-class-and-expectto-expressions)
-* [InputTable](#inputtable)
-* [VerifiableDataTable](#verifiabledatatable)
-* [TableValidator](#tablevalidator)
+* [Tabular parameters](#tabular-parameters)
+  * [InputTable](#inputtable)
+  * [VerifiableDataTable](#verifiabledatatable)
+  * [TableValidator](#tablevalidator)
 
 ## Inline Verifiable Parameters
 
@@ -153,11 +154,80 @@ SCENARIO: Retrieving user details
   SCENARIO RESULT: Passed after 151ms
 ```
 
-## InputTable
+## Tabular parameters
+
+LightBDD 2.4.0 has introduced tabular parameters support, offering ways of passing as well as verifying more complex, tabular data.
+
+### Constructing tabular
+
+### InputTable
+
+The `InputTable<TRow>` allows to pass a tabular collection of `TRow` rows to a step method, where the table content will be included in progress notification and in the reports.
+
+As the `InputTable<TRow>` implements `IReadOnlyList<TRow>` interface, it can be used as a normal list to work with its items.
+
+Example usage:
+```c#
+class User
+{
+    public User(int id, string name, string surname, string email)
+    {
+        Id = id;
+        Name = name;
+        Surname = surname;
+        Email = email;
+    }
+    public int Id { get; }
+    public string Name { get; }
+    public string Surname { get; }
+    public string Email { get; }
+}
+
+/* ... */
+
+[Scenario]
+public void Retrieving_user_details()
+{
+    Runner.RunScenario(
+
+        _ => Given_users(Table.For(
+            new User(1, "Joe", "Andersen", "jj@foo.com"),
+            new User(2, "Henry", "Hansen", "henry123@foo.com"),
+            new User(3, "Marry", "Davis", "ma31@bar.com"),
+            new User(4, "Monica", "Larsen", "monsmi22@bar.com"))),
+
+        /* ... */);
+}
+
+// Implementation
+private InputTable<User> _users;
+
+private void Given_users(InputTable<User> users)
+{
+    _users = users;
+}
+```
+
+```
+SCENARIO: Retrieving user details
+  STEP 1/3: GIVEN users "<table>"...
+  STEP 1/3: GIVEN users "<table>" (Passed after 14ms)
+    users:
+    +----------------+--+------+--------+
+    |Email           |Id|Name  |Surname |
+    +----------------+--+------+--------+
+    |jj@foo.com      |1 |Joe   |Andersen|
+    |henry123@foo.com|2 |Henry |Hansen  |
+    |ma31@bar.com    |3 |Marry |Davis   |
+    |monsmi22@bar.com|4 |Monica|Larsen  |
+    +----------------+--+------+--------+
+  STEP 2/3: WHEN ...
+```
+[[images/advanced-steps-parameters-inputtable.png]]
+
+### VerifiableDataTable
 TBD
-## VerifiableDataTable
-TBD
-## TableValidator
+### TableValidator
 TBD
 
 _Continue reading: [Expectation Expressions](Expectation-Expressions)_
