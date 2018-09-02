@@ -1,6 +1,7 @@
 * [Inline Verifiable Parameters](#inline-verifiable-parameters)
-    * [Verifiable class usage example](#verifiable-class-usage-example)
-    * [Verifiable class and Expect.To expressions](#verifiable-class-and-expectto-expressions)
+  * [Verifiable class characteristics](#verifiable-class-characteristic)
+  * [Verifiable class usage example](#verifiable-class-usage-example)
+  * [Verifiable class and Expect.To expressions](#verifiable-class-and-expectto-expressions)
 * [InputTable](#inputtable)
 * [VerifiableDataTable](#verifiabledatatable)
 * [TableValidator](#tablevalidator)
@@ -11,6 +12,37 @@ LightBDD 2.4.0 introduced `Verifiable<T>` (`LightBDD.Framework.Parameters` names
 * perform verification of all step parameters before failing the step,
 * report parameter validation failure in the step name, rather than in the summary block,
 * highlight verification success/failure in HTML reports in different colors. 
+
+### Verifiable class characteristics
+
+The `Verifiable<T>` class represents a verifiable expectation of type `T` that has to be fulfilled by actual value passed to the instance within the step method body.
+
+**Instantiation**
+
+The class bases on [Expectation expressions](Expectation-Expressions) and it can be instantiated in following ways:
+* from `T` value by using implicit operator, e.g. `Verifiable<int> verifiable = 5;`, which is an equivalent of `Verifiable<int> verifiable = new Verifiable<int>(Expect.To.Equal(5));`,
+* from `Expectation<T>` by using implicit operator, e.g. `Verifiable<int> lessThan5 = Expect.To.BeLessThan(5);`,
+* from `IExpectation<T>` by using `ToVerifiable()` method, e.g. `var lessThan5 = Expect.To.BeLessThan(5).ToVerifiable()`,
+* via constructor from `IExpectation<T>`, e.g. `var notEmpty = new Verifiable<string>(Expect.To.Not.BeEmpty())`.
+
+The `Expectation` property allows to retrieve the expectation of the verifiable instance.
+
+**Setting actual value**
+
+The instance of `Verifiable<T>` offers a following set of methods allowing to set the actual value that should fulfil the expectations:
+* `Verifiable<T> SetActual(T value)` - just sets the `value` as actual one,
+* `Verifiable<T> SetActual(Func<T> valueFn)` - evaluates the `valueFn` and sets the actual value, but also captures the exception if `valueFn` throws any, where the method itself will return without re-throw,
+* `Task<Verifiable<T>> SetActualAsync(Func<Task<T>> valueFn)` - asynchronously evaluates the `valueFn` and sets the actual value; like method above, it also captures exceptions thrown by `valueFn`.
+
+When any of `SetActual*` method is called, the actual value is verified against the expectation and the `Status` property is updated to reflect the outcome.  
+None of the above methods throws exceptions, no matter of validation outcome, except the situation when they are called more than once, as `Verifiable<T>` actual value can only be set **once**. Any attempt to set it multiple times will fail with `InvalidOperationException` being thrown.
+
+**Retrieving actual value**
+
+The `Verifiable<T>` allows to retrieve the actual value by calling `GetActual()` method, where:
+* actual value will be returned if one has been set,
+* `InvalidOperationException` will be thrown if no actual value has been set yet (i.e. when `Status == ParameterVerificationStatus.NotProvided`),
+* original exception of `valueFn` will be re-thrown if one occurred within `SetActual*` method.
 
 ### Verifiable class usage example
 Let's consider following scenario:
