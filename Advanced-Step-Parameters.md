@@ -541,7 +541,7 @@ public void Retrieving_user_details()
 }
 
 private void Given_dynamic_expando(InputTable<dynamic> expando) { /* ... */ }
-private void Given_dictionary(InputTable<KeyValuePair<string, User>> fromDictionary) { /* ... */ }
+private void Given_dictionary(InputTable<KeyValuePair<string, User>> dictionary) { /* ... */ }
 private void Given_some_objects(InputTable<object> objects) { /* ... */ }
 private void Given_arrays(InputTable<int[]> arrays) { /* ... */ }
 private void Given_primitives(InputTable<int> primitives) { /* ... */ }
@@ -607,8 +607,8 @@ SCENARIO: Retrieving user details
     |3  |4  |5     |6     |
     |7  |8  |<none>|<none>|
     +---+---+------+------+
-  STEP 6/7: AND dictionary [fromDictionary: "<table>"]...
-  STEP 6/7: AND dictionary [fromDictionary: "<table>"] (Passed after <1ms)
+  STEP 6/7: AND dictionary "<table>"...
+  STEP 6/7: AND dictionary "<table>" (Passed after <1ms)
     fromDictionary:
     +----+-----------------+--+-----+--------+
     |Key |Email            |Id|Name |Surname |
