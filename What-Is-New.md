@@ -174,8 +174,6 @@ With change [#123](https://github.com/LightBDD/LightBDD/issues/123) the experien
 
 Hello, I am happy to announce the LightBDD 2.4.0 that introduces few new concepts described below.
 
-As this is bigger release, the documentation will get updated with a small delay over the next few days. In the meantime, feel free to browse the highlights presented below.
-
 #### 1. Added in-line verifiable parameters
 
 With change [#38](https://github.com/LightBDD/LightBDD/issues/38) it is possible to use in-line verifiable parameters allowing to:
@@ -269,6 +267,8 @@ SCENARIO: Retrieving user details
   STEP 3/3: THEN I should receive user with id "124" name "Joe" surname "JOHNSON" and email "JJ@GMAIL.COM" (Passed after 6ms)
   SCENARIO RESULT: Passed after 99ms
 ```
+
+More details can be found on [Advanced Step Parameters](Advanced-Step-Parameters#inline-verifiable-parameters) wiki page.
 
 #### 2. Added tabular parameters
 
@@ -451,6 +451,8 @@ As mentioned above, the columns can be automatically detected, where following r
 * finally, if none of above is true, the rows type will be scanned for fields and properties which will be used as columns.
 
 Finally, the tables themselves support async provisioning of the actual values and `VerifiableDataTable<T>` offers the `SetActual*()` overloads with lookup function, allowing to find the actual row for given expected row.
+
+More details can be found on [Advanced Step Parameters](Advanced-Step-Parameters#tabular-parameters) wiki page.
 
 #### 3. Added DI container support
 
