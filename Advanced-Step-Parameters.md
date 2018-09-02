@@ -7,6 +7,8 @@
   * [VerifiableDataTable](#verifiabledatatable)
   * [TableValidator](#tablevalidator)
   * [Building tables](#building-tables)
+    * [Inferring table columns](#inferring-table-columns)
+    * [Customizing table columns](#customizing-table-columns)
 
 ## Inline Verifiable Parameters
 
@@ -482,5 +484,161 @@ SCENARIO: Retrieving user details
 [[images/advanced-steps-parameters-tablevalidator.png]]
 
 ### Building tables
+#### Inferring table columns
+
+All of the tabular parameter types are generics of `TRow`, where `TRow` itself may be a class, struct, flat collection or dictionary.
+  
+When tables are being created with methods like `Table.For()` / `Table.ExpectData()` / `enumerable.ToTable()` / `enumerable.ToVerifiableDataTable()`, and no further customziation is used, the columns of the table are automatically inferred by LightBDD, where a following rules are used:
+* if row is simple type (primitive, string, object), one column `Item` is inferred and value will be the row object itself,
+* if row type implements `IDictionary<string,object>` (which includes `ExpandoObject` type), the dictionary keys will be used as columns and dictionary values as column values,
+* if row type itself is a collection implementing `IList`, the longest collection will be used to generate columns with names like `[N]`; Also the `Length` column will be added to reflect the collection size in that row (if used for `VerifiableDataTable<TRow>`),
+* finally, if none of above is true, the rows type will be scanned for fields and properties which will be used as columns.
+
+In addition to those rules, if `TRow` is `object`, LightBDD will check if all rows are of the same type and use that type in column detection.
+
+Example:
+
+_Please note that example uses only `InputTable<TRow>` but the same detection mechanism works for `VerifiableDataTable<TRow>`._
+
+```c#
+[Scenario]
+public void Retrieving_user_details()
+{
+    var userDictionary = new Dictionary<string, User>
+    {
+        {"keyA",new User(0, "Joe", "Andersen", "jj@foo.com")},
+        {"keyB",new User(2, "Henry", "Hansen", "henry123@foo2.com")}
+    };
+
+    var json = @"[
+{""Name"":""Joe"",""Surname"":""Smith"",""ContactType"":""email"",""Email"":""joe.smith@mymail.com""},
+{""Name"":""Adam"",""Surname"":""Kowalski"",""ContactType"":""phone"",""Phone"":""00441122233444""},
+{""Name"":""Mary"",""Surname"":""Adams"",""ContactType"":""postal"",""Mail"":""XX1 1XX, Hight Street 55""}
+]";
+    IEnumerable<dynamic> jsonAsExpando = JsonConvert.DeserializeObject<ExpandoObject[]>(json);
+    Runner.RunScenario(
+
+        _ => Given_poco(Table.For(
+            new User(0, "Joe", "Andersen", "jj@foo.com"),
+            new User(2, "Henry", "Hansen", "henry123@foo2.com"),
+            new User(3, "Marry", "Davis", "ma31@bar.com"))),
+
+        _ => Given_primitives(Enumerable.Range(0, 10).ToTable()),
+
+        // various type objects
+        _ => Given_some_objects(Table.For<object>(0, "abc", 3.14, null)),
+
+        // object array but of the same types
+        _ => Given_some_objects(Table.For<object>(
+            new User(0, "Joe", "Andersen", "jj@foo.com"),
+            new User(2, "Henry", "Hansen", "henry123@foo2.com"))),
+
+        _ => Given_arrays(Table.For(new[] { 0, 1, 2 }, new[] { 3, 4, 5, 6 }, new[] { 7, 8 })),
+
+        _ => Given_dictionary(userDictionary.ToTable()),
+
+        _ => Given_dynamic_expando(jsonAsExpando.ToTable()));
+}
+
+private void Given_dynamic_expando(InputTable<dynamic> expando) { /* ... */ }
+private void Given_dictionary(InputTable<KeyValuePair<string, User>> fromDictionary) { /* ... */ }
+private void Given_some_objects(InputTable<object> objects) { /* ... */ }
+private void Given_arrays(InputTable<int[]> arrays) { /* ... */ }
+private void Given_primitives(InputTable<int> primitives) { /* ... */ }
+private void Given_poco(InputTable<User> poco) { /* ... */ }
+}
+```
+```
+SCENARIO: Retrieving user details
+  STEP 1/7: GIVEN poco "<table>"...
+  STEP 1/7: GIVEN poco "<table>" (Passed after 14ms)
+    poco:
+    +-----------------+--+-----+--------+
+    |Email            |Id|Name |Surname |
+    +-----------------+--+-----+--------+
+    |jj@foo.com       |0 |Joe  |Andersen|
+    |henry123@foo2.com|2 |Henry|Hansen  |
+    |ma31@bar.com     |3 |Marry|Davis   |
+    +-----------------+--+-----+--------+
+  STEP 2/7: AND primitives "<table>"...
+  STEP 2/7: AND primitives "<table>" (Passed after <1ms)
+    primitives:
+    +----+
+    |Item|
+    +----+
+    |0   |
+    |1   |
+    |2   |
+    |3   |
+    |4   |
+    |5   |
+    |6   |
+    |7   |
+    |8   |
+    |9   |
+    +----+
+  STEP 3/7: AND some objects "<table>"...
+  STEP 3/7: AND some objects "<table>" (Passed after <1ms)
+    objects:
+    +------+
+    |Item  |
+    +------+
+    |0     |
+    |abc   |
+    |3.14  |
+    |<null>|
+    +------+
+  STEP 4/7: AND some objects "<table>"...
+  STEP 4/7: AND some objects "<table>" (Passed after <1ms)
+    objects:
+    +-----------------+--+-----+--------+
+    |Email            |Id|Name |Surname |
+    +-----------------+--+-----+--------+
+    |jj@foo.com       |0 |Joe  |Andersen|
+    |henry123@foo2.com|2 |Henry|Hansen  |
+    +-----------------+--+-----+--------+
+  STEP 5/7: AND arrays "<table>"...
+  STEP 5/7: AND arrays "<table>" (Passed after <1ms)
+    arrays:
+    +---+---+------+------+
+    |[0]|[1]|[2]   |[3]   |
+    +---+---+------+------+
+    |0  |1  |2     |<none>|
+    |3  |4  |5     |6     |
+    |7  |8  |<none>|<none>|
+    +---+---+------+------+
+  STEP 6/7: AND dictionary [fromDictionary: "<table>"]...
+  STEP 6/7: AND dictionary [fromDictionary: "<table>"] (Passed after <1ms)
+    fromDictionary:
+    +----+-----------------+--+-----+--------+
+    |Key |Email            |Id|Name |Surname |
+    +----+-----------------+--+-----+--------+
+    |keyA|jj@foo.com       |0 |Joe  |Andersen|
+    |keyB|henry123@foo2.com|2 |Henry|Hansen  |
+    +----+-----------------+--+-----+--------+
+  STEP 7/7: AND dynamic expando "<table>"...
+  STEP 7/7: AND dynamic expando "<table>" (Passed after <1ms)
+    expando:
+    +-----------+--------------------+------------------------+----+--------------+--------+
+    |ContactType|Email               |Mail                    |Name|Phone         |Surname |
+    +-----------+--------------------+------------------------+----+--------------+--------+
+    |email      |joe.smith@mymail.com|<none>                  |Joe |<none>        |Smith   |
+    |phone      |<none>              |<none>                  |Adam|00441122233444|Kowalski|
+    |postal     |<none>              |XX1 1XX, Hight Street 55|Mary|<none>        |Adams   |
+    +-----------+--------------------+------------------------+----+--------------+--------+
+  SCENARIO RESULT: Passed after 180ms
+```
+
+#### Customizing table columns
+
+If default column detection does not fulfill the needs, it is possible to customize them with using the creation methods accepting `Action<IInputTableBuilder<T>> definitionBuilder`, `Action<IVerifiableDataTableBuilder<TRow>> definitionBuilder` or `Action<ITableValidatorBuilder<TRow>> definitionBuilder` depending on the type of table is being built.
+
+The builders offers 3 kinds of methods to use:
+* `WithInferredColumns()` (available in `InputTable<>` and `VerifiableDataTable<>`) that will try to infer the columns automatically,
+* `WithColumn()` (available in all builders) that will allow to name column, specify expression extracting it's value (where pure calculated columns are also possible) and specify the expectation expression,
+* `WithKey()` (available only for `VerifiableDataTable<>`) that has the same functionality like `WithColumn()` but also marks the column as a key.
+
+Please note here that it is possible to mix `WithInferredColumns()` with `WithColumn()` and `WithKey()`, where columns created explicitly will take precedence over inferred ones (i.e. they will override them).
+
 
 _Continue reading: [Expectation Expressions](Expectation-Expressions)_
