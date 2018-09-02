@@ -255,7 +255,7 @@ The `VerifiableDataTable<TRow>` offers a set of `SetActual()` methods to specify
 * `void SetActual(IEnumerable<TRow> actualRows)` - it sets the `actualRows` and matches them against the expected rows using matching logic described below;
 * `Task SetActualAsync(Func<Task<IEnumerable<TRow>>> actualRowsProvider)` - it evaluates `actualRowsProvider` asynchronously to obtain the actual rows then matches them against the expected rows using matching logic described below;
 * `void SetActual(Func<TRow, TRow> actualRowLookup)` - it iterates over every expected row and calls `actualRowLookup` function to identify actual row value; This method is useful in scenarios where actual collection is not known, but can be calculated for the expected equivalent;
-* `Task SetActualAsync(Func<TRow, Task<TRow>> actualRowLookup)` - this method works exactly the same way as previous one, except fact that `actualRowLookup` is evaluated asynchronously, where evaluation calls are awaited concurrently with `Task.WhenAll()` (which is suitable for longer lookup calls),
+* `Task SetActualAsync(Func<TRow, Task<TRow>> actualRowLookup)` - this method works exactly the same way as previous one, except fact that `actualRowLookup` is evaluated asynchronously, where evaluation calls are awaited concurrently with `Task.WhenAll()` (which is suitable for longer lookup calls).
 
 Any exceptions occurring during row or column evaluations are captured and are included in the outcome, but won't cause `SetActual()` method to throw.  
 Similarly to `InputTable<TRow>` it is possible to call `SetActual*()` method only once, where any other call will fail with `InvalidOperationException`.
@@ -303,7 +303,7 @@ Table.ExpectData(
     new User(2, "Henry", "Hansen", "henry123@foo.com"))
 ```
 
-**Example**
+**Example usage**
 
 ```c#
 public class User_management : FeatureFixture
@@ -383,7 +383,104 @@ SCENARIO: Retrieving user details
 [[images/advanced-steps-parameters-verifiabledatatable.png]]
 
 ### TableValidator
-TBD
+
+The `TableValidator<TRow>` type allows to specify general expectations for all actual rows without knowing their number - unlike `VerifiableDataTable<TRow>`, this type does not accept expected collection.
+
+**Initialization**
+
+The `TableValidator<TRow>` is instantiated with `Table.Validate<TRow>()` method accepting the `Action<ITableValidatorBuilder<TRow>> definitionBuilder` parameter that is used to configure expectations for every column:
+```c#
+Table.Validate<User>(builder => builder
+    .WithColumn(x => x.Id, Expect.To.BeGreaterThan(0))
+    .WithColumn(x => x.Name, Expect.To.Not.BeEmpty())
+    .WithColumn(x => x.Surname, Expect.To.BeLikeIgnoreCase("*sen"))
+    .WithColumn(x => x.Email, Expect.To.MatchIgnoreCase("[\\w]+@([a-z]+)(\\.[a-z]+)+"))))
+```
+
+**Setting actual value**
+
+The `TableValidator<TRow>` offers a set of `SetActual()` methods to specify actual value:
+* `void SetActual(IEnumerable<TRow> actualRows)` - it sets the provided `actualRows`,
+* `Task SetActualAsync(Func<Task<IEnumerable<TRow>>> actualRowsProvider)` - it evaluates `actualRowsProvider` asynchronously to obtain the actual rows then sets them.
+
+**Example usage**
+
+```c#
+public class User_management : FeatureFixture
+{
+    [Scenario]
+    public void Retrieving_user_details()
+    {
+        Runner.RunScenario(
+
+            _ => Given_users(Table.For(
+                new User(0, "Joe", "Andersen", "jj@foo.com"),
+                new User(2, "Henry", "Hansen", "henry123@foo2.com"),
+                new User(3, "Marry", "Davis", "ma31@bar.com"),
+                new User(4, "Monica", "Larsen", "monsmi22@bar.com"))),
+
+            _ => When_I_search_for_users_by_surname_pattern(".*sen"),
+
+            _ => Then_I_should_receive_users(Table.Validate<User>(builder => builder
+                .WithColumn(x => x.Id, Expect.To.BeGreaterThan(0))
+                .WithColumn(x => x.Name, Expect.To.Not.BeEmpty())
+                .WithColumn(x => x.Surname, Expect.To.BeLikeIgnoreCase("*sen"))
+                .WithColumn(x => x.Email, Expect.To.MatchIgnoreCase("[\\w]+@([a-z]+)(\\.[a-z]+)+")))));
+    }
+
+    // Implementation
+    private InputTable<User> _users;
+    private User[] _received;
+
+    private void When_I_search_for_users_by_surname_pattern(string pattern)
+    {
+        _received = _users.Where(x => Regex.IsMatch(x.Surname, pattern)).ToArray();
+    }
+
+    private void Given_users(InputTable<User> users)
+    {
+        _users = users;
+    }
+
+    void Then_I_should_receive_users(TableValidator<User> users)
+    {
+        users.SetActual(_received);
+    }
+}
+```
+```
+SCENARIO: Retrieving user details
+  STEP 1/3: GIVEN users "<table>"...
+  STEP 1/3: GIVEN users "<table>" (Passed after 15ms)
+    users:
+    +-----------------+--+------+--------+
+    |Email            |Id|Name  |Surname |
+    +-----------------+--+------+--------+
+    |jj@foo.com       |0 |Joe   |Andersen|
+    |henry123@foo2.com|2 |Henry |Hansen  |
+    |ma31@bar.com     |3 |Marry |Davis   |
+    |monsmi22@bar.com |4 |Monica|Larsen  |
+    +-----------------+--+------+--------+
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen"...
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen" (Passed after 41ms)
+  STEP 3/3: THEN I should receive users "<table>"...
+  STEP 3/3: THEN I should receive users "<table>" (Failed after 14ms)
+    users:
+    +-+------------------+------+--------+-----------------------------------------------------------------+
+    |#|Id                |Name  |Surname |Email                                                            |
+    +-+------------------+------+--------+-----------------------------------------------------------------+
+    |!|0/greater than '0'|Joe   |Andersen|jj@foo.com                                                       |
+    |!|2                 |Henry |Hansen  |henry123@foo2.com/matches '[\w]+@([a-z]+)(\.[a-z]+)+' ignore case|
+    |=|4                 |Monica|Larsen  |monsmi22@bar.com                                                 |
+    +-+------------------+------+--------+-----------------------------------------------------------------+
+  SCENARIO RESULT: Failed after 254ms
+    Step 3: System.InvalidOperationException : Parameter 'users' verification failed: [0].Id: expected: greater than '0', but got: '0'
+    		[1].Email: expected: matches '[\w]+@([a-z]+)(\.[a-z]+)+' ignore case, but got: 'henry123@foo2.com'
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.VerifyParameters()
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.<InvokeStepMethodAsync>d__29.MoveNext()
+```
+[[images/advanced-steps-parameters-tablevalidator.png]]
+
 ### Configuring table columns
 
 _Continue reading: [Expectation Expressions](Expectation-Expressions)_
