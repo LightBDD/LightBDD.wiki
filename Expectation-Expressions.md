@@ -1,6 +1,5 @@
 * [Introduction](#introduction)
 * [Expect.To](#expectto)
-* [Expectation vs IExpectation](#expectation-vs-iexpectation)
 * [List of expectations](#list-of-expectations)
   * [Basic expectations](#basic-expectations)
     * [Equal](#equal)
@@ -41,9 +40,38 @@ As LightBDD 2.4.0 has introduced [advanced step parameter types](Advanced-Step-P
 
 ## Expect.To
 
-## Expectation vs IExpectation
+The `Expect` class (from `LightBDD.Framework.Expectations` namespace) should be used to create expectations, like:
+```c#
+Expectation<string> expectation1 = Expect.To.Equal("text");
+Expectation<string> expectation2 = Expect.To.BeLikeIgnoreCase("file*.txt");
+Expectation<double> expectation3 = Expect.To.BeBetween(3.0, 4.0).And(x => x.Not.Equal(3.5));
+```
+
+The `Expectation<T>` instance is immutable (can be reused or cached) and offers following methods:
+* `ExpectationResult Verify(T value, IValueFormattingService formattingService)` - function allowing to verify given `value` returning the result specifying if expectation has been met and message if it did not. The `formattingService` is used to format the verification message. Example:
+  ```c#
+  var result = expectation1.Verify("TEXT", ValueFormattingServices.Current);
+  // result.IsValid: false
+  // result.Message: expected: equals 'text', but got: 'TEXT'
+  ```
+  ```c#
+  var result = expectation3.Verify(8, ValueFormattingServices.Current);
+  // result.IsValid: false
+  // result.Message: expected: (between '3' and '4' and not equals '3.5'), but got: '8'
+  //     expected: between '3' and '4', but got: '8'
+  ```
+  _... this example shows that failing parts of expression are decomposed to help pinning down the reason._
+* `string Format(IValueFormattingService formattingService)` to format the expression itself:
+  ```c#
+  var text = expectation2.Format(ValueFormattingServices.Current);
+  // like 'file*.txt' ignore case
+  ```
+* `string ToString()` to format expression using default `ValueFormattingServices.Current` instance.
 
 ## List of expectations
+
+... To be continued ...
+
 ### Basic expectations
 #### Equal
 #### BeIn
