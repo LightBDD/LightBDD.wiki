@@ -70,11 +70,38 @@ The `Expectation<T>` instance is immutable (can be reused or cached) and offers 
 
 ## List of expectations
 
-... To be continued ...
+Below, a list of supported expectation expressions is presented.
 
 ### Basic expectations
 #### Equal
+
+Signature:
+```c#
+Expectation<T> Equal<T>(T expected)
+```
+
+Expects values to equal specified expected value, where `object.Equals(x, y)` is used to verify it.
+
+Usages: 
+```c#
+Expect.To.Equal("John");
+Expect.To.Equal(3.14);
+```
+
 #### BeIn
+
+Signature:
+```c#
+Expectation<T> BeIn<T>(params T[] expectedCollection)
+```
+
+Expects values to equal one of values in specified collection, where `expectedCollection.Contains(value)` is used to verify it.
+
+Usages: 
+```c#
+Expect.To.BeIn("banana", "orange", "pear");
+```
+
 #### BeNull
 ### Logical expectations
 #### Not
