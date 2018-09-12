@@ -1,6 +1,6 @@
 ### Releases
 * [LightBDD 2.4.3](#lightbdd-243)
-  * [1. NULL value not assignable to Nullable<bool> parameter](#1-null-value-not-assignable-to-nullablebool-parameter)
+  * [1. NULL value not assignable to Nullable parameter](#1-null-value-not-assignable-to-nullable-parameter)
 * [LightBDD 2.4.2](#lightbdd-242)
   * [1. Integration with SourceLink](#1-integration-with-sourcelink)
   * [2. Added State type to guard shared state from NullReferenceException](#2-added-state-type-to-guard-shared-state-from-nullreferenceexception)
@@ -51,7 +51,7 @@
 
 ### LightBDD 2.4.3
 
-#### 1. NULL value not assignable to Nullable<bool> parameter
+#### 1. NULL value not assignable to Nullable parameter
 
 With change [#145](https://github.com/LightBDD/LightBDD/issues/145) an edge case has been fixed where LightBDD was not honoring parameterized scenarios with `null` values being assigned to `Nullable<>` parameters.
 
