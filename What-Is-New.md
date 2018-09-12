@@ -81,7 +81,7 @@ System.InvalidOperationException : Provided argument <null> is not assignable to
    at Example.LightBDD.NUnit3.Features.My_feature.Some_scenario(Nullable`1 parameter)
 ```
 
-After the fix, such scenario executed properly:
+With the fix, such scenarios can be executed properly:
 ```
 SCENARIO: Some scenario [parameter: "<null>"]
   STEP 1/3: GIVEN xxx...
