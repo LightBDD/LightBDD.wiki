@@ -1,4 +1,6 @@
 ### Releases
+* [LightBDD 2.4.3](#lightbdd-243)
+  * [1. NULL value not assignable to Nullable<bool> parameter](#1-null-value-not-assignable-to-nullablebool-parameter)
 * [LightBDD 2.4.2](#lightbdd-242)
   * [1. Integration with SourceLink](#1-integration-with-sourcelink)
   * [2. Added State type to guard shared state from NullReferenceException](#2-added-state-type-to-guard-shared-state-from-nullreferenceexception)
@@ -46,6 +48,50 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.4.3
+
+#### 1. NULL value not assignable to Nullable<bool> parameter
+
+With change [#145](https://github.com/LightBDD/LightBDD/issues/145) an edge case has been fixed where LightBDD was not honoring parameterized scenarios with `null` values being assigned to `Nullable<>` parameters.
+
+Let's consider a following scenario:
+```c#
+[Scenario]
+[TestCase(1)]
+[TestCase(null)]
+public void Some_scenario(int? parameter)
+{
+    Runner.RunScenario(
+        _ => Given_xxx(),
+        _ => When_yyy(),
+        _ => Then_zzz());
+}
+```
+
+Before the fix, running this scenario were passing for `TestCase(1)` but failing for `TestCase(null)` with following exception:
+```
+System.InvalidOperationException : Provided argument <null> is not assignable to parameter index 0 of method Void Some_scenario(System.Nullable`1[System.Int32])
+   at LightBDD.Core.Extensibility.ScenarioDescriptor.BuildParameters(MethodBase methodInfo, Object[] arguments)
+   at LightBDD.Core.Extensibility.ScenarioDescriptor..ctor(MethodBase methodInfo, Object[] arguments)
+   at LightBDD.NUnit3.Implementation.NUnit3MetadataProvider.CaptureCurrentScenario()
+   at LightBDD.Core.Extensibility.Implementation.ScenarioRunner.WithCapturedScenarioDetails()
+   at LightBDD.Framework.Scenarios.Extended.Implementation.ExtendedScenarioRunnerFactory`1.BuildScenario(Expression`1[] steps)
+   at LightBDD.Framework.Scenarios.Extended.ExtendedScenarioExtensions.RunScenario[TContext](IBddRunner`1 runner, Expression`1[] steps)
+   at Example.LightBDD.NUnit3.Features.My_feature.Some_scenario(Nullable`1 parameter)
+```
+
+After the fix, such scenario executed properly:
+```
+SCENARIO: Some scenario [parameter: "<null>"]
+  STEP 1/3: GIVEN xxx...
+  STEP 1/3: GIVEN xxx (Passed after 11ms)
+  STEP 2/3: WHEN yyy...
+  STEP 2/3: WHEN yyy (Passed after <1ms)
+  STEP 3/3: THEN zzz...
+  STEP 3/3: THEN zzz (Passed after <1ms)
+  SCENARIO RESULT: Passed after 54ms
+```
 
 ### LightBDD 2.4.2
 
