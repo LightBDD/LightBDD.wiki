@@ -103,12 +103,115 @@ Expect.To.BeIn("banana", "orange", "pear");
 ```
 
 #### BeNull
+
+Signature:
+```c#
+Expectation<object> BeNull()
+Expectation<T> BeNull<T>() where T : class
+```
+
+Expects values to be null.
+
+Usages: 
+```c#
+Expect.To.BeNull();
+Expect.To.BeNull<string>();
+```
+
 ### Logical expectations
 #### Not
+
+Signature:
+```c#
+IExpectationComposer Not {get; }
+```
+
+Negates the following expectation.
+
+Usages: 
+```c#
+Expect.To.Not.BeNull();
+Expect.To.Not.Equal(4);
+```
+
+Notes:
+* only the first following expectation is negated. If the expectation is extended with methods such as [And](#and) / [Or](#or), they have to be negated independently, i.e. `Expect.To.Not.BeNull().And(x => x.Not.Equal("abc"))`
+* applying `Not` twice will restore the original expectation, i.e. `Expect.To.Not.Not.BeNull()` is equivalent to `Expect.To.BeNull()`.
+
 #### And
+
+Signature:
+```c#
+Expectation<T> And<T>(this IExpectation<T> expectation, Func<IExpectationComposer, IExpectation<T>> andExpectation)
+```
+
+Extends the specified `expectation` with `andExpectation`, where both have to be fulfilled.
+
+Usages: 
+```c#
+Expect.To.BeBetween(0, 10).And(x => x.Not.Equal(3));
+Expect.To.Not.BeNull<string>().And(x => x.Not.BeEmpty());
+```
+
+Notes:
+* the `Not` modifier negates only the directly following expectation, so have to be applied on left and right expectation separately.
+
 #### Or
+
+Signature:
+```c#
+Expectation<T> Or<T>(this IExpectation<T> expectation, Func<IExpectationComposer, IExpectation<T>> orExpectation)
+```
+
+Extends the specified `expectation` with `orExpectation`, where one or both have to be fulfilled.
+
+Usages: 
+```c#
+Expect.To.BeNull<string>().Or(x => x.BeEmpty());
+Expect.To.BeLessThan(3).Or(x => x.BeGreaterThan(5))
+```
+
+Notes:
+* the `Not` modifier negates only the directly following expectation, so have to be applied on left and right expectation separately.
+
 #### BeAllTrue
+
+Signature:
+```c#
+Expectation<T> BeAllTrue<T>(params Func<IExpectationComposer, IExpectation<T>>[] expectationBuilder)
+```
+
+Expect values to fulfill all the expectations specified by `expectationBuilder` collection.
+
+Usages: 
+```c#
+Expect.To.BeAllTrue(x => x.BeGreaterThan(3), x => x.BeLessThan(8), x => x.Not.Equal(5));
+Expect.To.Not.BeAllTrue(x => x.BeNull(), x => x.BeEmpty<string>());
+```
+
+Notes:
+* the `Not` modifier used before `BeAllTrue()` is applied on all specified expectations,
+* the `Expect.To.BeAllTrue<T>()` with no sub-expectations always returns success.
+
 #### BeAnyTrue
+
+Signature:
+```c#
+Expectation<T> BeAnyTrue<T>(params Func<IExpectationComposer, IExpectation<T>>[] expectationBuilder)
+```
+
+Expect values to fulfill any of the expectations specified by `expectationBuilder` collection.
+
+Usages: 
+```c#
+Expect.To.BeAnyTrue(x => x.BeGreaterThan(8), x => x.BeLessThan(3), x => x.Not.Equal(5));
+Expect.To.Not.BeAnyTrue(x => x.BeLessThan(3), x => x.BeGreaterThan(5));
+```
+
+Notes:
+* the `Not` modifier used before `BeAnyTrue()` is applied on all specified expectations,
+* the `Expect.To.BeAnyTrue<T>()` with no sub-expectations always returns failure (actually it does not due to bug [#148](https://github.com/LightBDD/LightBDD/issues/148)).
+
 ### String expectations
 #### Match
 #### MatchIgnoreCase
