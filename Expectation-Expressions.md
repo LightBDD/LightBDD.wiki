@@ -214,9 +214,79 @@ Notes:
 
 ### String expectations
 #### Match
+
+Signature:
+```c#
+Expectation<string> Match(string pattern)
+```
+
+Expect values to match regular expression specified by parameter `pattern`, using full, case sensitive matching.
+
+Usages: 
+```c#
+Expect.To.Match("fi.e[0-9]+.txt");
+```
+
+Notes:
+* the whole string has to match the specified pattern, i.e. `$"^{pattern}$"` regex is used under the hood.
+
 #### MatchIgnoreCase
+
+Signature:
+```c#
+Expectation<string> MatchIgnoreCase(string pattern)
+```
+
+Expect values to match regular expression specified by parameter `pattern`, using full, case insensitive matching.
+
+Usages: 
+```c#
+Expect.To.MatchIgnoreCase("fi.e[0-9]+.txt");
+```
+
+Notes:
+* the whole string has to match the specified pattern, i.e. `$"^{pattern}$"` regex is used under the hood.
+
 #### BeLike
+
+Signature:
+```c#
+Expectation<string> BeLike(string pattern)
+```
+
+Expect values to match specified `pattern`, using full, case sensitive matching, where `pattern` can contain following wildcards:
+* `?` - any character,
+* `#` - any digit,
+* `*` - 0 or more characters.
+
+Usages: 
+```c#
+Expect.To.BeLike("report###-*.txt");
+```
+
+Notes:
+* the whole string has to match the specified pattern. Use `*` wildcard to match part of the string, i.e. `text*`.
+
 #### BeLikeIgnoreCase
+
+Signature:
+```c#
+Expectation<string> BeLikeIgnoreCase(string pattern)
+```
+
+Expect values to match specified `pattern`, using full, case insensitive matching, where `pattern` can contain following wildcards:
+* `?` - any character,
+* `#` - any digit,
+* `*` - 0 or more characters.
+
+Usages: 
+```c#
+Expect.To.BeLikeIgnoreCase("report###-*.txt");
+```
+
+Notes:
+* the whole string has to match the specified pattern. Use `*` wildcard to match part of the string, i.e. `text*`.
+
 ### Collection expectations
 #### Contain
 #### EqualCollection
