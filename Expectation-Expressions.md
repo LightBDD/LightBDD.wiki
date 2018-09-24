@@ -289,11 +289,106 @@ Notes:
 
 ### Collection expectations
 #### Contain
+
+Signature:
+```c#
+Expectation<IEnumerable<T>> Contain<T>(T value)
+```
+
+Expect collections to contain the `value`, where comparison is done using standard `IEnumerable<T>.Contains()` method.
+
+Usages: 
+```c#
+Expect.To.Contain("banana");
+```
+
 #### EqualCollection
+
+Signature:
+```c#
+Expectation<IEnumerable<T>> EqualCollection<T>(IEnumerable<T> collection)
+Expectation<IEnumerable<T>> EqualCollection<T>(params T[] collection)
+```
+
+Expect collections to equal the specified `collection`, where:
+* both collections have to be of the same size
+* items are compared in the same order, using `object.Equals()` method.
+
+Usages: 
+```c#
+Expect.To.EqualCollection("banana", "apple");
+Expect.To.EqualCollection(Enumerable.Range(0, 20));
+```
+
 #### EquivalentCollection
+
+Signature:
+```c#
+Expectation<IEnumerable<T>> EquivalentCollection<T>(IEnumerable<T> collection)
+Expectation<IEnumerable<T>> EquivalentCollection<T>(params T[] collection)
+```
+
+Expect collections to be equivalent to the specified `collection`, where:
+* both collections have to be of the same size
+* items are compared using `object.Equals()` method, but items does not have to be in the same order.
+
+Usages: 
+```c#
+Expect.To.EquivalentCollection("banana", "apple");
+Expect.To.EquivalentCollection(Enumerable.Range(0, 20));
+```
+
 #### AnyItem
+
+Signature:
+```c#
+Expectation<IEnumerable<T>> AnyItem<T>(Func<IExpectationComposer, IExpectation<T>> expectationBuilder)
+```
+
+Expect collections contain at least one item fulfilling the expectation specified by `expectationBuilder`.
+
+Usages: 
+```c#
+Expect.To.AnyItem(item => item.Contain('a'))
+```
+
+Notes:
+* `Expect.To.AnyItem<T>()` always returns failure due to lack of successfully evaluated sub-expectations.
+
 #### EveryItem
+
+Signature:
+```c#
+Expectation<IEnumerable<T>> EveryItem<T>(Func<IExpectationComposer, IExpectation<T>> expectationBuilder)
+```
+
+Expect collections with all items fulfilling the expectation specified by `expectationBuilder`.
+
+Usages: 
+```c#
+Expect.To.EveryItem(item => item.Contain('a'))
+```
+
+Notes:
+* `Expect.To.EveryItem<T>()` always returns true as there is no negatively evaluated sub-expectations.
+
 #### BeEmpty
+
+Signature:
+```c#
+Expectation<IEnumerable> BeEmpty()
+ Expectation<T> BeEmpty<T>() where T : IEnumerable
+```
+
+Expect collections to be empty.
+
+Usages: 
+```c#
+Expect.To.BeEmpty()
+Expect.To.BeEmpty<string>()
+Expect.To.BeEmpty<char[]>()
+```
+
 ### Comparable type expectations
 #### BeBetween
 #### BeGreaterThan
