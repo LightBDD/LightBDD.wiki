@@ -377,7 +377,7 @@ Notes:
 Signature:
 ```c#
 Expectation<IEnumerable> BeEmpty()
- Expectation<T> BeEmpty<T>() where T : IEnumerable
+Expectation<T> BeEmpty<T>() where T : IEnumerable
 ```
 
 Expect collections to be empty.
@@ -391,13 +391,139 @@ Expect.To.BeEmpty<char[]>()
 
 ### Comparable type expectations
 #### BeBetween
+
+Signature:
+```c#
+Expectation<T> BeBetween<T>(T a, T b) where T : IComparable<T>
+```
+
+Expect values to be between value `a` and `b`, where parameter values are excluded from comparison.  
+The expectation can be specified for any type implementing `IComparable<T>` interface.
+
+Usages: 
+```c#
+Expect.To.BeBetween(2, 5);
+Expect.To.BeBetween(5, 2);
+```
+
+Notes:
+* there is no difference if parameter `a` value is lower or higher than parameter `b` value.
+
 #### BeGreaterThan
+
+Signature:
+```c#
+Expectation<T> BeGreaterThan<T>(T value) where T : IComparable<T>
+```
+
+Expect values to be greater than the specified value.  
+The expectation can be specified for any type implementing `IComparable<T>` interface.
+
+Usages: 
+```c#
+Expect.To.BeGreaterThan(2);
+Expect.To.BeGreaterThan("abc");
+Expect.To.BeGreaterThan(TimeSpan.FromSeconds(2));
+```
+
 #### BeGreaterOrEqual
+
+Signature:
+```c#
+Expectation<T> BeGreaterOrEqual<T>(T value) where T : IComparable<T>
+```
+
+Expect values to be greater than or equal to the specified value.  
+The expectation can be specified for any type implementing `IComparable<T>` interface.
+
+Usages: 
+```c#
+Expect.To.BeGreaterOrEqual(2);
+Expect.To.BeGreaterOrEqual("abc");
+Expect.To.BeGreaterOrEqual(TimeSpan.FromSeconds(2));
+```
+
 #### BeLessThan
+
+Signature:
+```c#
+Expectation<T> BeLessThan<T>(T value) where T : IComparable<T>
+```
+
+Expect values to be less than the specified value.  
+The expectation can be specified for any type implementing `IComparable<T>` interface.
+
+Usages: 
+```c#
+Expect.To.BeLessThan(2);
+Expect.To.BeLessThan("abc");
+Expect.To.BeLessThan(TimeSpan.FromSeconds(2));
+```
+
 #### BeLessOrEqual
+
+Signature:
+```c#
+Expectation<T> BeLessOrEqual<T>(T value) where T : IComparable<T>
+```
+
+Expect values to be less than or equal to the specified value.  
+The expectation can be specified for any type implementing `IComparable<T>` interface.
+
+Usages: 
+```c#
+Expect.To.BeLessOrEqual(2);
+Expect.To.BeLessOrEqual("abc");
+Expect.To.BeLessOrEqual(TimeSpan.FromSeconds(2));
+```
+
 ### Helper operations
 #### CastFrom
+
+Signature:
+```c#
+Expectation<TBase> CastFrom<TDerived, TBase>(this IExpectation<TDerived> expectation, TypeRef<TBase> baseTypeRef)
+  where TDerived : TBase
+```
+
+Creates a base type expectation for given expectation, that internally will cast `TBase` to `TDerived` type during evaluation.
+
+Usages: 
+```c#
+IExpectation<object> expectation = Expect.To.MatchRegex("[0-9]+").CastFrom(Expect.Type<object>());
+```
+
+Notes:
+* the `CastFrom()` method is helpful in the scenarios where expectation has to be of base type but the type can be cast to derived one,
+* if the type used in evaluation cannot be cast to `TDerived` the expectation will fail,
+* there is no explicit method like `CastTo()` present, as all expectations for type `TBase` can be represented as expectations for type `TDerived`, i.e:
+  ```c#
+  IExpectation<object> baseExpectation = Expect.To.Not.BeNull();
+  IExpectation<string> expectation = baseExpectation;
+  ```
+
 #### ToVerifiable
+
+Signature:
+```c#
+Verifiable<T> ToVerifiable<T>(this IExpectation<T> expectation)
+```
+
+Creates the `Verifiable<T>` instance out of the specified expectation.
+
+Usages: 
+```c#
+Expectation<IEnumerable<object>> expectation = Expect.To.Not.BeEmpty().And(x => x.EveryItem(item => item.Not.BeNull()));
+Verifiable<IEnumerable<object>> verifiable1 = expectation.ToVerifiable();
+
+// it is possible to precise the type parameter:
+Verifiable<object[]> verifiable2 = expectation.ToVerifiable<object[]>();
+Verifiable<List<string>> verifiable3 = expectation.ToVerifiable<List<string>>();
+```
+
+Notes:
+* the `ToVerifiable()` method allows to precise the type `T` of `Verifiable<T>` which makes it useful in scenarios where expectation and verifiable type parameter are not the same.
+
 ## Custom expectations
 
 _Continue reading: [Test Progress Notification](Test-Progress-Notification)_
