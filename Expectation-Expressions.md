@@ -526,4 +526,51 @@ Notes:
 
 ## Custom expectations
 
+Writing custom expectations is a very straight forward process as long as few basic rules are followed.
+
+Let's assume that we want to create an expectation verifying that value is null or empty collection:
+```c#
+IExpectation<IEnumerable> expectation = Expect.To.BeNullOrEmpty();
+```
+
+The implementation of such expectation would be as follows:
+```c#
+public static Expectation<IEnumerable> BeNullOrEmpty(this IExpectationComposer composer)
+{
+    return composer.ComposeSimple<IEnumerable>(
+        formatter => "null or empty",
+        x => x == null || !x.Cast<object>().Any());
+}
+```
+
+The `BeNullOrEmpty()` expectation:
+* uses `this IExpectationComposer composer`, so that it is possible to use it with `Expect.To.` expression,
+* returns the concrete `Expectation<>` type, so that it can be implicitly converted to `Verifiable<>` type if needed (if we return `IExpectation<>` type, such implicit conversion won't be possible, so it's recommended to always return concrete `Expectation<>` type),
+* the type parameter of the returned `Expectation<>` is the most base type (`IEnumerable`) that still allows to write such expectation (so that the expectation could be used in the widest context),
+* the `composer.ComposeSimple<>()` is used internally to implement the expectation, where:
+  * the description is `"null or empty"` (it is used when expectation is rendered),
+  * the predicate is `x == null || !x.Cast<object>().Any()`.
+
+Example usage:
+```c#
+var expectation = Expect.To.BeNullOrEmpty();
+var result = expectation.Verify(new []{1, 2, 3}, ValueFormattingServices.Current);
+Console.WriteLine(result.Message);
+```
+
+Example outcome: `expected: null or empty, but got: '1, 2, 3'`
+
+To make this expectation expression applicable in more contexts, it is worth to add an overload allowing to specify target type, i.e.:
+```c#
+public static Expectation<T> BeNullOrEmpty<T>(this IExpectationComposer composer) where T: IEnumerable
+{
+    return composer.ComposeSimple<T>(
+        formatter => "null or empty",
+        x => x == null || !x.Cast<object>().Any());
+}
+```
+... that will allow to write expectation like: `Expect.To.BeNullOrEmpty<string>()`.
+
+To see more examples, please feel free to browse [ExpectationExtensions.cs](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Expectations/ExpectationExtensions.cs).
+
 _Continue reading: [Test Progress Notification](Test-Progress-Notification)_
