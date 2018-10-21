@@ -8,6 +8,6 @@ To read LightBDD 2.x documentation please continue reading here: [Quick Start](Q
 
 To read LightBDD 1.x documentation please continue reading here: [Quick Start (v1.x)](Quick-Start-(v1.x))
 
-### LightBDD Tutorials
+### LightBDD tutorials
 
-The LightBDD Tutorials are maintained in https://github.com/LightBDD/LightBDD.Tutorials repository.
+The LightBDD tutorials are maintained in https://github.com/LightBDD/LightBDD.Tutorials repository.
