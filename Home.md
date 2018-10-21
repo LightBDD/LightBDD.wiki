@@ -7,3 +7,7 @@ To read what's new in LightBDD please continue reading here: [What Is New](What-
 To read LightBDD 2.x documentation please continue reading here: [Quick Start](Quick-Start)
 
 To read LightBDD 1.x documentation please continue reading here: [Quick Start (v1.x)](Quick-Start-(v1.x))
+
+### LightBDD Tutorials
+
+The LightBDD Tutorials are maintained in https://github.com/LightBDD/LightBDD.Tutorials repository.
