@@ -16,6 +16,7 @@ The extensions are available for Visual Studio 2012 and newer.
 ## Item Templates
 
 The Item Templates allows to create a new feature test class for all supported test frameworks.
+[[images/item_template.png]]
 
 When used, it will create a partial class consisting of:
 * `[feature name].cs` file with feature class attributes (`[FeatureDescription]`,`[Label]`) and sample scenario methods,
@@ -27,6 +28,7 @@ For new csproj format it is better to create those classes manually and use code
 ## Project Templates
 
 Since LightBDD version 2.5.0, it is possible to use Project Templates to create new LightBDD projects for all supported test frameworks.
+[[images/project_template.png]]
 
 When used, a new project will be created using **new csproj** format and it will contain:
 * package reference to selected LightBDD integration package, `Microsoft.NET.Test.Sdk` and selected test framework,
