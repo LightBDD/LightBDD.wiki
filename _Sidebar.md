@@ -22,6 +22,7 @@
   * [MsTest 2](Test-Framework-Integrations#lightbddmstest2)
   * [Fixie 2](Test-Framework-Integrations#lightbddfixie2)
 * [[LightBDD Configuration]]
+* [[Visual Studio Extensions]]
 * How to
   * [[Migrating LightBDD Versions]]
   * [[Scenario State Management]]
