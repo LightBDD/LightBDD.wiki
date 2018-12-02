@@ -271,7 +271,7 @@ public async Task Adding_numbers()
 ```
 
 Compact step definition:
-* it can used with [composite steps](Composite-Steps-Definition) and [fluent scenarios](#fluent-scenarios),
+* it can be used with [composite steps](Composite-Steps-Definition) and [fluent scenarios](#fluent-scenarios),
 * `AddStep()` / `AddAsyncStep()` adds one step at a time, where step consists of **textual name** and **action** to execute,
 * can be used with contextual scenarios/composites, where context is accessible by step action argument.
 
