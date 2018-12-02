@@ -1,4 +1,8 @@
 ### Releases
+* [LightBDD 2.5.0](#lightbdd-250)
+  * [1. Added Project Templates and Code Snippets to VSIX](#1-added-project-templates-and-code-snippets-to-vsix)
+  * [2. Added compact scenarios support](#2-added-compact-scenarios-support)
+  * [3. Other minor improvements in 2.5.0](#3-other-minor-improvements-in-250)
 * [LightBDD 2.4.3](#lightbdd-243)
   * [1. NULL value not assignable to Nullable parameter](#1-null-value-not-assignable-to-nullable-parameter)
 * [LightBDD 2.4.2](#lightbdd-242)
@@ -48,6 +52,27 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 2.5.0
+
+#### 1. Added Project Templates and Code Snippets to VSIX
+
+With changes [#60](https://github.com/LightBDD/LightBDD/issues/60), [#61](https://github.com/LightBDD/LightBDD/issues/61) the `LightBDD for Visual Studio` VSIX extension has been extended to offer Project Templates and Code Snippets to ease work with LightBDD.
+
+Please feel free to take a look at [Visual Studio Extensions](https://github.com/LightBDD/LightBDD/wiki/Visual-Studio-Extensions) wiki page for more details.
+
+#### 2. Added compact scenarios support
+
+With change [#156](https://github.com/LightBDD/LightBDD/issues/156) the compact steps have been introduced, allowing to define self-contained scenarios. This change will make LightBDD easier to use in unit-test like scenarios.
+
+Please feel free to take a look at [Scenario Steps Definition > Compact Scenarios](https://github.com/LightBDD/LightBDD/wiki/Scenario-Steps-Definition#compact-scenarios) wiki page for more details.
+
+#### 3. Other minor improvements in 2.5.0
+
+A following list of small improvements has also been included in the 2.5.0 release:
+* [#148](https://github.com/LightBDD/LightBDD/issues/148) (Framework)(Fix) Expect.To.BeAnyTrue() with no sub-expectations should fail
+* [#153](https://github.com/LightBDD/LightBDD/issues/153) (LightBDD.XUnit2)(Examples) Updated dotnet test examples for xunit2 to reflect the newest framework changes
+* [#160](https://github.com/LightBDD/LightBDD/issues/160) (LightBDD.Fixie2)(Change) Updated Fixie dependency to v2.0.2 to detect tests in VS 15.8 and higher
 
 ### LightBDD 2.4.3
 
