@@ -2,6 +2,11 @@
 * [[Quick Start]]
 * [[Tests Structure and Conventions]]
 * [[Scenario Steps Definition]]
+    * [Basic Scenarios](Scenario-Steps-Definition#basic-scenarios)
+    * [Extended Scenarios](Scenario-Steps-Definition#extended-scenarios)
+    * [Contextual Scenarios](Scenario-Steps-Definition#contextual-scenarios)
+    * [Fluent Scenarios](Scenario-Steps-Definition#fluent-scenarios)
+    * [Compact Scenarios](Scenario-Steps-Definition#compact-scenarios)
 * [[Composite Steps Definition]]
 * [[DI Containers]]
 * Step parameters
