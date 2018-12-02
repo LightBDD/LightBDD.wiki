@@ -281,7 +281,8 @@ Please note that [steps auto-grouping](#steps-auto-grouping) behavior is applica
 
 The step type (`given`, `when`, `then`, `setup`) is automatically detected for steps written in:
 * [Basic Scenarios](#basic-scenarios), or 
-* [Extended Scenarios](#extended-scenarios) in ```_ => Given_...()``` form.
+* [Extended Scenarios](#extended-scenarios) in ```_ => Given_...()``` form, or
+* [Compact scenarios](#compact-scenarios).
 
 It means that scenarios displayed during execution or presented in report files would be presented in a consistent manner.
 If consecutive steps have the same step type, all but the first step would be renamed to start with **AND**.
