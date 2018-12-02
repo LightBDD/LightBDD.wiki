@@ -8,6 +8,7 @@ Page version: **2.x** / [1.x](Scenario-Steps-Definition-(v1.x))
     * [Dependency injection](#dependency-injection)
     * [Extended scenarios with scenario context](#extended-scenarios-with-scenario-context)
   * [Fluent scenarios](#fluent-scenarios)
+  * [Compact scenarios](#compact-scenarios)
 * [Steps auto-grouping](#steps-auto-grouping)
 * [Asynchronous scenario step execution](#asynchronous-scenario-step-execution)
 * [Parameterized scenarios](#parameterized-scenarios)
@@ -236,6 +237,45 @@ The fluent scenario definition is:
 _Note: The basic syntax is available only if `.NewScenario()` is called without context._
 
 To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_history_feature.cs).
+
+### Compact scenarios
+
+Namespace: **LightBDD.Framework.Scenarios.Compact**, **LightBDD.Framework.Scenarios.Fluent**
+
+Since 2.5.0 version, it is possible to use compact steps to create self-contained scenarios.
+
+The compact scenarios can be useful to produce more low-level, unit-test like scenarios, where decreased readability caused by keeping step implementation details within scenario method is an acceptable trade-off to the compact nature of the scenario.
+
+Example code:
+
+```c#
+using LightBDD.Framework;
+using LightBDD.Framework.Scenarios.Compact;
+using LightBDD.Framework.Scenarios.Fluent;
+
+/*...*/
+
+[Scenario]
+public async Task Adding_numbers()
+{
+    Calculator calc = null;
+    var result = 0;
+
+    await Runner
+        .NewScenario()
+        .AddStep("Given calculator", _ => calc = new Calculator())
+        .AddStep("When I add two numbers", _ => result = calc.Add(3, 5))
+        .AddStep("Then I should get an expected result", _ => Assert.Equal(8, result))
+        .RunAsync();
+}
+```
+
+Compact step definition:
+* it can used with [composite steps](Composite-Steps-Definition) and [fluent scenarios](#fluent-scenarios),
+* `AddStep()` / `AddAsyncStep()` adds one step at a time, where step consists of **textual name** and **action** to execute,
+* can be used with contextual scenarios/composites, where context is accessible by step action argument.
+
+Please note that [Steps auto-grouping](#steps-auto-grouping) behavior is applicable on compact steps which means that provided step names will be parsed the same way as for other syntax.
 
 ## Steps auto-grouping
 
