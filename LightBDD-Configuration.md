@@ -240,4 +240,4 @@ namespace Example.LightBDD.Fixie2
   Availability: since version 2.4.0
   Allows to configure DI container used by LightBDD (described in [DI Containers](DI-Containers) section).
 
-_Continue reading: [Migrating LightBDD Versions](Migrating-LightBDD-Versions)_
+_Continue reading: [Visual Studio Extensions](Visual-Studio-Extensions)_
