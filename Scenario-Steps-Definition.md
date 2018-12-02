@@ -275,7 +275,7 @@ Compact step definition:
 * `AddStep()` / `AddAsyncStep()` adds one step at a time, where step consists of **textual name** and **action** to execute,
 * can be used with contextual scenarios/composites, where context is accessible by step action argument.
 
-Please note that [Steps auto-grouping](#steps-auto-grouping) behavior is applicable on compact steps which means that provided step names will be parsed the same way as for other syntax.
+Please note that [steps auto-grouping](#steps-auto-grouping) behavior is applicable to compact steps, which means that provided step names will be parsed the same way as for other syntax.
 
 ## Steps auto-grouping
 
