@@ -5,7 +5,7 @@
 
 # Visual Studio Extensions
 
-The LightBDD project offers Visual Studio Extension to improve experience of working with LightBDD, including Item Templates, Project Templates and Code snippets.
+The LightBDD project offers Visual Studio Extension to improve experience of working with LightBDD.
 
 The VSIX extension can be installed from:
 * [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/99be2036-a6b3-462c-9111-3ca31a317da2) or directly,
