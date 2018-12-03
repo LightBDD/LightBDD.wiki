@@ -59,6 +59,8 @@
 
 With changes [#60](https://github.com/LightBDD/LightBDD/issues/60), [#61](https://github.com/LightBDD/LightBDD/issues/61) the `LightBDD for Visual Studio` VSIX extension has been extended to offer Project Templates and Code Snippets to ease work with LightBDD.
 
+**Note:** As Code snippets are not treated as item/project templates, a VSIX with new ID had to be registered in the Visual Studio Gallery. Please ensure that the new extension is downloaded from [this location](https://marketplace.visualstudio.com/items?itemName=Suremaker.lightbdd).
+
 Please feel free to take a look at [Visual Studio Extensions](https://github.com/LightBDD/LightBDD/wiki/Visual-Studio-Extensions) wiki page for more details.
 
 #### 2. Added compact scenarios support
