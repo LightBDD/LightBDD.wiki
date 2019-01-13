@@ -15,7 +15,7 @@ LightBDD offers a facility to decorate scenarios and steps with code extending o
 
 The decorators can be applied on **scenario** or **step** method in following way:
 * as an attribute on the method,
-* (since 2.3.6) as an attribute on the class,
+* as an attribute on the class,
 * in LightBDD scope config.
 
 The following table shows differences between those cases:
@@ -62,8 +62,8 @@ The `ExecuteAsync` method body allows to provide custom logic, where `scenarioIn
 
 The `scenario` parameter gives access to:
 * `IScenarioInfo Info` property allowing to retrieve details about scenario,
-* (since version 2.4.0) `IDependencyResolver DependencyResolver` property allowing to access [DI dependency resolver](DI-Containers),
-* (since version 2.4.0) `object Context` property allowing to access context object, if specified.
+* `IDependencyResolver DependencyResolver` property allowing to access [DI dependency resolver](DI-Containers),
+* `object Context` property allowing to access context object, if specified.
 
 The `Order` property allows to specify execution order if multiple attributes are applied on a class or method.
 
@@ -100,8 +100,8 @@ public class MyDecoratorAttribute : Attribute, IStepDecoratorAttribute
 The `step` parameter gives access to:
 * `IScenarioInfo Info` property allowing to retrieve details about scenario,
 * `void Comment(string comment)` method allowing to comment step,
-* (since version 2.4.0) `IDependencyResolver DependencyResolver` property allowing to access [DI dependency resolver](DI-Containers),
-* (since version 2.4.0) `object Context` property allowing to access context object, if specified.
+* `IDependencyResolver DependencyResolver` property allowing to access [DI dependency resolver](DI-Containers),
+* `object Context` property allowing to access context object, if specified.
 
 ## Exception handling
 
@@ -130,7 +130,7 @@ The decorators registered globally will be executed as first one, in the registr
 
 ### Class level
 
-Since version 2.3.6, the decorators can be applied on class level, affecting all scenarios or steps declared in given class.
+The decorators can be applied on class level as well, affecting all scenarios or steps declared in given class.
 
 ```c#
 [MyScenarioDecorator1]

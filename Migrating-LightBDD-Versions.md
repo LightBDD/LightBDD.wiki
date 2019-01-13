@@ -2,8 +2,12 @@ Page version: **3.x** / [2.x](Migrating-LightBDD-Versions-(v2.x))
 
 * [Migrating LightBDD 2.x to 3.x](#migrating-lightbdd-1x-to-2x)
 * [Installing LightBDD 3.x](#installinglightbdd-3x)
-* [Migrating scenario namespaces](#migrating-scenario-namespaces)
 * [Migrating LightBDD.NUnit2 to LightBDD.NUnit3](#migrating-lightbddnunit2-to-lightbddnunit3)
+* [Migrating scenario namespaces](#migrating-scenario-namespaces)
+* [Migrating configuration namespaces](#migrating-configuration-namespaces)
+* [Removed namespaces](#removed-namespaces)
+* [Migrating fluent scenarios](#migrating-fluent-scenarios)
+* [Migrating Runner.RunScenarioActionsAsync](#migrating-runnerrunscenarioactionsasync)
 * [Uncovered changes](#uncovered-changes)
 
 ## Migrating LightBDD 2.x to 3.x
@@ -44,12 +48,12 @@ With LightBDD 3.x, all scenario extensions are in `LightBDD.Framework.Scenarios`
 
 _Note: Please note that classes containing scenario methods have been renamed and it is advised to run this migration when all methods are used as extension, i.e. `Runner.RunScenario()` etc._
 
-### Migrating Configuration namespaces
+### Migrating configuration namespaces
 
 With LightBDD 3.x, all the configuration extensions are places either in `LightBDD.Core.Configuration` or `LightBDD.Framework.Configuration` namespace.
 Please read [LightBDD Configuration > Configurable LightBDD features](LightBDD-Configuration#configurable-lightbdd-features) to learn new namespace location of given feature config.
 
-### Other namespace changed
+### Removed namespaces
 
 In addition to namespaces mentioned above, a following list of namespaces should be removed:
 * `using LightBDD.Framework.Commenting;`,

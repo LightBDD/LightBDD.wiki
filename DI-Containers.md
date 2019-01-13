@@ -16,8 +16,7 @@ Page version: **3.x** / [2.x](DI-Containers-(v2.x))
 
 # DI containers support
 
-Since version 2.4.0 it is possible now to use DI containers with LightBDD. 
-
+LightBDD offers support for DI containers, simplifying dependencies management between scenario and step contexts.
 The main scenario for DI is to resolve context instances for the [contextual scenarios](Scenario-Steps-Definition#contextual-scenarios) and [contextual composite steps](Composite-Steps-Definition), however it is also possible to use DI in standard scenarios.
 
 By default, LightBDD uses a very basic implementation of DI container (that does not require any package dependencies), however it offers also few integrations with mature DI implementations.
@@ -65,7 +64,7 @@ Please check [DI implementations](#di-implementations) section to learn how to i
 
 The contextual scenarios and composite steps are the places where DI can be used in most seamless way.
 
-Since version 2.4.0 the `WithContext<T>()` parameter-less methods has been modified to use DI to instantiate the `T` context and now they are capable of instantiating context having parameterized constructors.
+The parameter-less versions of `WithContext<T>()` methods use DI to instantiate the `T` context, and are capable of instantiating context having parameterized constructors.
 
 Let's look at following code:
 ```c#
@@ -117,7 +116,7 @@ Please note also that this method will always return the scenario-scope resolver
 
 ## Access to DI container from decorators
 
-Since version 2.4.0, it is possible also to access DI dependency resolver from the scenario and step decorators:
+The DI dependency resolver is accessible also from the scenario and step decorators:
 
 ```c#
 class MyScenarioDecorator : IScenarioDecorator
@@ -213,7 +212,7 @@ ContainerBuilder ConfigureContainer()
 
 ## LightBDD.Extensions.DependencyInjection
 
-Since version 2.4.1, it is possible also to use any DI container that is compatible with `Microsoft.Extensions.DependencyInjection.Abstractions` and implements `IServiceProvider` interface.
+LightBDD supports also integration with any DI container that is compatible with `Microsoft.Extensions.DependencyInjection.Abstractions` and implements `IServiceProvider` interface.
 
 To do this, the `LightBDD.Extensions.DependencyInjection` package has to be installed.
 

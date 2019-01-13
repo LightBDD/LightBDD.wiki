@@ -14,7 +14,7 @@ Page version: **3.x** / [2.x](Advanced-Step-Parameters-(v2.x))
 
 ## Inline Verifiable Parameters
 
-LightBDD 2.4.0 introduced `Verifiable<T>` (`LightBDD.Framework.Parameters` namespace) that, when used as step method parameter, allows to:
+LightBDD offers `Verifiable<T>` (`LightBDD.Framework.Parameters` namespace) that, when used as step method parameter, allows to:
 * perform verification of all step parameters before failing the step,
 * report parameter validation failure in the step name, rather than in the summary block,
 * highlight verification success/failure in HTML reports in different colors. 
@@ -134,7 +134,7 @@ The above example based on fact that the `Verifiable<T>` class has an implicit o
 
 Such assignment will make a verifiable instance expecting actual value to be equal `5`.
 
-While it is handy for most of the cases, the LightBDD 2.4.0 got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (described on [expectation expressions](Expectation-Expressions) wiki page).
+While it is handy for most of the cases, the LightBDD got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (described on [expectation expressions](Expectation-Expressions) wiki page).
 
 Let's see following example:
 
@@ -161,7 +161,7 @@ SCENARIO: Retrieving user details
 
 ## Tabular parameters
 
-LightBDD 2.4.0 has introduced tabular parameters support, offering ways of passing as well as verifying more complex, tabular data.
+LightBDD offers tabular parameters support, offering ways of passing as well as verifying more complex, tabular data.
 
 ### InputTable
 

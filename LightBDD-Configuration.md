@@ -174,7 +174,7 @@ namespace Example.LightBDD.Fixie2
 * **StepTypeConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
   Allows to configure predefined step types and repeated step replacement (described in [Scenario Steps Definition](Scenario-Steps-Definition#Steps-auto-grouping) section).
-  Since version 2.2.0 it allows also to specify a method determining if given lambda parameter name should be used as step type or not.
+  It allows also to specify a method determining if given lambda parameter name should be used as step type or not.
 
 * **ExecutionExtensionsConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
@@ -182,7 +182,6 @@ namespace Example.LightBDD.Fixie2
 
 * **ExceptionHandlingConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
-  Availability: since version 2.2.0
   Allows to configure what failure scenario/step details are captured.
 
 * **NameFormatterConfiguration()**<br>
@@ -191,12 +190,10 @@ namespace Example.LightBDD.Fixie2
 
 * **ValueFormattingConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
-  Availability: since version 2.3.0
   Allows to configure default formatters used to format scenarios/step parameters.
 
 * **DependencyContainerConfiguration()**<br>
   Namespace: *LightBDD.Core.Configuration*<br>
-  Availability: since version 2.4.0
   Allows to configure DI container used by LightBDD (described in [DI Containers](DI-Containers) section).
 
 * **FeatureProgressNotifierConfiguration()**<br>

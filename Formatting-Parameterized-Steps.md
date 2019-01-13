@@ -12,7 +12,7 @@ Page version: **3.x** / [2.x](Formatting-Parameterized-Steps-(v2.x)) / [1.x](For
 
 LightBDD supports parameterized methods formatting for:
 * [steps](#formatting-rules-for-parameterized-steps),
-* [scenarios](#formatting-parameterized-scenarios) (since version 2.2.0).
+* [scenarios](#formatting-parameterized-scenarios).
 
 ## Formatting rules for parameterized steps
 
@@ -33,7 +33,7 @@ private void Given_product_is_available_in_product_storage(string product)
 { /* ... */ }
 ```
 
-as well as for composite steps (since version 2.2.0):
+as well as for composite steps:
 
 ```c#
 private CompositeStep Given_a_product_in_the_basket()
@@ -85,12 +85,10 @@ Scenario: Receiving invoice for products [Ticket-4] - Ignored (25ms)
 
 ## Formatting parameterized scenarios
 
-Since version 2.2.0, a following list of integrations supports parameterized scenario names:
+A following list of integrations supports parameterized scenario names:
 * LightBDD.NUnit3
 * LightBDD.XUnit2
 * LightBDD.MsTest2
-
-_Note: The LightBDD.NUnit2 project does not support parameterized scenarios (i.e. scenario name will be rendered like it does not have any parameters)._
 
 The scenario methods are formatted in the same way as parameterized steps, including [parameter value placement rules](#parameter-placement-rules) and [value formatting rules](#formatting-parameter-values).
 
@@ -145,7 +143,7 @@ The rules for picking a valid formatter for given parameter value are following:
 5. the first matching general formatter that is defined in `ValueFormattingConfiguration` is used (they are evaluated in registration order), otherwise
 6. value is formatted with `string.Format()` method.
 
-Please also note that since version 2.3.0, there are default formatters registered globally for:
+Please note that there are also default formatters registered globally for:
 * dictionaries,
 * collections,
 
@@ -175,7 +173,6 @@ Step 1/2: GIVEN parameter "my parameter value"
 ```
 
 ### Formatting with ISelfFormattable
-Available since version 2.3.0.
 
 If parameter type requires more complex formatting than just overriding `ToString`() method, it is possible to implement `LightBDD.Core.Formatting.Values.ISelfFormattable` interface and get access to `IValueFormattingService` interface offering:
 * `CultureInfo GetCultureInfo()` method providing [configured culture info](LightBDD-Configuration#configurable-lightbdd-features) instance that should be used for formatting value,
@@ -262,7 +259,6 @@ STEP 1/3: GIVEN collection with values "[yes], [£3.15], [text]"
 _Note: Please note that before version 2.3.0 it was not possible to specify multiple formatting attributes on one method parameter._
 
 ### Formatting with (pre)configured formatters
-Available since version 2.3.0.
 
 While **ParameterFormatterAttribute** family offers lot of flexibility, it is only possible to use those attributes on specific scenario/step methods.
 In case where given parameter type should be formatted in particular way in all scenario/step methods, it is possible to register formatter during [LightBDD configuration](LightBDD-Configuration).
