@@ -29,7 +29,7 @@ LightBDD allows to share scenario state between steps in following ways:
 * via context fields / properties,
 * via step method parameters.
 
-**Note:** LightBDD **does not support** step methods returning state nor sharing it this way (more information on step method signature can be found on [Scenario Steps Definition](Scenario-Steps-Definition) and [Composite Steps Definition](Composite-Steps-Definition-(v2.x)) wiki page).
+**Note:** LightBDD **does not support** step methods returning state nor sharing it this way (more information on step method signature can be found on [Scenario Steps Definition](Scenario-Steps-Definition-(v2.x)) and [Composite Steps Definition](Composite-Steps-Definition-(v2.x)) wiki page).
 
 ### Sharing state via feature fixture members
 
@@ -167,7 +167,7 @@ SCENARIO: Removing items
 
 We are getting this issue because nunit is using the same instance of the test class, and because we requested to run all the test methods in parallel, we have got the race condition between scenarios accessing and overriding the `_basket` field of the same instance. _By the way, if we use `[assembly: ClassCollectionBehavior(AllowTestParallelization = true)]` attribute (described on [Test-Framework-Integrations wiki page, LightBDD.XUnit2 section](Test-Framework-Integrations-(v2.x)#lightbddxunit2)) and run the same tests with xunit framework, they will pass despite running in parallel as xunit instantiates the test class object per test._
 
-In such situation, it is possible to define context objects and use them in [scenario](Scenario-Steps-Definition-(v2.x)#contextual-scenarios) (or [composite step](Composite-Steps-Definition)) while still using the favorite test framework.
+In such situation, it is possible to define context objects and use them in [scenario](Scenario-Steps-Definition-(v2.x)#contextual-scenarios) (or [composite step](Composite-Steps-Definition-(v2.x))) while still using the favorite test framework.
 
 Conceptually, sharing the state with context classes is not much different than via feature fixture members, except the fact that state and step methods are implemented in the context class. The context class is instantiated in each scenario method and used to call all the steps.
 
@@ -565,7 +565,7 @@ In such situation it is worth to identify such code duplicates and extract them 
 Sometimes extracting a few methods is not enough. If a whole group of the same fields and steps is used in many fixtures, it is worth to extract them all into dedicated context classes and use it instead.
 
 4. Use composite steps if step implementation refers to other steps  
-Often it happens that we write a step method that is composed from other steps in order to simplify usage. Sometimes it happen that such step is doing a lot of stuff which also means that it may take a while to execute it as well as it may fail due to many reasons. The [composite steps](Composite-Steps-Definition) are designed to increase the transparency of such step by including all of the sub-steps in the progress execution logs and reports.
+Often it happens that we write a step method that is composed from other steps in order to simplify usage. Sometimes it happen that such step is doing a lot of stuff which also means that it may take a while to execute it as well as it may fail due to many reasons. The [composite steps](Composite-Steps-Definition-(v2.x)) are designed to increase the transparency of such step by including all of the sub-steps in the progress execution logs and reports.
 
 5. Avoid using inheritance as a way to sharing common code  
 At the beginning of the project it is tempting to make a base class with a few common step methods and fields and make all features deriving from it. While it looks OK at that stage, over the time it tends to grow causing fixture classes to have deep inheritance tree and leading to code duplication as at some point it would be needed to derive from multiple base classes which is not possible in C#.  

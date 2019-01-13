@@ -16,6 +16,6 @@ In order to do that, please check **FeatureFixture** implementation for specific
 * [LightBDD.XUnit2/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/2.x/src/LightBDD.XUnit2/FeatureFixture.cs),
 * [LightBDD.Fixie2/FeatureFixture.cs](https://github.com/LightBDD/LightBDD/blob/2.x/src/LightBDD.Fixie2/FeatureFixture.cs).
 
-Please note that it is possible to install class templates and project templates from [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/99be2036-a6b3-462c-9111-3ca31a317da2).
+Please note that it is possible to install class templates and project templates from [Visual Studio Gallery](https://marketplace.visualstudio.com/items?itemName=Suremaker.lightbdd).
 
 _Continue reading: [Step Comments](Step-Comments-(v2.x))_

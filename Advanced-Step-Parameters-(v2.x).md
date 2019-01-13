@@ -134,7 +134,7 @@ The above example based on fact that the `Verifiable<T>` class has an implicit o
 
 Such assignment will make a verifiable instance expecting actual value to be equal `5`.
 
-While it is handy for most of the cases, the LightBDD 2.4.0 got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (described on [expectation expressions](Expectation-Expressions) wiki page).
+While it is handy for most of the cases, the LightBDD 2.4.0 got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (described on [expectation expressions](Expectation-Expressions-(v2.x)) wiki page).
 
 Let's see following example:
 
