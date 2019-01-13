@@ -259,7 +259,6 @@ public async Task Adding_numbers()
     var result = 0;
 
     await Runner
-        .NewScenario()
         .AddStep("Given calculator", _ => calc = new Calculator())
         .AddStep("When I add two numbers", _ => result = calc.Add(3, 5))
         .AddStep("Then I should get an expected result", _ => Assert.Equal(8, result))
