@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.0](#lightbdd-30)
 * [LightBDD 2.5.0](#lightbdd-250)
   * [1. Added Project Templates and Code Snippets to VSIX](#1-added-project-templates-and-code-snippets-to-vsix)
   * [2. Added compact scenarios support](#2-added-compact-scenarios-support)
@@ -52,6 +53,30 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.0
+
+I am happy to announce LightBDD 3.0, that offers simplified experience with working on BDD scenarios, signed assemblies as well as API cleared off deprecated code!
+
+To learn how to migrate LightBDD 2.x to 3.0, please visit [Migrating LightBDD Versions](https://github.com/LightBDD/LightBDD/wiki/Migrating-LightBDD-Versions) wiki page.
+
+Please beware that this release is binary incompatible with LightBDD 2.x, and requires update of all LightBDD packages to version 3.0 to work properly.
+
+List of changes:
+* With [#152](https://github.com/LightBDD/LightBDD/issues/152) a major work has been done in LightBDD to bring it to version 3.0:
+  * unified scenario extension namespaces to `LightBDD.Framework.Scenarios` to avoid confusion and simiplify usage,
+  * unified configuration extension namespaces to `LightBDD.Core.Configuration` and `LightBDD.Framework.Configuration`,
+  * removed `Runner.NewScenario()` in favor of `Runner` being fluent by default (see [Scenario Steps Definition > Fluent Scenarios](Scenario-Steps-Definition#fluent-scenarios) wiki page),
+  * removed `Runner.RunScenarioActionsAsync()` method in favor of `Runner.AddSteps(/*async void steps*/).RunAsync()` (see [Scenario Steps Definition > Fluent Scenarios](Scenario-Steps-Definition#fluent-scenarios) wiki page),
+  * removed obsolete code,
+  * reworked and simplified a lot of internals;
+* With [#157](https://github.com/LightBDD/LightBDD/issues/157) all packages except LightBDD.Fixie2 are signed, which means they can be used to test signed projects!
+* With [#163](https://github.com/LightBDD/LightBDD/issues/163) the "End of stack trace" lines got removed from the stack traces in the LightBDD reports.
+* With [#165](https://github.com/LightBDD/LightBDD/issues/165) the basic syntax compiler will report error when lambda expressions are used for basic scenarios. Previously it was allowed to use lambdas, causing unreadable step names being rendered in reports.
+* With [#170](https://github.com/LightBDD/LightBDD/issues/170) LightBDD.NUnit2 has been deprecated.
+* With [#174](https://github.com/LightBDD/LightBDD/issues/174) Allowed IgnoreScenarioAttribute on class level to ignore all scenarios in given feature.
+
+Happy coding!
 
 ### LightBDD 2.5.0
 
