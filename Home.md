@@ -4,7 +4,9 @@ To read what's new in LightBDD please continue reading here: [What Is New](What-
 
 ### LightBDD documentation
 
-To read LightBDD 2.x documentation please continue reading here: [Quick Start](Quick-Start)
+To read LightBDD 3.x documentation please continue reading here: [Quick Start](Quick-Start)
+
+To read LightBDD 2.x documentation please continue reading here: [Quick Start (v2.x)](Quick-Start-(v2.x))
 
 To read LightBDD 1.x documentation please continue reading here: [Quick Start (v1.x)](Quick-Start-(v1.x))
 
