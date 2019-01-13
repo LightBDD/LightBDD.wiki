@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Test-Progress-Notification-(v1.x))
+Page version: **3.x** / [2.x](Test-Progress-Notification-(v2.x)) / [1.x](Test-Progress-Notification-(v1.x))
 
 * [Progress notifiers](#progress-notifiers)
   * [DefaultProgressNotifier](#defaultprogressnotifier)

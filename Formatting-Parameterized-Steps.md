@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Formatting-Parameterized-Steps-(v1.x))
+Page version: **3.x** / [2.x](Formatting-Parameterized-Steps-(v2.x)) / [1.x](Formatting-Parameterized-Steps-(v1.x))
 
 * [Formatting rules for parameterized steps](#formatting-rules-for-parameterized-steps)
   * [Parameter placement rules](#parameter-placement-rules)
@@ -149,7 +149,7 @@ Please also note that since version 2.3.0, there are default formatters register
 * dictionaries,
 * collections,
 
-where their default behaviour can be customized with [(Pre)configured formatters](#formatting-with-preconfigured-formatters).
+where their default behavior can be customized with [(Pre)configured formatters](#formatting-with-preconfigured-formatters).
 
 ### Formatting with ToString method
 The easiest way to make custom type displaying proper text when it is used as a scenario/step parameter is to override it's **ToString**() method.

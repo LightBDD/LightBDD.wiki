@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Generating-Reports-(v1.x))
+Page version: **3.x** / [2.x](Generating-Reports-(v2.x)) / [1.x](Generating-Reports-(v1.x))
 
 * [Default report generation](#default-report-generation)
 * [Report generation configuration](#report-generation-configuration)
@@ -10,49 +10,11 @@ Page version: **2.x** / [1.x](Generating-Reports-(v1.x))
 ## Default report generation
 
 After all tests are finished, the feature report files will be created in project output directory (usually bin\debug or bin\release).
-By default, "Reports\FeaturesReport.html" and "Reports\FeaturesReport.xml" files will be created (or "Reports/FeaturesReport.html" and "Reports/FeaturesReport.xml" on Unix systems).
+By default, "Reports\FeaturesReport.html" file will be created (or "Reports/FeaturesReport.html" on Unix systems).
 
 The HTML report is designed for readability and can be used to present the test outcome to the business.
 
 ![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report.png)
-
-The XML report is designed for further machine processing.
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<TestResults>
-  <Summary TestExecutionStart="2017-02-07T19:35:43.6904208Z" TestExecutionEnd="2017-02-07T19:35:44.4498589Z" TestExecutionTime="PT0.7594381S">
-    <Features Count="6" />
-    <Scenarios Count="12" Passed="8" Bypassed="1" Failed="1" Ignored="2" />
-    <Steps Count="59" Passed="52" Bypassed="1" Failed="1" Ignored="2" NotRun="3" />
-  </Summary>
-  <Feature Name="Basket feature">
-    <Label Name="Story-4" />
-    <Description>In order to buy products
-As a customer
-I want to add products to basket</Description>
-    <Scenario Status="Passed" Name="No product in stock" ExecutionStart="2017-02-07T19:35:43.6904208Z" ExecutionTime="PT0.2443671S">
-      <Label Name="Ticket-6" />
-      <Category Name="Sales" />
-      <Step Status="Passed" Number="1" Name="GIVEN product is out of stock" ExecutionStart="2017-02-07T19:35:43.7184389Z" ExecutionTime="PT0.0194404S">
-        <StepName StepType="GIVEN" Format="product is out of stock" />
-      </Step>
-      <Step Status="Passed" Number="2" Name="WHEN customer adds it to the basket" ExecutionStart="2017-02-07T19:35:43.7479593Z" ExecutionTime="PT0.1842157S">
-        <StepName StepType="WHEN" Format="customer adds it to the basket" />
-        <Comment>Transferring 'product' to the basket</Comment>
-      </Step>
-      <Step Status="Passed" Number="3" Name="THEN the product addition should be unsuccessful" ExecutionStart="2017-02-07T19:35:43.9320807Z" ExecutionTime="PT0.0021263S">
-        <StepName StepType="THEN" Format="the product addition should be unsuccessful" />
-      </Step>
-      <Step Status="Passed" Number="4" Name="AND the basket should not contain the product" ExecutionStart="2017-02-07T19:35:43.934584Z" ExecutionTime="PT0.0003433S">
-        <StepName StepType="AND" Format="the basket should not contain the product" />
-      </Step>
-    </Scenario>
-    <!- ... ->
-  </Feature>
-  <!- ... ->
-</TestResults>
-```
 
 ## Report generation configuration
 
@@ -64,7 +26,7 @@ It is possible to customize report generation with following code:
 configuration
 	.ReportWritersConfiguration()
 	.Clear()
-	.AddFileWriter<PlainTextReportFormatter>("~\\Reports\\FeaturesReport.txt");
+	.AddFileWriter<XmlReportFormatter>("~\\Reports\\FeaturesReport.xml");
 ```
 
 It is worth to mention that:

@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Tests-Structure-and-Conventions-(v1.x))
+Page version: **3.x** / [2.x](Tests-Structure-and-Conventions-(v2.x)) / [1.x](Tests-Structure-and-Conventions-(v1.x))
 
 * [Test classes structure](#test-classes-structure)
   * [Test class](#test-class)
@@ -26,6 +26,7 @@ class name | feature name |preferred method names with underscores
 class level **[FeatureDescription]** attribute, NUnit **[Description]** attribute | feature description (narration) |  optional, [FeatureDescription] precedes implementation specific attributes 
 class level **[Label]** attribute | can be used to correlate feature with *ticket number* | optional, multiple allowed
 class level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute, XUnit **[Trait("Category", "...")]** attribute | associates all feature scenarios with a *logical group* like *business epic* | optional, multiple allowed, attribute type mixing allowed, equivalent of applying those categories to each test method in class
+class level **[IgnoreScenario]** attribute | can be used to instruct runner to mark all scenarios as **ignored** without executing them but still include in reports | optional
 
 _Note: The LightBDD feature classes should derive from **FeatureFixture** type._
 
@@ -40,7 +41,7 @@ method name|scenario name|preferred method names with underscores
 method level **[Label]** attribute | can be used to correlate scenario with *ticket number* | optional, multiple allowed
 method level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute, XUnit **[Trait("Category", "...")]** attribute | associates scenario with a *logical group* like *business epic*| optional, multiple allowed, attribute type mixing allowed, scenario would be associated to all categories defined on test method level and class level
 method level **[MultiAssert]** attribute | can be used to instruct runner to run all its direct sub-steps no matter of their outcome and collect results after all are finished | optional; it overrides the default behavior where scenario execution will stop on first failed/ignored step
-method level **[IgnoreScenario]** attribute | can be used to instruct runner to mark scenario as **ignored** without executing it and include it in reports | optional
+method level **[IgnoreScenario]** attribute | can be used to instruct runner to mark scenario as **ignored** without executing it but still include in reports | optional
 
 #### ScenarioCategoryAttribute
 

@@ -1,3 +1,5 @@
+Page version: **3.x** / [2.x](Scenario-State-Management-(v2.x))
+
 * [Scenario state management](#scenario-state-management)
   * [Sharing state via feature fixture members](#sharing-state-via-feature-fixture-members)
   * [Sharing state via context members](#sharing-state-via-context-members)
@@ -37,7 +39,7 @@ In LightBDD, the same approach can be used, where the `given` steps initializes 
 
 A very simplistic implementation of the above scenario could look like this:
 ```c#
-using LightBDD.Framework.Scenarios.Basic;
+using LightBDD.Framework.Scenarios;
 
 public class Basket_management : FeatureFixture
 {
@@ -170,8 +172,7 @@ In such situation, it is possible to define context objects and use them in [sce
 Conceptually, sharing the state with context classes is not much different than via feature fixture members, except the fact that state and step methods are implemented in the context class. The context class is instantiated in each scenario method and used to call all the steps.
 
 ```c#
-using LightBDD.Framework.Scenarios.Contextual;
-using LightBDD.Framework.Scenarios.Extended;
+using LightBDD.Framework.Scenarios;
 
 class BasketContext
 {

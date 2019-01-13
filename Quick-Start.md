@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Quick-Start-(v1.x))
+Page version: **3.x** / [2.x](Quick-Start-(v2.x)) / [1.x](Quick-Start-(v1.x))
 
 The acceptance tests written with **LightBDD** are represented by partial feature class, split between two files:
 * acceptance tests definition part containing easy to read scenarios,
@@ -66,6 +66,8 @@ public partial class Login_feature : FeatureFixture
 }
 ```
 
+*Note: The feature class derives from `FeatureFixture` in order to get access to `Runner` property, that allows to run scenarios!*
+
 Please note that the project contains set of templates that can be used with Visual Studio to create Feature tests.
 To use them, please install [LightBDD for Visual Studio](https://marketplace.visualstudio.com/items?itemName=Suremaker.LightBDDforVisualStudio) extension from Visual Studio Marketplace.
 
@@ -73,17 +75,16 @@ Please also note that **LightBDD** supports various step method signatures, whic
 
 ## Choosing integration
 
-**LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / [MsTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework/) / [xUnit](http://xunit.github.io/) / [Fixie](http://fixie.github.io/)) to run the tests.
+**LightBDD** bases on underlying test framework ([NUnit](http://www.nunit.org/) / [MsTest.TestFramework](https://github.com/microsoft/testfx) / [xUnit](http://xunit.github.io/) / [Fixie](http://fixie.github.io/)) to run the tests.
 
 In order to integrate with chosen test framework, one of the following nuget package has to be added to the test project:
 * LightBDD.NUnit3
-* LightBDD.NUnit2
 * LightBDD.XUnit2
 * LightBDD.MsTest2
 * LightBDD.Fixie2
 
 After chosen package is added, please add following code to the test assembly to enable the integration:
-* For **NUnit 2/3** or **xUnit 2** integration: `[assembly: LightBddScope]`
+* For **NUnit 3** or **xUnit 2** integration: `[assembly: LightBddScope]`
 * For **MsTest 2** integration:
   ```c#
   [TestClass]
@@ -135,13 +136,12 @@ SCENARIO: [Ticket-1] Successful login
   SCENARIO RESULT: Passed after 233ms
 ```
 
-After all tests are finished, *Reports\FeaturesReport.xml* and *Reports\FeaturesReport.html* will be created in project output folder with scenario execution details.
+After all tests are finished, *Reports\FeaturesReport.html* will be created in project output folder with scenario execution details.
 
 ![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report.png)
 
 To see the full HTML report, please take a look ([here](http://htmlpreview.github.com/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
-To see the full XML report, please take a look ([here](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.xml)).
 
-Please note that while creating *FeaturesReport.xml* and *FeaturesReport.html* is default behavior, it can be customized in LightBDDScope setup - please see [Generating Reports](Generating-Reports) section for details.
+Please note that while creating *FeaturesReport.html* is default behavior, more report types are supported and they can be customized in LightBDDScope setup - please see [Generating Reports](Generating-Reports) section for details.
 
 _Continue reading: [Tests structure and conventions](Tests-structure-and-conventions)_

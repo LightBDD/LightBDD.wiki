@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Step-Comments-(v1.x))
+Page version: **3.x** / [2.x](Step-Comments-(v2.x)) / [1.x](Step-Comments-(v1.x))
 
 It is possible to comment currently executed step by using **StepExecution.Current.Comment()** method.
 The usage of mentioned method is valid only in a scope of test step, otherwise an exception will be thrown.

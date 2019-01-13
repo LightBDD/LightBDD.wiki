@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Test-Framework-Integrations-(v1.x))
+Page version: **3.x** / [2.x](Test-Framework-Integrations-(v2.x)) / [1.x](Test-Framework-Integrations-(v1.x))
 
 ## LightBDD.NUnit3
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 3.x on:
@@ -45,53 +45,6 @@ The **DefaultProgressNotifier** is used by default to report execution summary f
 The **ParallelProgressNotifierProvider** is used by default to report immediate execution progress for scenarios and features, allowing to track long running tests on CI and Resharper output window.
 
 Please browse [Example.LightBDD.NUnit3](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.NUnit3) project to see it in action and learn more how to run tests from console.
-
-## LightBDD.NUnit2
-**LightBDD** supports [NUnit](http://www.nunit.org/) series 2.x on:
-* .NET Framework (>=4.5)
-
-```c#
-[assembly: LightBddScope]
-
-[Description(
-@"In order to buy products
-As a customer
-I want to add products to basket")]
-[Label("Story-4")]
-public partial class Basket_feature
-{
-    [Scenario]
-    [Label("Ticket-6")]
-    [Category(Categories.Sales)]
-    public void No_product_in_stock()
-    {
-        Runner.RunScenario(
-            Given_product_is_out_of_stock,
-            When_customer_adds_it_to_the_basket,
-            Then_the_product_addition_should_be_unsuccessful,
-            Then_the_basket_should_not_contain_the_product);
-    }
-}
-```
-
-The NUnit [Test] attribute is replaced by [Scenario] attribute, which is required to run the LightBDD scenarios.
-
-The **LightBddScopeAttribute** is present and has to be used in test assembly in order to support LightBDD.
-It is possible to make a subclass of this attribute and use it instead, which would allow to customize LightBDD configuration.
-
-In addition to standard LightBDD behavior a following list of NUnit specific features/types are supported:
-
-* **DescriptionAttribute** - this attribute is recognized and have the same meaning like LightBDD **FeatureDescriptionAttribute**,
-* **CategoryAttribute** - this attribute is recognized and have the same meaning like LightBDD **ScenarioCategoryAttribute** (please note that **ScenarioCategoryAttribute** is not recognized by NUnit),
-* **Assert.Ignore()** and **Assert.Inconclusive()** - those assertions effects with scenario with **Ignored** status.
-
-The **DefaultProgressNotifier** is used by default to report execution progress for scenario and feature progress.
-The progress notification for LightBDD.NUnit2 allows to track long running tests on CI and Resharper output window.
-
-Please browse [Example.LightBDD.NUnit2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.NUnit2) project to see it in action and learn more how to run tests from console.
-
-Limitations:
-* LightBDD.NUnit2 does not support capturing parameterized scenarios. While it is possible to use parameterized scenario methods, the method parameters will not be included in scenario name.
 
 ## LightBDD.MsTest2
 **LightBDD** supports [MSTest.TestFramework](https://www.nuget.org/packages/MSTest.TestFramework) on:

@@ -1,3 +1,5 @@
+Page version: **3.x** / [2.x](Visual-Studio-Extensions-(v2.x))
+
 * [Visual Studio Extensions](#visual-studio-extensions)
   * [Item Templates](#item-templates)
   * [Project Templates](#project-templates)
@@ -27,7 +29,7 @@ For new csproj format it is better to create those classes manually and use code
 
 ## Project Templates
 
-Since LightBDD version 2.5.0, it is possible to use Project Templates to create new LightBDD projects for all supported test frameworks.
+The Project Templates allows to create new LightBDD projects for all supported test frameworks.
 [[images/project_template.png]]
 
 When used, a new project will be created using **new csproj** format and it will contain:
@@ -39,7 +41,7 @@ Each project template has a .NET Framework version and .NET Core version if supp
 
 ## Code snippets
 
-Since LightBDD version 2.5.0, it is possible to use a set of predefined code snippets to generate scenarios and composite steps.
+The extension offers also a set of predefined code snippets to generate scenarios and composite steps.
 
 Here is a list of currently supported snippets:
 * Scenario snippets:

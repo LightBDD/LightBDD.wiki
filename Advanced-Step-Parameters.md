@@ -1,3 +1,5 @@
+Page version: **3.x** / [2.x](Advanced-Step-Parameters-(v2.x))
+
 * [Inline Verifiable Parameters](#inline-verifiable-parameters)
   * [Verifiable class characteristics](#verifiable-class-characteristics)
   * [Verifiable class usage example](#verifiable-class-usage-example)

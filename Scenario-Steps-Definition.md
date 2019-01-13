@@ -1,4 +1,4 @@
-Page version: **2.x** / [1.x](Scenario-Steps-Definition-(v1.x))
+Page version: **3.x** / [2.x](Scenario-Steps-Definition-(v2.x)) / [1.x](Scenario-Steps-Definition-(v1.x))
 
 * [Supported step definitions](#supported-step-definitions)
   * [Basic scenarios](#basic-scenarios)
@@ -17,12 +17,12 @@ Page version: **2.x** / [1.x](Scenario-Steps-Definition-(v1.x))
 
 **LightBDD** offers various ways to define scenario steps as well as support various step definitions in order to best balance scenario clarity with development needs.
 
-All currently supported step definitions can be found by using one or more namespaces from the **LightBDD.Framework.Scenarios** namespace.
-When chosen, extension methods defined in the namespace will be will become available for the **Runner** property.
+All currently supported step definitions can be found by using **LightBDD.Framework.Scenarios** namespace.
+When used, extension methods defined in the namespace will be will become available for the **Runner** property.
 
 ### Basic scenarios
 
-Namespace: **LightBDD.Framework.Scenarios.Basic**
+Namespace: **LightBDD.Framework.Scenarios**
 
 Basic scenarios offers the best clarity at the cost of functionality:
 
@@ -51,7 +51,7 @@ The example of basic scenarios can be found [here](https://github.com/LightBDD/L
 
 ### Extended scenarios
 
-Namespace: **LightBDD.Framework.Scenarios.Extended**
+Namespace: **LightBDD.Framework.Scenarios**
 
 Extended scenarios offers more flexibility than basic equivalents:
 * they support parameterized steps,
@@ -109,7 +109,7 @@ The example of extended, parameterized scenario can be found [here](https://gith
 
 ### Contextual scenarios
 
-Namespace: **LightBDD.Framework.Scenarios.Contextual**
+Namespace: **LightBDD.Framework.Scenarios**
 
 Normally, the scenarios are executing with no additional context and the step methods are defined in the test class.
 Sometimes, it is required however to execute the scenarios with an additional context:
@@ -129,7 +129,7 @@ Please note that instances of the context will be created just before scenario e
 While the extension methods available in this namespace do not allow to run scenarios, they allow to modify scenarios to be contextual, which can be later used by other scenario types.
 
 #### Disposable context
-Since version 2.3.3, LightBDD can dispose the context implementing `IDisposable` interface when it is no longer needed.
+The LightBDD can dispose the context implementing `IDisposable` interface when it is no longer needed.
 
 The `WithContext` methods have been extended with new behavior where:
 * the `.WithContext<MyContext>()` will **always** dispose disposable context instances,
@@ -137,7 +137,7 @@ The `WithContext` methods have been extended with new behavior where:
 * the `.WithContext(() => new MyContext())` will **dispose context by default** as factory method is being passed indicating that it will produce a new instance on each call. Similarly to method above, it is possible to change default behavior and make context not disposed by calling `.WithContext(() => new MyContext(), false)`.
 
 #### Dependency injection
-Since version 2.4.0, LightBDD supports DI containers and dependency injection for the context instances, where the `WithContext<T>()` methods has been modified to use DI container to instantiate the `T` instance.
+Finally, the LightBDD supports DI containers and dependency injection for the context instances, where the `WithContext<T>()` methods has been modified to use DI container to instantiate the `T` instance.
 
 To learn more about dependency injection in LightBDD, please read [DI Containers](DI-Containers) section.
 
@@ -196,19 +196,18 @@ The example of contextual scenarios can be found [here](https://github.com/Light
 
 ### Fluent scenarios
 
-Namespace: **LightBDD.Framework.Scenarios.Fluent**
+Namespace: **LightBDD.Framework.Scenarios**
 
-Since 2.3.0 version, it is possible to define scenarios in a fluent way and mix basic, extended, async and sync steps together, however at the cost of test readability. 
-
+Another way to define scenarios is fluent way, allowing to mix basic, extended, compact, async and sync steps together, however at the cost of test readability.  
 The use case for fluent scenario definitions is when the scenario is constructed in a programmatic manner (like when number of steps varies on input data or other dynamic reasons).
+
+_Note: Scenarios defined in fluent way can have `async void` steps, unlike scenarios run with `Runner.RunsScenario()` method._
 
 Example code:
 
 ```c#
 using LightBDD.Framework;
-using LightBDD.Framework.Scenarios.Basic;
-using LightBDD.Framework.Scenarios.Extended;
-using LightBDD.Framework.Scenarios.Fluent;
+using LightBDD.Framework.Scenarios;
 using LightBDD.NUnit3;
 
 /* .. */
@@ -218,7 +217,6 @@ using LightBDD.NUnit3;
 public async Task Browsing_invoices()
 {
     await Runner
-        .NewScenario()
         .AddAsyncSteps(
             _ => Given_invoice("Invoice-1"),
             _ => Given_invoice("Invoice-2"))
@@ -231,18 +229,18 @@ public async Task Browsing_invoices()
 ```
 
 The fluent scenario definition is:
-* initiated with `.NewScenario()` method that can be called directly on `Runner` or `Runner.WithContext(/* ... */)`,
+* initiated with any `.AddSteps()` / `.AddAsyncSteps()` method that can be called directly on `Runner` or `Runner.WithContext(/* ... */)`,
 * finished with `.RunAsync()` that executes the scenario.
 
-_Note: The basic syntax is available only if `.NewScenario()` is called without context._
+_Note: The basic syntax is available only if no `Runner.WithContext(/* ... */)` was used._
 
 To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_history_feature.cs).
 
 ### Compact scenarios
 
-Namespace: **LightBDD.Framework.Scenarios.Compact**, **LightBDD.Framework.Scenarios.Fluent**
+Namespace: **LightBDD.Framework.Scenarios**
 
-Since 2.5.0 version, it is possible to use compact steps to create self-contained scenarios.
+The compact steps syntax is designed to create self-contained scenarios.
 
 The compact scenarios can be useful to produce more low-level, unit-test like scenarios, where decreased readability caused by keeping step implementation details within scenario method is an acceptable trade-off to the compact nature of the scenario.
 
@@ -250,8 +248,7 @@ Example code:
 
 ```c#
 using LightBDD.Framework;
-using LightBDD.Framework.Scenarios.Compact;
-using LightBDD.Framework.Scenarios.Fluent;
+using LightBDD.Framework.Scenarios;
 
 /*...*/
 
@@ -353,12 +350,12 @@ The following table summarizes the differences between synchronous and asynchron
   Expected Runner usage: `await Runner.RunScenarioAsync(...)` or `return Runner.RunScenarioAsync(...)`<br>
   Availability: basic / extended scenarios
 
-* **Task RunScenarioActionsAsync(...)**<br>
-  Runs scenario asynchronously. Allows mixing of synchronous (`void`) and asynchronous (`async void`) steps. The scenario execution has to be awaited.<br>
-  The usage example of `RunScenarioActionsAsync(...)` can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Basket_feature.cs).<br><br>
+* **Task RunAsync(...)** (fluent syntax)<br>
+  Runs scenario asynchronously but allows mixing of synchronous (`void`) and asynchronous (`async void` / `Task`) steps. The scenario execution has to be awaited.<br>
+  The usage example of `RunAsync(...)` can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Basket_feature.cs).<br><br>
 
-  Expected step signature: `void Given_...()` or `async void Given_...()`<br>
-  Expected Runner usage: `await Runner.RunScenarioActionsAsync(...)` or `return Runner.RunScenarioActionsAsync(...)`<br>
+  Expected step signature: `void Given_...()` or `async void Given_...()` or `Task Given...()`<br>
+  Expected Runner usage: `await Runner.AddSteps(...).RunAsync(...)` or `return Runner.AddSteps(...).RunAsync(...)`<br>
   Availability: basic / extended scenarios
 
 ## Parameterized scenarios
