@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.0.1](#lightbdd-301)
 * [LightBDD 3.0](#lightbdd-30)
 * [LightBDD 2.5.0](#lightbdd-250)
   * [1. Added Project Templates and Code Snippets to VSIX](#1-added-project-templates-and-code-snippets-to-vsix)
@@ -53,6 +54,10 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.0.1
+
+This release is a quick fix of [#177](https://github.com/LightBDD/LightBDD/issues/177) where scenarios build fluently were not executing properly.
 
 ### LightBDD 3.0
 
