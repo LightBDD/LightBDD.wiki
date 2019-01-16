@@ -50,7 +50,7 @@ _Note: Please note that classes containing scenario methods have been renamed an
 
 ### Migrating configuration namespaces
 
-With LightBDD 3.x, all the configuration extensions are places either in `LightBDD.Core.Configuration` or `LightBDD.Framework.Configuration` namespace.
+With LightBDD 3.x, all the configuration extensions are placed either in `LightBDD.Core.Configuration` or `LightBDD.Framework.Configuration` namespace.
 Please read [LightBDD Configuration > Configurable LightBDD features](LightBDD-Configuration#configurable-lightbdd-features) to learn new namespace location of given feature config.
 
 ### Removed namespaces
