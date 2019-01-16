@@ -22,7 +22,6 @@
 * [[Extending Test Behavior]]
 * [[Test Framework Integrations]]
   * [NUnit 3](Test-Framework-Integrations#lightbddnunit3)
-  * [NUnit 2](Test-Framework-Integrations#lightbddnunit2)
   * [XUnit 2](Test-Framework-Integrations#lightbddxunit2)
   * [MsTest 2](Test-Framework-Integrations#lightbddmstest2)
   * [Fixie 2](Test-Framework-Integrations#lightbddfixie2)
