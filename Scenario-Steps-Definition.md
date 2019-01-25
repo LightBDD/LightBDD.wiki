@@ -44,7 +44,7 @@ Scenario steps are defined as an array of delegates to step methods, where each 
 * is a test class instance or a static method,
 * is returning void,
 * is parameterless,
-* cannot be a lambda expression nor anonymous method (while this constraint would not be enforced, when violated, the step name would be incorrectly determined),
+* cannot be a lambda expression nor anonymous method,
 * does not support contextual scenarios.
 
 The example of basic scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Login_feature.cs).
