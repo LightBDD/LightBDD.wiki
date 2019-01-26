@@ -1,13 +1,13 @@
 Page version: **3.x** / [2.x](Migrating-LightBDD-Versions-(v2.x))
 
 * [Migrating LightBDD 2.x to 3.x](#migrating-lightbdd-1x-to-2x)
-* [Installing LightBDD 3.x](#installinglightbdd-3x)
-* [Migrating LightBDD.NUnit2 to LightBDD.NUnit3](#migrating-lightbddnunit2-to-lightbddnunit3)
-* [Migrating scenario namespaces](#migrating-scenario-namespaces)
-* [Migrating configuration namespaces](#migrating-configuration-namespaces)
-* [Removed namespaces](#removed-namespaces)
-* [Migrating fluent scenarios](#migrating-fluent-scenarios)
-* [Migrating Runner.RunScenarioActionsAsync](#migrating-runnerrunscenarioactionsasync)
+  * [Installing LightBDD 3.x](#installinglightbdd-3x)
+  * [Migrating LightBDD.NUnit2 to LightBDD.NUnit3](#migrating-lightbddnunit2-to-lightbddnunit3)
+  * [Migrating scenario namespaces](#migrating-scenario-namespaces)
+  * [Migrating configuration namespaces](#migrating-configuration-namespaces)
+  * [Removed namespaces](#removed-namespaces)
+  * [Migrating fluent scenarios](#migrating-fluent-scenarios)
+  * [Migrating Runner.RunScenarioActionsAsync](#migrating-runnerrunscenarioactionsasync)
 * [Uncovered changes](#uncovered-changes)
 
 ## Migrating LightBDD 2.x to 3.x
@@ -59,13 +59,13 @@ In addition to namespaces mentioned above, a following list of namespaces should
 * `using LightBDD.Framework.Commenting;`,
 * `using LightBDD.Framework.Dependencies;`.
 
-## Migrating fluent scenarios
+### Migrating fluent scenarios
 
 With LightBDD 3.x, the `Runner` offers fluent scenario syntax by default and because of that, there is no more `NewScenario()` method.
 
 All scenarios such as `Runner.NewScenario().AddSteps(...).RunAsync()` should be changed to `Runner.AddSteps(...).RunAsync()`
 
-## Migrating Runner.RunScenarioActionsAsync
+### Migrating Runner.RunScenarioActionsAsync
 
 With LightBDD 3.x, the `Runner` no longer offers `RunScenarioActionsAsync()` method and scenarios using it should be migrated to fluent syntax.
 
