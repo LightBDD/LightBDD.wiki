@@ -141,7 +141,7 @@ To learn more about dependency injection in LightBDD, please read [DI Containers
 
 #### Extended scenarios with scenario context
 
-The extended scenario types works well from contextual scenarios allowing to execute scenarios with additional context.
+The extended scenario syntax works very well with contextual scenarios, allowing to execute steps within additional context.
 
 ```c#
 Runner.WithContext<ContactsManagementContext>().RunScenario(
