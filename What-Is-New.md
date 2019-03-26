@@ -57,7 +57,7 @@
 
 ### LightBDD 3.0.1
 
-This release is a quick fix of [#177](https://github.com/LightBDD/LightBDD/issues/177) where scenarios build fluently were not executing properly.
+This release is a quick fix of [#177](https://github.com/LightBDD/LightBDD/issues/177) where scenarios built fluently were not executing properly.
 
 ### LightBDD 3.0
 
