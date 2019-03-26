@@ -3,12 +3,12 @@ Page version: **3.x** / [2.x](Scenario-Steps-Definition-(v2.x)) / [1.x](Scenario
 * [Supported step definitions](#supported-step-definitions)
   * [Basic scenarios](#basic-scenarios)
   * [Extended scenarios](#extended-scenarios)
+  * [Fluent scenarios](#fluent-scenarios)
+  * [Compact scenarios](#compact-scenarios)
   * [Contextual scenarios](#contextual-scenarios)
     * [Disposable context](#disposable-context)
     * [Dependency injection](#dependency-injection)
     * [Extended scenarios with scenario context](#extended-scenarios-with-scenario-context)
-  * [Fluent scenarios](#fluent-scenarios)
-  * [Compact scenarios](#compact-scenarios)
 * [Steps auto-grouping](#steps-auto-grouping)
 * [Asynchronous scenario step execution](#asynchronous-scenario-step-execution)
 * [Parameterized scenarios](#parameterized-scenarios)
@@ -107,6 +107,85 @@ The rules for formatting parameterized step name are described in [Formatting Pa
 
 The example of extended, parameterized scenario can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_feature.cs).
 
+### Fluent scenarios
+
+Namespace: **LightBDD.Framework.Scenarios**
+
+Another way to define scenarios is fluent way, allowing to mix basic, extended, compact, async and sync steps together, however at the cost of test readability.  
+The use case for fluent scenario definitions is when the scenario is constructed in a programmatic manner (like when number of steps varies on input data or other dynamic reasons).
+
+_Note: Scenarios defined in fluent way can have `async void` steps, unlike scenarios run with `Runner.RunsScenario()` method._
+
+Example code:
+
+```c#
+using LightBDD.Framework;
+using LightBDD.Framework.Scenarios;
+using LightBDD.NUnit3;
+
+/* .. */
+
+[Label("Ticket-14")]
+[Scenario]
+public async Task Browsing_invoices()
+{
+    await Runner
+        .AddAsyncSteps(
+            _ => Given_invoice("Invoice-1"),
+            _ => Given_invoice("Invoice-2"))
+        .AddSteps(
+            When_I_request_all_historical_invoices)
+        .AddSteps(
+            _ => Then_I_should_see_invoices("Invoice-1", "Invoice-2"))
+        .RunAsync();
+}
+```
+
+The fluent scenario definition is:
+* initiated with any `.AddSteps()` / `.AddAsyncSteps()` method that can be called directly on `Runner` or `Runner.WithContext(/* ... */)`,
+* finished with `.RunAsync()` that executes the scenario.
+
+_Note: The basic syntax is available only if no `Runner.WithContext(/* ... */)` was used._
+
+To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_history_feature.cs).
+
+### Compact scenarios
+
+Namespace: **LightBDD.Framework.Scenarios**
+
+The compact steps syntax is designed to create self-contained scenarios.
+
+The compact scenarios can be useful to produce more low-level, unit-test like scenarios, where decreased readability caused by keeping step implementation details within scenario method is an acceptable trade-off to the compact nature of the scenario.
+
+Example code:
+
+```c#
+using LightBDD.Framework;
+using LightBDD.Framework.Scenarios;
+
+/*...*/
+
+[Scenario]
+public async Task Adding_numbers()
+{
+    Calculator calc = null;
+    var result = 0;
+
+    await Runner
+        .AddStep("Given calculator", _ => calc = new Calculator())
+        .AddStep("When I add two numbers", _ => result = calc.Add(3, 5))
+        .AddStep("Then I should get an expected result", _ => Assert.Equal(8, result))
+        .RunAsync();
+}
+```
+
+Compact step definition:
+* it can be used with [composite steps](Composite-Steps-Definition) and [fluent scenarios](#fluent-scenarios),
+* `AddStep()` / `AddAsyncStep()` adds one step at a time, where step consists of **textual name** and **action** to execute,
+* can be used with contextual scenarios/composites, where context is accessible by step action argument.
+
+Please note that [steps auto-grouping](#steps-auto-grouping) behavior is applicable to compact steps, which means that provided step names will be parsed the same way as for other syntax.
+
 ### Contextual scenarios
 
 Namespace: **LightBDD.Framework.Scenarios**
@@ -191,85 +270,6 @@ Scenario steps are defined in the same way as for regular [Extended scenarios](#
 * context is instantiated before scenario execution and passed to each lambda delegate (it is shared with all steps of this scenario).
 
 The example of contextual scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Contacts_management.cs) and [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Product_spedition_feature.cs).
-
-### Fluent scenarios
-
-Namespace: **LightBDD.Framework.Scenarios**
-
-Another way to define scenarios is fluent way, allowing to mix basic, extended, compact, async and sync steps together, however at the cost of test readability.  
-The use case for fluent scenario definitions is when the scenario is constructed in a programmatic manner (like when number of steps varies on input data or other dynamic reasons).
-
-_Note: Scenarios defined in fluent way can have `async void` steps, unlike scenarios run with `Runner.RunsScenario()` method._
-
-Example code:
-
-```c#
-using LightBDD.Framework;
-using LightBDD.Framework.Scenarios;
-using LightBDD.NUnit3;
-
-/* .. */
-
-[Label("Ticket-14")]
-[Scenario]
-public async Task Browsing_invoices()
-{
-    await Runner
-        .AddAsyncSteps(
-            _ => Given_invoice("Invoice-1"),
-            _ => Given_invoice("Invoice-2"))
-        .AddSteps(
-            When_I_request_all_historical_invoices)
-        .AddSteps(
-            _ => Then_I_should_see_invoices("Invoice-1", "Invoice-2"))
-        .RunAsync();
-}
-```
-
-The fluent scenario definition is:
-* initiated with any `.AddSteps()` / `.AddAsyncSteps()` method that can be called directly on `Runner` or `Runner.WithContext(/* ... */)`,
-* finished with `.RunAsync()` that executes the scenario.
-
-_Note: The basic syntax is available only if no `Runner.WithContext(/* ... */)` was used._
-
-To see example usage, please check [Invoice_history_feature.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_history_feature.cs).
-
-### Compact scenarios
-
-Namespace: **LightBDD.Framework.Scenarios**
-
-The compact steps syntax is designed to create self-contained scenarios.
-
-The compact scenarios can be useful to produce more low-level, unit-test like scenarios, where decreased readability caused by keeping step implementation details within scenario method is an acceptable trade-off to the compact nature of the scenario.
-
-Example code:
-
-```c#
-using LightBDD.Framework;
-using LightBDD.Framework.Scenarios;
-
-/*...*/
-
-[Scenario]
-public async Task Adding_numbers()
-{
-    Calculator calc = null;
-    var result = 0;
-
-    await Runner
-        .AddStep("Given calculator", _ => calc = new Calculator())
-        .AddStep("When I add two numbers", _ => result = calc.Add(3, 5))
-        .AddStep("Then I should get an expected result", _ => Assert.Equal(8, result))
-        .RunAsync();
-}
-```
-
-Compact step definition:
-* it can be used with [composite steps](Composite-Steps-Definition) and [fluent scenarios](#fluent-scenarios),
-* `AddStep()` / `AddAsyncStep()` adds one step at a time, where step consists of **textual name** and **action** to execute,
-* can be used with contextual scenarios/composites, where context is accessible by step action argument.
-
-Please note that [steps auto-grouping](#steps-auto-grouping) behavior is applicable to compact steps, which means that provided step names will be parsed the same way as for other syntax.
 
 ## Steps auto-grouping
 
