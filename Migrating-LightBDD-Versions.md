@@ -1,6 +1,6 @@
 Page version: **3.x** / [2.x](Migrating-LightBDD-Versions-(v2.x))
 
-* [Migrating LightBDD 2.x to 3.x](#migrating-lightbdd-1x-to-2x)
+* [Migrating LightBDD 2.x to 3.x](#migrating-lightbdd-2x-to-3x)
   * [Installing LightBDD 3.x](#installinglightbdd-3x)
   * [Migrating LightBDD.NUnit2 to LightBDD.NUnit3](#migrating-lightbddnunit2-to-lightbddnunit3)
   * [Migrating scenario namespaces](#migrating-scenario-namespaces)
