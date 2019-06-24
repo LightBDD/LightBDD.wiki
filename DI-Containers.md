@@ -105,7 +105,7 @@ public class My_feature: FeatureFixture
 
   private void Given_an_api_client()
   {
-    _apiClient = StepExecution.GetScenarioDependencyResolver().Resolve<ApiClient>();
+    _apiClient = StepExecution.Current.GetScenarioDependencyResolver().Resolve<ApiClient>();
   }
 }
 ```
@@ -138,7 +138,7 @@ class MyStepDecorator : IStepDecorator
 }
 ```
 
-Please note that unlike `StepExecution.GetScenarioDependencyResolver()`, the `DependencyResolver` property of step decorator will return a current scope resolver (so will work properly for composite steps).
+Please note that unlike `StepExecution.Current.GetScenarioDependencyResolver()`, the `DependencyResolver` property of step decorator will return a current scope resolver (so will work properly for composite steps).
 
 # DI implementations
 
