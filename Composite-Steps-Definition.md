@@ -1,10 +1,10 @@
 Page version: **3.x** / [2.x](Composite-Steps-Definition-(v2.x))
 
-Since version 2.2.0 it is possible to define composite steps that are made of other steps.
+With LightBDD it is possible to define composite steps that are made of other steps.
 
-The composite steps may be found useful in complex, long running scenarios (like end-to-end tests) where scenario high-level steps are composed of set of sub-steps. Normally, such complex steps explicitly call a set of methods (usually other existing steps) to perform actions. The composite step gives the same behavior but with higher granularity and detail, as all of sub-steps used in composition would be included in progress notification and reports.
+The composite steps may be found useful in complex, long-running scenarios (like end-to-end tests) where scenario high-level steps are composed of a set of sub-steps. Normally, such complex steps explicitly call a set of methods (usually other existing steps) to perform actions. The composite step gives the same behavior but with higher granularity and detail, as all of the sub-steps used in composition would be included in progress notification and reports.
 
-When composite step is executed, all sub-steps are executed in declaration order making parent step passing if all are successful. The sub-steps will be included in progress notification as well as in final execution reports, where step number will consist of step number in composite step prefixed by parent step number. It is possible to make multiple level composite steps i.e. use composite step as a sub-step of higher level composite step.
+When the composite step is executed, all sub-steps are executed in declaration order making parent step passing if all are successful. The sub-steps will be included in progress notification as well as in final execution reports, where step number will consist of step number in composite step prefixed by parent step number. It is possible to make multiple level composite steps i.e. use the composite step as a sub-step of higher-level composite step.
 
 ## Composite step definition
 
@@ -36,13 +36,13 @@ Please note that `CompositeStep.DefineNew()` returns a composite builder with fl
 
 To learn more about basic, extended and contextual steps, please read [Scenario Steps Definition](Scenario-Steps-Definition) as the concept is identical.
 
-_Note: The `CompositeStep.DefineNew()...Build()` does not execute sub-steps but just creates a definition of the composite. The specified sub-steps are executed by the engine just after parent step method returns. It may sound a bit confusing but allows to predefine composite steps and reuse them in various steps as well as properly build a step hierarchy to render progress and report._
+_Note: The `CompositeStep.DefineNew()...Build()` does not execute sub-steps but just creates a definition of the composite. The specified sub-steps are executed by the engine just after the parent step method returns. It may sound a bit confusing but allows to predefine composite steps and reuse them in various steps as well as properly build a step hierarchy to render progress and report._
 
 ## Using composite steps
 
 Composite steps can be used to describe scenarios in the same way as regular steps:
 * the [extended scenario](Scenario-Steps-Definition#extended-scenarios) syntax fully supports composite steps,
-* the [basic scenario](Scenario-Steps-Definition#basic-scenarios) syntax supports composite steps only if `RunScenarioAsync` method is used due to fact that others will not accept non-void steps.
+* the [basic scenario](Scenario-Steps-Definition#basic-scenarios) syntax supports composite steps only if `RunScenarioAsync` method is used due to the fact that others will not accept non-void steps.
 
 Example usage:
 ```c#
