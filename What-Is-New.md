@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.1](#lightbdd-31)
 * [LightBDD 3.0.1](#lightbdd-301)
 * [LightBDD 3.0](#lightbdd-30)
 * [LightBDD 2.5.0](#lightbdd-250)
@@ -54,6 +55,13 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.1.0
+
+This release includes only one change, [#191](https://github.com/LightBDD/LightBDD/issues/191) which extends `IScenarioInfo` and `IStepInfo` interfaces with `Parent` property that allows navigating up the stack and obtain details of what scenario runs the current step or what feature contains the current scenario.  
+In addition to that change, the `IFeatureInfo`, `IScenarioInfo` and `IStepInfo` interfaces are extended also with an unique `RuntimeId` GUID.
+
+Both changes should make the custom integrations using [progress notification](https://github.com/LightBDD/LightBDD/wiki/Test-Progress-Notification), [report generation](https://github.com/LightBDD/LightBDD/wiki/Generating-Reports) and [decorators](https://github.com/LightBDD/LightBDD/wiki/Extending-Test-Behavior) more flexible.
 
 ### LightBDD 3.0.1
 
