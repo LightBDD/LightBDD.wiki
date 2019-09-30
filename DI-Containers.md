@@ -17,9 +17,9 @@ Page version: **3.x** / [2.x](DI-Containers-(v2.x))
 # DI containers support
 
 LightBDD offers support for DI containers, simplifying dependencies management between scenario and step contexts.
-The main scenario for DI is to resolve context instances for the [contextual scenarios](Scenario-Steps-Definition#contextual-scenarios) and [contextual composite steps](Composite-Steps-Definition), however it is also possible to use DI in standard scenarios.
+The main scenario for DI is to resolve context instances for the [contextual scenarios](Scenario-Steps-Definition#contextual-scenarios) and [contextual composite steps](Composite-Steps-Definition), however, it is also possible to use DI in standard scenarios.
 
-By default, LightBDD uses a very basic implementation of DI container (that does not require any package dependencies), however it offers also few integrations with mature DI implementations.
+By default, LightBDD uses a very basic implementation of DI container (that does not require any package dependencies), however, it offers also few integrations with mature DI implementations.
  
 ## How does DI work in LightBDD
 
@@ -33,11 +33,11 @@ The root container is disposed after LightBDD finish execution of all scenarios,
 
 ### Container scopes
 
-For every scenario, a new container scope is instantiated, that is later used to resolve any dependencies needed by the scenario. The lifespan of that scope is the scenario, where any new instances resolved within the scope will have a chance to be disposed after scenario finish (depending on the configuration and container implementation).
+For every scenario, a new container scope is instantiated, which is later used to resolve any dependencies needed by the scenario. The lifespan of that scope is the scenario, where any new instances resolved within the scope will have a chance to be disposed after scenario finish (depending on the configuration and container implementation).
 
 Similarly to scenarios, a new container scope is also created for every [composite step](Composite-Steps-Definition) (no matter if it uses own context or not).
 
-When scope is created, it is shared between all steps belonging to the scenario or composite step.
+When a scope is created, it is shared between all steps belonging to the scenario or composite step.
 
 Finally, container scopes are hierarchical, which means that they are aware of their parent and depending on configuration can use dependencies specified in higher scopes for injections.
 
@@ -62,11 +62,11 @@ Please check [DI implementations](#di-implementations) section to learn how to i
 
 ## Using DI containers in contextual scenarios
 
-The contextual scenarios and composite steps are the places where DI can be used in most seamless way.
+The contextual scenarios and composite steps are the places where DI can be used in the most seamless way.
 
-The parameter-less versions of `WithContext<T>()` methods use DI to instantiate the `T` context, and are capable of instantiating context having parameterized constructors.
+The parameter-less versions of `WithContext<T>()` methods use DI to instantiate the `T` context and are capable of instantiating context having parameterized constructors.
 
-Let's look at following code:
+Let's look at the following code:
 ```c#
 public class MyContext
 {
@@ -110,9 +110,11 @@ public class My_feature: FeatureFixture
 }
 ```
 
-Please note that this method will fail with exception if used outside of the step method.
+Please note that this method will fail with an exception if used outside of the step method.
 
-Please note also that this method will always return the scenario-scope resolver object, even if called from composite step.
+Please note also that this method will always return the scenario-scope resolver object, even if called from the composite step.
+
+To access `Resolve<>()` method, please add `using LightBDD.Core.Dependencies;`.
 
 ## Access to DI container from decorators
 
@@ -146,18 +148,18 @@ Please note that unlike `StepExecution.Current.GetScenarioDependencyResolver()`,
 
 The default DI container (called also `BasicDependencyContainer`) is used by LightBDD if no DI is configured.
 
-It offers following features:
-* allows to resolve types (classes and structures) with 1 public constructor,
+It offers the following features:
+* allows resolving types (classes and structures) with 1 public constructor,
 * supports constructor dependency injections,
 * supports singleton registrations, 
-* supports disposal of dependencies upon disposal, if dependency implements IDisposable interface,
+* supports disposing dependencies upon its disposal, if dependency implements `IDisposable` interface,
 * supports container scopes.
 
-To use `BasicDependencyContainer` no additional configuration, nor explicit types registration is needed. Upon type resolution, it will analyze it's constructor and try to resolve all dependencies by either:
+To use `BasicDependencyContainer` no additional configuration, nor explicit types registration is needed. Upon type resolution, it will analyze its constructor and try to resolve all dependencies by either:
 * returning the registered singleton instance (if configured),
-* instantiating the dependency using it's constructor.
+* instantiating the dependency using its constructor.
 
-Please note that `BasicDependencyContainer` only operates on concrete types, so it does not support automatic instantiation of interfaces or abstract classes, unless they are explicitly registered.
+Please note that `BasicDependencyContainer` only operates on concrete types, so it does not support automatic instantiation of interfaces or abstract classes unless they are explicitly registered.
 
 To register singletons in `BasicDependencyContainer` a following code is needed:
 
@@ -173,16 +175,16 @@ protected override void OnConfigure(LightBddConfiguration configuration)
 }
 ```
 
-Please note that `RegistrationOptions` allows to customize the registration, where:
+Please note that `RegistrationOptions` allows customizing the registration, where:
 * `new RegistrationOptions()` means registering type as self, where DI should dispose it if it implements `IDisposable` interface,
 * `.ExternallyOwned()` means that type should never be disposed by DI,
-* `.As<T>()` allows to register the type as base class or interface.
+* `.As<T>()` allows to register the type as a base class or interface.
 
 ## LightBDD.Autofac
 
 For the scenarios where more advanced DI is needed, it is possible to install the `LightBDD.Autofac` package and use `Autofac` DI.
 
-To install the `Autofac` DI, one of following code is needed:
+To install the `Autofac` DI, one of the following code is needed:
 ```c#
 protected override void OnConfigure(LightBddConfiguration configuration)
 {
@@ -234,12 +236,12 @@ protected override void OnConfigure(LightBddConfiguration configuration)
 
 There are scenarios where some heavy dependencies have to be used (such as selenium drivers). Their characteristic is that they can be used by 1 test at a time and they are very costly to create.
 
-The `ResourcePool<T>` class fits well to this scenario. It allows to create a pool of such objects that will be lent for the scenario execution (via `ResourceHandle<T>`), and given back after the test is done.
+The `ResourcePool<T>` class fits well in this scenario. It allows to create a pool of such objects that will be lent for the scenario execution (via `ResourceHandle<T>`) and given back after the test is done.
 
 ### ResourcePool
 The `ResourcePool<T>` can be initialized in 2 ways:
-* `ResourcePool(TResource[] resources, bool takeOwnership = true)` creates the pool with pre-set array of resources, where `takeOwnership` flag specifies if pool is responsible for disposing the resources,
-* `ResourcePool(Func<TResource> resourceFactory, int limit = int.MaxValue)` creates the pool with resource factory function being able to instantiate new resource and `limit` parameter specifying maximum number of resources that can be managed by the pool. In this mode, the pool will start with no resources, where the resources will be instantiated on request, up to the specified limit.
+* `ResourcePool(TResource[] resources, bool takeOwnership = true)` creates the pool with a pre-set array of resources, where `takeOwnership` flag specifies if the pool is responsible for disposing the resources,
+* `ResourcePool(Func<TResource> resourceFactory, int limit = int.MaxValue)` creates the pool with resource factory function being able to instantiate new resource and `limit` parameter specifying a maximum number of resources that can be managed by the pool. In this mode, the pool will start with no resources, where the resources will be instantiated on request, up to the specified limit.
 
 ### ResourceHandle
 
@@ -247,13 +249,13 @@ To use the `ResourcePool<T>`, a handle has to be created by one of the following
 * `ResourceHandle<TResource> handle = pool.CreateHandle();`
 * `ResourceHandle<TResource> handle = new ResourceHandle(pool);`
 
-The `ResourceHandle<T>` allows to obtain the resource from the pool via `Task<TResource> ObtainAsync()` method, where the resource is being obtained during first call to `ObtainAsync()` while subsequent calls returns the same instance of the resource.
+The `ResourceHandle<T>` allows obtaining the resource from the pool via `Task<TResource> ObtainAsync()` method, where the resource is being obtained during the first call to `ObtainAsync()` while subsequent calls return the same instance of the resource.
 
-The `ObtainAsync()` method works in following way:
-* returns the resource, if handle already have it obtained via previous call to `ObtainAsync()`, otherwise
+The `ObtainAsync()` method works in the following way:
+* returns the resource, if handle already have it obtained via the previous call to `ObtainAsync()`, otherwise
 * if resource pool has free resources, it obtains the first one, taking it off the pool, otherwise
-* if resource pool has method to create resource and the limit has not been reached yet, it obtains it by requesting a new resource to be created, otherwise
-* it will await until any resource get returned to the pool or until timeout (if specified).
+* if resource pool has a method to create resource and the limit has not been reached yet, it obtains it by requesting a new resource to be created, otherwise
+* it will await until any resource gets returned to the pool or until timeout (if specified).
 
 *Note:* There is a `Task<TResource> ObtainAsync(CancellationToken token)` overload, allowing to specify the cancellation token.
 
