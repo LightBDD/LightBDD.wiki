@@ -14,14 +14,14 @@ Page version: **3.x** / [2.x](Advanced-Step-Parameters-(v2.x))
 
 ## Inline Verifiable Parameters
 
-LightBDD offers `Verifiable<T>` (`LightBDD.Framework.Parameters` namespace) that, when used as step method parameter, allows to:
+LightBDD offers `Verifiable<T>` (`LightBDD.Framework.Parameters` namespace) that, when used as a step method parameter, allows to:
 * perform verification of all step parameters before failing the step,
 * report parameter validation failure in the step name, rather than in the summary block,
 * highlight verification success/failure in HTML reports in different colors. 
 
 ### Verifiable class characteristics
 
-The `Verifiable<T>` class represents a verifiable expectation of type `T` that has to be fulfilled by actual value passed to the instance within the step method body.
+The `Verifiable<T>` class represents a verifiable expectation of type `T` that has to be fulfilled by the actual value passed to the instance within the step method body.
 
 **Instantiation**
 
@@ -31,7 +31,7 @@ The class bases on [expectation expressions](Expectation-Expressions) and it can
 * from `IExpectation<T>` by using `ToVerifiable()` method, e.g. `var lessThan5 = Expect.To.BeLessThan(5).ToVerifiable()`,
 * via constructor from `IExpectation<T>`, e.g. `var notEmpty = new Verifiable<string>(Expect.To.Not.BeEmpty())`.
 
-The `Expectation` property allows to retrieve the expectation of the verifiable instance.
+The `Expectation` property allows retrieving the expectation of the verifiable instance.
 
 **Setting actual value**
 
@@ -40,8 +40,8 @@ The instance of `Verifiable<T>` offers a following set of methods allowing to se
 * `Verifiable<T> SetActual(Func<T> valueFn)` - evaluates the `valueFn` and sets the actual value, but also captures the exception if `valueFn` throws any, where the method itself will return without re-throw,
 * `Task<Verifiable<T>> SetActualAsync(Func<Task<T>> valueFn)` - asynchronously evaluates the `valueFn` and sets the actual value; like method above, it also captures exceptions thrown by `valueFn`.
 
-When any of `SetActual*` method is called, the actual value is verified against the expectation and the `Status` property is updated to reflect the outcome.  
-None of the above methods throws exceptions, no matter of validation outcome, except the situation when they are called more than once, as `Verifiable<T>` actual value can only be set **once**. Any attempt to set it multiple times will fail with `InvalidOperationException` being thrown.
+When any of the `SetActual*` method is called, the actual value is verified against the expectation and the `Status` property is updated to reflect the outcome.  
+None of the above methods throw exceptions, no matter of validation outcome, except the situation when they are called more than once, as `Verifiable<T>` actual value can only be set **once**. Any attempt to set it multiple times will fail with `InvalidOperationException` being thrown.
 
 **Retrieving actual value**
 
@@ -51,7 +51,7 @@ The `Verifiable<T>` allows to retrieve the actual value by calling `GetActual()`
 * original exception of `valueFn` will be re-thrown if one occurred within `SetActual*` method.
 
 ### Verifiable class usage example
-Let's consider following scenario:
+Let's consider the following scenario:
 
 ```c#
 Runner.RunScenario(
@@ -104,9 +104,9 @@ void Then_I_should_receive_user_with_id_name_surname_and_email(
 }
 ```
 
-When executed, the `SetActual()` methods will perform the comparison against the expectations, however they will not throw in case of failure, allowing whole step to execute.
-The verification outcomes will be captured by LightBDD after step finish where any failures (including situation where `SetActual()` has not been called at all) will:
-* make step to fail,
+When executed, the `SetActual()` methods will perform the comparison against the expectations, however, they will not throw in case of failure, allowing the whole step to execute.
+The verification outcomes will be captured by LightBDD after step finish where any failures (including a situation where `SetActual()` has not been called at all) will:
+* make the step to fail,
 * get included in-line in step name,
 * get included in step error details.
 
@@ -130,13 +130,13 @@ _Please note here that even though the name and surname verification failed, the
 
 ### Verifiable class and Expect.To expressions
 
-The above example based on fact that the `Verifiable<T>` class has an implicit operator, allowing to initialize it with `T` value, i.e.: `Verifiable<int> myVerifiable = 5;`
+The above example based on the fact that the `Verifiable<T>` class has an implicit operator, allowing to initialize it with `T` value, i.e.: `Verifiable<int> myVerifiable = 5;`
 
-Such assignment will make a verifiable instance expecting actual value to be equal `5`.
+Such an assignment will make a verifiable instance expecting the actual value to be equal `5`.
 
 While it is handy for most of the cases, the LightBDD got implemented a set of expressions allowing to make more complex expectations with the usage of `Expect.To.***` expressions (described on [expectation expressions](Expectation-Expressions) wiki page).
 
-Let's see following example:
+Let's see the following example:
 
 ```c#
 Runner.RunScenario(
@@ -165,7 +165,7 @@ LightBDD offers tabular parameters support, offering ways of passing as well as 
 
 ### InputTable
 
-The `InputTable<TRow>` (from `LightBDD.Framework.Parameters` namespace) allows to pass a tabular collection of `TRow` rows to a step method, where the table content will be included in progress notification and in the reports.
+The `InputTable<TRow>` (from `LightBDD.Framework.Parameters` namespace) allows us to pass a tabular collection of `TRow` rows to a step method, where the table content will be included in progress notification and the reports.
 
 As the `InputTable<TRow>` implements `IReadOnlyList<TRow>` interface, it can be used as a normal list to work with its items.
 
@@ -240,8 +240,8 @@ SCENARIO: Retrieving user details
 
 ### VerifiableDataTable
 
-The `VerifiableDataTable<TRow>` is a mixture of `InputTable<TRow>` and `Verifiable<T>` concepts. It allows to define expected collection, which will be compared against actual collection provided in the step method body, similarly to the comparison done in `Verifiable<T>`.  
-Unlike `Verifiable<T>`, the data comparison is performed here on row level (with ability to detect matching, surplus and missing rows) as well as column level (where each cell comparison is reported separately).  
+The `VerifiableDataTable<TRow>` is a mixture of `InputTable<TRow>` and `Verifiable<T>` concepts. It allows defining the expected collection, which will be compared against actual collection provided in the step method body, similarly to the comparison done in `Verifiable<T>`.  
+Unlike `Verifiable<T>`, the data comparison is performed here on row level (with the ability to detect matching, surplus,  and missing rows) as well as column level (where each cell comparison is reported separately).  
 Similarly to `InputTable<TRow>`, the provided parameter value is presented in tabular format in execution progress notifications and reports.
 
 **Instantiation**
@@ -261,7 +261,7 @@ The `VerifiableDataTable<TRow>` offers a set of `SetActual()` methods to specify
 * `void SetActual(Func<TRow, TRow> actualRowLookup)` - it iterates over every expected row and calls `actualRowLookup` function to identify actual row value; This method is useful in scenarios where actual collection is not known, but can be calculated for the expected equivalent;
 * `Task SetActualAsync(Func<TRow, Task<TRow>> actualRowLookup)` - this method works exactly the same way as previous one, except fact that `actualRowLookup` is evaluated asynchronously, where evaluation calls are awaited concurrently with `Task.WhenAll()` (which is suitable for longer lookup calls).
 
-Any exceptions occurring during row or column evaluations are captured and are included in the outcome, but won't cause `SetActual()` method to throw.  
+Any exceptions occurring during a row or column evaluations are captured and are included in the outcome, but won't cause `SetActual()` method to throw.  
 Similarly to `InputTable<TRow>` it is possible to call `SetActual*()` method only once, where any other call will fail with `InvalidOperationException`.
 
 **Row matching**
@@ -279,7 +279,7 @@ _Please note that `SetActual*()` method using `actualRowLookup` function does no
 
 **Key columns**
 
-The key columns are used in row matching as well as in displaying table in the reports / progress.
+The key columns are used in row matching as well as in displaying tables in the reports/progress.
 
 The `VerifiableDataTable<TRow>` can have 0, 1 or more key columns specified, where it is possible to specify them in 2 ways:
 * by creating table with `ToVerifiableDataTable()` extension method executed on `IReadOnlyDictionary<TKey, TValue>`, where `Key` column would have the key flag,
@@ -388,7 +388,7 @@ SCENARIO: Retrieving user details
 
 ### TableValidator
 
-The `TableValidator<TRow>` type allows to specify general expectations for all actual rows without knowing their number - unlike `VerifiableDataTable<TRow>`, this type does not accept expected collection.
+The `TableValidator<TRow>` type allows us to specify general expectations for all actual rows without knowing their number - unlike `VerifiableDataTable<TRow>`, this type does not accept expected collection.
 
 **Initialization**
 
@@ -490,11 +490,11 @@ SCENARIO: Retrieving user details
 
 All of the tabular parameter types are generics of `TRow`, where `TRow` itself may be a class, struct, flat collection or dictionary.
   
-When tables are being created with methods like `Table.For()` / `Table.ExpectData()` / `enumerable.ToTable()` / `enumerable.ToVerifiableDataTable()`, and no further customziation is used, the columns of the table are automatically inferred by LightBDD, where a following rules are used:
-* if row is simple type (primitive, string, object), one column `Item` is inferred and value will be the row object itself,
+When tables are being created with methods like `Table.For()` / `Table.ExpectData()` / `enumerable.ToTable()` / `enumerable.ToVerifiableDataTable()`, and no further customization is used, the columns of the table are automatically inferred by LightBDD, where following rules are used:
+* if the row is a simple type (primitive, string, object), one column `Item` is inferred and value will be the row object itself,
 * if row type implements `IDictionary<string,object>` (which includes `ExpandoObject` type), the dictionary keys will be used as columns and dictionary values as column values,
 * if row type itself is a collection implementing `IList`, the longest collection will be used to generate columns with names like `[N]`; Also the `Length` column will be added to reflect the collection size in that row (if used for `VerifiableDataTable<TRow>`),
-* finally, if none of above is true, the rows type will be scanned for fields and properties which will be used as columns.
+* finally, if none of the above is true, the rows type will be scanned for fields and properties which will be used as columns.
 
 In addition to those rules, if `TRow` is `object`, LightBDD will check if all rows are of the same type and use that type in column detection.
 
