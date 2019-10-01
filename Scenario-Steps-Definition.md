@@ -15,7 +15,7 @@ Page version: **3.x** / [2.x](Scenario-Steps-Definition-(v2.x)) / [1.x](Scenario
 
 ## Supported step definitions
 
-**LightBDD** offers various ways to define scenario steps as well as support various step definitions in order to best balance scenario clarity with development needs.
+**LightBDD** offers various ways to define scenario steps as well as support various step definitions to best balance scenario clarity with development needs.
 
 All currently supported step definitions can be found by using **LightBDD.Framework.Scenarios** namespace.
 When used, extension methods defined in the namespace will be will become available for the **Runner** property.
@@ -24,7 +24,7 @@ When used, extension methods defined in the namespace will be will become availa
 
 Namespace: **LightBDD.Framework.Scenarios**
 
-Basic scenarios offers the best clarity at the cost of functionality:
+Basic scenarios offer the best clarity at the cost of functionality:
 
 ```c#
 Runner.RunScenario(
@@ -47,13 +47,13 @@ Scenario steps are defined as an array of delegates to step methods, where each 
 * cannot be a lambda expression nor anonymous method,
 * does not support contextual scenarios.
 
-The example of basic scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Login_feature.cs).
+An example of basic scenarios can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Login_feature.cs).
 
 ### Extended scenarios
 
 Namespace: **LightBDD.Framework.Scenarios**
 
-Extended scenarios offers more flexibility than basic equivalents:
+Extended scenarios offer more flexibility than basic equivalents:
 * they support parameterized steps,
 * they support contextual scenarios.
 
@@ -101,20 +101,20 @@ The step type can be determined here in two ways:
 * from a lambda parameter `given => ...` which gives more control of defining step type, but leaves the methods with less clear names,
 * from the method name `_ => Given_...` or `x => Given_...` which gives a bit less control of the step type, but makes methods very clear. 
 
-Because of higher method clarity and [Steps auto-grouping](#steps-auto-grouping) feature, the latter approach is suggested as the best.
+Because of the higher method clarity and [Steps auto-grouping](#steps-auto-grouping) feature, the latter approach is suggested as the best.
 
-The rules for formatting parameterized step name are described in [Formatting Parameterized Steps](Formatting-Parameterized-Steps) section.
+The rules for formatting parameterized step names are described in [Formatting Parameterized Steps](Formatting-Parameterized-Steps) section.
 
-The example of extended, parameterized scenario can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_feature.cs).
+The example of the extended, parameterized scenario can be found [here](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Invoice_feature.cs).
 
 ### Fluent scenarios
 
 Namespace: **LightBDD.Framework.Scenarios**
 
-Another way to define scenarios is fluent way, allowing to mix basic, extended, compact, async and sync steps together, however at the cost of test readability.  
-The use case for fluent scenario definitions is when the scenario is constructed in a programmatic manner (like when number of steps varies on input data or other dynamic reasons).
+Scenarios can be also defined wit a fluent API, allowing to mix basic, extended, compact, async and sync steps, however at the cost of test readability.  
+The use case for fluent scenario definitions is when the scenario is constructed in a programmatic manner (like when a number of steps vary on input data or other dynamic reasons).
 
-_Note: Scenarios defined in fluent way can have `async void` steps, unlike scenarios run with `Runner.RunsScenario()` method._
+_Note: Scenarios defined fluently can have `async void` steps, unlike scenarios run with `Runner.RunsScenario()` method._
 
 Example code:
 
@@ -155,7 +155,7 @@ Namespace: **LightBDD.Framework.Scenarios**
 
 The compact steps syntax is designed to create self-contained scenarios.
 
-The compact scenarios can be useful to produce more low-level, unit-test like scenarios, where decreased readability caused by keeping step implementation details within scenario method is an acceptable trade-off to the compact nature of the scenario.
+The compact scenarios can be useful to produce more low-level, unit-test like scenarios, where decreased readability caused by keeping step implementation details within the scenario method is an acceptable trade-off to the compact nature of the scenario.
 
 Example code:
 
@@ -184,7 +184,7 @@ Compact step definition:
 * `AddStep()` / `AddAsyncStep()` adds one step at a time, where step consists of **textual name** and **action** to execute,
 * can be used with contextual scenarios/composites, where context is accessible by step action argument.
 
-Please note that [steps auto-grouping](#steps-auto-grouping) behavior is applicable to compact steps, which means that provided step names will be parsed the same way as for other syntax.
+Please note that [steps auto-grouping](#steps-auto-grouping) behavior is applicable to compact steps, which means that provided step names will be parsed the same way as for other syntaxes.
 
 ### Contextual scenarios
 
@@ -203,7 +203,7 @@ Runner.WithContext(myContext).RunScenario(...);
 Runner.WithContext(() = > new MyContext("abc")).RunScenario(...);
 ```
 
-Please note that instances of the context will be created just before scenario execution, when LightBDD controls the creation of the context.
+Please note that instances of the context will be created just before scenario execution when LightBDD controls the creation of the context.
 
 #### Disposable context
 The LightBDD can dispose the context implementing `IDisposable` interface when it is no longer needed.
@@ -214,13 +214,13 @@ The `WithContext` methods have been extended with new behavior where:
 * the `.WithContext(() => new MyContext())` will **dispose context by default** as factory method is being passed indicating that it will produce a new instance on each call. Similarly to method above, it is possible to change default behavior and make context not disposed by calling `.WithContext(() => new MyContext(), false)`.
 
 #### Dependency injection
-Finally, the LightBDD supports DI containers and dependency injection for the context instances, where the `WithContext<T>()` methods has been modified to use DI container to instantiate the `T` instance.
+Finally, the LightBDD supports DI containers and dependency injection for the context instances, where the `WithContext<T>()` methods have been modified to use DI container to instantiate the `T` instance.
 
 To learn more about dependency injection in LightBDD, please read [DI Containers](DI-Containers) section.
 
 #### Extended scenarios with scenario context
 
-The extended scenario syntax works very well with contextual scenarios, allowing to execute steps within additional context.
+The extended scenario syntax works very well with contextual scenarios, allowing them to execute steps within additional context.
 
 ```c#
 Runner.WithContext<ContactsManagementContext>().RunScenario(
@@ -241,7 +241,7 @@ public class ContactsManagementContext
 }
 ```
 
-Please note that lambda parameter has a single letter `c` name in above example. Any single letter names, including `_` will not participate in step name displayed in progress and final reports.
+Please note that the lambda parameter has a single letter `c` name in the above example. Any single letter names, including `_` will not participate in the step name displayed in progress and final reports.
 
 ```c#
 Runner.WithContext<SpeditionContext>().RunScenario(
@@ -278,7 +278,7 @@ The step type (`given`, `when`, `then`, `setup`) is automatically detected for s
 * [Extended Scenarios](#extended-scenarios) in ```_ => Given_...()``` form, or
 * [Compact scenarios](#compact-scenarios).
 
-It means that scenarios displayed during execution or presented in report files would be presented in a consistent manner.
+It means that scenarios displayed during execution or presented in report files would be presented consistently.
 If consecutive steps have the same step type, all but the first step would be renamed to start with **AND**.
 
 With this behavior, the following scenario:
@@ -325,11 +325,11 @@ configuration.StepTypeConfiguration()
 	.UpdateRepeatedStepReplacement("and also");
 ```
 
-It is possible to disable the auto-grouping by passing empty string as RepeatedStepReplacement.
+It is possible to disable the auto-grouping by passing an empty string as RepeatedStepReplacement.
 
 ## Asynchronous scenario step execution
 
-All currently present scenario types supports asynchronous step execution.
+All currently present scenario types support asynchronous step execution.
 The following table summarizes the differences between synchronous and asynchronous methods:
 
 * **void RunScenario(...)**<br>
@@ -357,11 +357,11 @@ The following table summarizes the differences between synchronous and asynchron
 
 ## Parameterized scenarios
 
-There are use cases where given scenario has to be executed against set of different input parameters. The testing frameworks usually have a capability to parameterize test methods and declare input values with special attributes.
+There are use cases where a given scenario has to be executed against a set of different input parameters. The testing frameworks usually can parameterize test methods and declare input values with special attributes.
 
-LightBDD preserves that capability and allows to use test framework specific mechanisms to parameterize scenarios.
+LightBDD preserves that capability and allows to use of test framework specific mechanisms to parameterize scenarios.
 
-Below, there are few examples of parameterized scenarios:
+Below, there are a few examples of parameterized scenarios:
 
 * LightBDD.NUnit3
   ```c#
