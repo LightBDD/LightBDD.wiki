@@ -37,7 +37,7 @@ public partial class Login_feature //feature name
 The second part contains:
 * implementation of all step methods
 * set up / tear down methods
-* inheritance of *FeatureFixture* base class (it is strongly recommended, however it is possible also to not have it - please see [Feature Fixture](Feature-Fixture) section).
+* inheritance of *FeatureFixture* base class (it is strongly recommended, however, it is possible also to not have it - please see [Feature Fixture](Feature-Fixture) section).
 
 ```c#
 public partial class Login_feature : FeatureFixture
@@ -66,9 +66,9 @@ public partial class Login_feature : FeatureFixture
 }
 ```
 
-*Note: The feature class derives from `FeatureFixture` in order to get access to `Runner` property, that allows to run scenarios!*
+*Note: The feature class derives from `FeatureFixture` in order to get access to `Runner` property, that allows running scenarios!*
 
-Please note that the project contains set of templates that can be used with Visual Studio to create Feature tests.
+Please note that the project contains a set of templates that can be used with Visual Studio to create Feature tests.
 To use them, please install [LightBDD for Visual Studio](https://marketplace.visualstudio.com/items?itemName=Suremaker.LightBDDforVisualStudio) extension from Visual Studio Marketplace.
 
 Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition) section.
@@ -116,9 +116,9 @@ More information about supported test frameworks, differences and integration de
 
 ## Running tests
 
-After underlying test framework is chosen, the LightBDD tests can be run in exactly the same way as regular tests in that framework.
+After the underlying test framework is chosen, the LightBDD tests can be run in exactly the same way as regular tests in that framework.
 
-During run, the test progress will be printed on console, like:
+During a run, the test progress will be printed on the console, like:
 ```
 SCENARIO: [Ticket-1] Successful login
   STEP 1/6: GIVEN the user is about to login...
@@ -136,12 +136,12 @@ SCENARIO: [Ticket-1] Successful login
   SCENARIO RESULT: Passed after 233ms
 ```
 
-After all tests are finished, *Reports\FeaturesReport.html* will be created in project output folder with scenario execution details.
+After all the tests are finished, *Reports\FeaturesReport.html* will be created in the project output folder with scenario execution details.
 
 ![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report.png)
 
 To see the full HTML report, please take a look ([here](http://htmlpreview.github.com/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
 
-Please note that while creating *FeaturesReport.html* is default behavior, more report types are supported and they can be customized in LightBDDScope setup - please see [Generating Reports](Generating-Reports) section for details.
+Please note that while creating *FeaturesReport.html* is the default behavior, more report types are supported and they can be customized in LightBDDScope setup - please see [Generating Reports](Generating-Reports) section for details.
 
 _Continue reading: [Tests structure and conventions](Tests-structure-and-conventions)_
