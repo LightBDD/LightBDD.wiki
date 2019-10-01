@@ -43,7 +43,7 @@ Finally, container scopes are hierarchical, which means that they are aware of t
 
 ## Configuring DI container
 
-The DI container can be configured during LightBDD configuration with following code:
+The DI container can be configured during LightBDD configuration with the following code:
 ```c#
 protected override void OnConfigure(LightBddConfiguration configuration)
 {
@@ -62,7 +62,7 @@ Please check [DI implementations](#di-implementations) section to learn how to i
 
 ## Using DI containers in contextual scenarios
 
-The contextual scenarios and composite steps are the places where DI can be used in the most seamless way.
+The contextual scenarios and composite steps are the places where DI can be used most seamlessly.
 
 The parameter-less versions of `WithContext<T>()` methods use DI to instantiate the `T` context and are capable of instantiating context having parameterized constructors.
 
@@ -236,7 +236,7 @@ protected override void OnConfigure(LightBddConfiguration configuration)
 
 There are scenarios where some heavy dependencies have to be used (such as selenium drivers). Their characteristic is that they can be used by 1 test at a time and they are very costly to create.
 
-The `ResourcePool<T>` class fits well in this scenario. It allows to create a pool of such objects that will be lent for the scenario execution (via `ResourceHandle<T>`) and given back after the test is done.
+The `ResourcePool<T>` class fits well in this scenario. It allows creating a pool of such objects that will be lent for the scenario execution (via `ResourceHandle<T>`) and given back after the test is done.
 
 ### ResourcePool
 The `ResourcePool<T>` can be initialized in 2 ways:
@@ -254,12 +254,12 @@ The `ResourceHandle<T>` allows obtaining the resource from the pool via `Task<TR
 The `ObtainAsync()` method works in the following way:
 * returns the resource, if handle already have it obtained via the previous call to `ObtainAsync()`, otherwise
 * if resource pool has free resources, it obtains the first one, taking it off the pool, otherwise
-* if resource pool has a method to create resource and the limit has not been reached yet, it obtains it by requesting a new resource to be created, otherwise
+* if resource pool has a method to create a resource and the limit has not been reached yet, it obtains it by requesting a new resource to be created, otherwise
 * it will await until any resource gets returned to the pool or until timeout (if specified).
 
 *Note:* There is a `Task<TResource> ObtainAsync(CancellationToken token)` overload, allowing to specify the cancellation token.
 
-The obtained resource is returned back to the pool upon handle disposal (done manually or by DI).
+The obtained resource is returned to the pool upon handle disposal (done manually or by DI).
 
 ### ResourcePool example usage
 
