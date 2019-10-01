@@ -46,10 +46,10 @@ private CompositeStep Given_a_product_in_the_basket()
 }
 ```
 
-The step name is formed from step type, step method name and values of passed parameters, where:
+The step name is formed from step type, step method name, and values of passed parameters, where:
 * step type is capitalized and put at the beginning,
 * step method name is formatted according to standard rules (see [Tests Structure and Conventions](Tests-structure-and-conventions))
-* parameter values are converted to string and inserted in quotes into text, according to parameter placement rules described below.
+* parameter values are converted to a string and inserted in quotes into text, according to parameter placement rules described below.
 
 ### Parameter placement rules
 
@@ -64,9 +64,9 @@ It is guaranteed that parameter values would be:
 * captured just before step execution,
 * evaluated only once.
 
-It means that even if passed parameter mutates during steps execution (or during parameter value evaluation), the value displayed on given step name will reflect value passed to step method.
+It means that even if passed parameter mutates during step execution (or during parameter value evaluation), the value displayed on the given step name will reflect the value passed to the step method.
 
-Because of this behavior, none of the parameter values are known until given step is executed, which means that all steps that are not run, will display ```"<?>"``` instead of parameter values.
+Because of this behavior, none of the parameter values are known until the given step is executed, which means that all steps that are not run, will display ```"<?>"``` instead of parameter values.
 
 Below, there is an example plain text feature summary showing this behavior:
 ```
@@ -135,8 +135,8 @@ LightBDD offers various ways to format parameter values, including:
 * [FormatAttribue](#formatting-with-formatattribute),
 * [(Pre)configured formatters](#formatting-with-preconfigured-formatters)
 
-The rules for picking a valid formatter for given parameter value are following:
-1. if value is null, it is formatted as `<null>`, otherwise
+The rules for picking a valid formatter for given parameter value are the following:
+1. if the value is null, it is formatted as `<null>`, otherwise
 2. all attributes that are applied on the parameter declaration and extend `ParameterFormatterAttribute` are sorted by `Order` property and first matching is used (based on `CanFormat()` method), otherwise
 3. if type implements `ISelfFormattable`, it is used then, otherwise
 4. matching strict formatter is used if defined in `ValueFormattingConfiguration`, otherwise,
@@ -180,7 +180,7 @@ If parameter type requires more complex formatting than just overriding `ToStrin
 
 ### Formatting with FormatAttribute
 
-LightBDD allows also to customize how parameters are formatted in given step/scenario method with the usage of attributes deriving from **ParameterFormatterAttribute**.
+LightBDD allows also to customize how parameters are formatted in a given step/scenario method with the usage of attributes deriving from **ParameterFormatterAttribute**.
 
 The **FormatAttribute** allows to specify format string, as presented below:
 ```c#
@@ -194,7 +194,7 @@ The example output of this step would be:
 ```
 Step 6/7: THEN the invoice should contain product "wooden desk" with price of "£62.00"
 ```
-If given format is applicable in multiple steps, it is possible to create own attribute deriving from it, like:
+If the given format is applicable in multiple steps, it is possible to create own attribute deriving from it, like:
 ```c#
 class GbpAttribute : FormatAttribute
 {
@@ -213,7 +213,7 @@ The **ParameterFormatterAttribute** class itself is abstract and allows to creat
 
 To see a sample implementation of this attribute, please take a look at [FormatBooleanAttribute](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Formatting/FormatBooleanAttribute.cs) or [FormatCollectionAttribute](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Formatting/FormatCollectionAttribute.cs).
 
-The LightBDD.Framework package offers following predefined formatters:
+The LightBDD.Framework package offers the following predefined formatters:
 
 * **FormatAttribute**<br>
   Represents parameter value with custom `string.Format()` format.<br>
@@ -230,7 +230,7 @@ The LightBDD.Framework package offers following predefined formatters:
   Applicable to: any type implementing `IEnumerable` interface except `string`.<br>
   Usage: `void Given_colors_are_available([FormatCollection] string[] colors)`
 
-Finally, it is possible to apply multiple attributes on given parameter, which may be useful if parameter is a collection.
+Finally, it is possible to apply multiple attributes on a given parameter, which may be useful if the parameter is a collection.
 Consider following code:
 ```c#
 void Given_collection_with_values(
@@ -251,7 +251,7 @@ Runner.RunScenario(
 _ => Given_collection_with_values(true, 3.15d, "text")
 ```
 
-It would render following output:
+It would render the following output:
 ```
 STEP 1/3: GIVEN collection with values "[yes], [£3.15], [text]"
 ```
@@ -260,8 +260,8 @@ _Note: Please note that before version 2.3.0 it was not possible to specify mult
 
 ### Formatting with (pre)configured formatters
 
-While **ParameterFormatterAttribute** family offers lot of flexibility, it is only possible to use those attributes on specific scenario/step methods.
-In case where given parameter type should be formatted in particular way in all scenario/step methods, it is possible to register formatter during [LightBDD configuration](LightBDD-Configuration).
+While **ParameterFormatterAttribute** family offers a lot of flexibility, it is only possible to use those attributes on specific scenario/step methods.
+In a case where given parameter type should be formatted in a particular way in all scenario/step methods, it is possible to register formatter during [LightBDD configuration](LightBDD-Configuration).
 
 The `configuration.ValueFormattingConfiguration()` offers two methods to register formatters:
 * `RegisterExplicit()` is used to register formatter for specific, closed type, such as `string` or `DateTime`, where formatter has to implement `IValueFormatter` interface,
@@ -293,7 +293,7 @@ internal class DateTimeValueFormatter : IValueFormatter
 }
 ```
 
-Formatter registered in that way will be used to format all `DateTime` instances passed directly or as a collection items, unless formatter is overriden with format attributes.
+Formatter registered in that way will be used to format all `DateTime` instances passed directly or as collection items, unless formatter is overridden with format attributes.
 
 Sample usage code:
 ```c#
