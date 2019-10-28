@@ -73,7 +73,7 @@ I'm happy to announce LightBDD 3.1.1 containing a set of small improvements for 
   With this change, the reports will contain steps, indicating the faulty ones, and allowing easier identification of the issue:
   [[https://user-images.githubusercontent.com/1894621/66275967-fc23a680-e885-11e9-8c34-b5aa6782f0d4.png]]
   More information can be found in the ticket and [PR #196](https://github.com/LightBDD/LightBDD/pull/196)
-* With [#185](https://github.com/LightBDD/LightBDD/issues/185) a bug in LightBDD.XUnit2 integration has been fixed, where it was not possible to use `[InlineData]` with the specified `Skip` property. In addition to fixing this particular issue, the overall support to `Skip` property has been added to LightBDD:
+* With [#185](https://github.com/LightBDD/LightBDD/issues/185) a bug in [LightBDD.XUnit2](https://github.com/LightBDD/LightBDD/wiki/Test-Framework-Integrations#lightbddxunit2) integration has been fixed, where it was not possible to use `[InlineData]` with the specified `Skip` property. In addition to fixing this particular issue, the overall support to `Skip` property has been added to LightBDD:
   ```c#
   [Scenario]
   [InlineData(2)]
