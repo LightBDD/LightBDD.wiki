@@ -184,7 +184,13 @@ Compact step definition:
 * `AddStep()` / `AddAsyncStep()` adds one step at a time, where step consists of **textual name** and **action** to execute,
 * can be used with contextual scenarios/composites, where context is accessible by step action argument.
 
-Please note that [steps auto-grouping](#steps-auto-grouping) behavior is applicable to compact steps, which means that provided step names will be parsed the same way as for other syntaxes.
+Please note that [steps auto-grouping](#steps-auto-grouping) behavior is applicable to compact steps, which means that provided step types will be parsed the same way as for other syntaxes.
+
+Since LightBDD 3.1.1, the name parsing mechanism has been improved to:
+* replace `\t` and `new line` characters with `white space`,
+* remove any other `control` characters,
+* trim any leading and following `white` characters,
+* do not perform any additional formatting such as replacing `_` with space.
 
 ### Contextual scenarios
 
