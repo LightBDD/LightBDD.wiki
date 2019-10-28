@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.1.1](#lightbdd-311)
 * [LightBDD 3.1](#lightbdd-31)
 * [LightBDD 3.0.1](#lightbdd-301)
 * [LightBDD 3.0](#lightbdd-30)
@@ -55,6 +56,59 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.1.1
+
+I'm happy to announce LightBDD 3.1.1 containing a set of small improvements for the existing behaviors:
+* With [#181](https://github.com/LightBDD/LightBDD/issues/181) the [compact steps](https://github.com/LightBDD/LightBDD/wiki/Scenario-Steps-Definition#compact-scenarios) name parsing mechanism has been improved to:
+  * replace `\t` and `new line` characters with white space,
+  * remove any other `control` characters,
+  * trim any leading and following white characters,
+  * **do not perform** any additional formatting such as replacing `_` with space.
+
+  Also, the [HTML report renderer](https://github.com/LightBDD/LightBDD/wiki/Generating-Reports) has been improved to properly render HTML control characters in the step name, such as `<`, `>` etc.  
+  To make it possible, a few changes have been made in core classes, which are described in the ticket and [PR #197](https://github.com/LightBDD/LightBDD/pull/197).
+* With [#182](https://github.com/LightBDD/LightBDD/issues/182) the step parsing issues have been made easier to discover. Before the change, any misconfigured steps were causing scenarios to fail before execution causing reports to contain the scenario name with exception but no details about the steps:
+  [[https://user-images.githubusercontent.com/1894621/66275896-48bab200-e885-11e9-8548-9aa797a61156.png]]
+  With this change, the reports will contain steps, indicating the faulty ones, and allowing easier identification of the issue:
+  [[https://user-images.githubusercontent.com/1894621/66275967-fc23a680-e885-11e9-8c34-b5aa6782f0d4.png]]
+  More information can be found in the ticket and [PR #196](https://github.com/LightBDD/LightBDD/pull/196)
+* With [#185](https://github.com/LightBDD/LightBDD/issues/185) a bug in LightBDD.XUnit2 integration has been fixed, where it was not possible to use `[InlineData]` with the specified `Skip` property. In addition to fixing this particular issue, the overall support to `Skip` property has been added to LightBDD:
+  ```c#
+  [Scenario]
+  [InlineData(2)]
+  [InlineData(3)]
+  [InlineData(4, Skip = "Not running it!")]
+  public void Eating_N_cakes(int n)
+  {
+      var myCakes = 3;
+      Runner.RunScenario(
+          _ => Given_I_have_N_cakes(myCakes),
+          _ => When_I_eat_N_of_them(n),
+          _ => Then_I_should_have_N_left(myCakes - n));
+  }
+  
+  [Scenario(Skip = "It will just not happen!")]
+  public void Eating_lemons()
+  {
+      Runner.RunScenario(
+          _ => Given_I_have_a_lemon(),
+          _ => When_I_eat_it(),
+          _ => Then_I_should_have_none());
+  }
+  ```
+  Before the change, the skipped tests were not included in the reports, but with this change they are captured now:
+  [[https://user-images.githubusercontent.com/1894621/67720746-b3ff2c00-f9cc-11e9-9f06-dc731181b1b6.png]]  
+  The old behavior can be restored by adding `[assembly: UseXUnitSkipBehavior]` to the test project.
+* With [#187](https://github.com/LightBDD/LightBDD/issues/187) the disposal behvaior of pre-configured DI containers has been improved and made required to be explicitly specified.
+  Before the change, the pre-configured containers were **never** disposed by LightBDD which could make the tests process hanging upon shutdown.  
+  With the change, the user can choose if LightBDD should take ownership of the container and dispose it upon shutdown, or leave it to the user to manage it. To prevent unexpected behaviors, this decision has been made mandatory.  
+  Affected integrations:
+  * [LightBDD.Autofac](https://github.com/LightBDD/LightBDD/wiki/DI-Containers#lightbddautofac) `UseAutofac(ILifetimeScope container)` method,
+  * [LightBDD.Extensions.DependencyInjection](https://github.com/LightBDD/LightBDD/wiki/DI-Containers#lightbddextensionsdependencyinjection) `UseContainer(IServiceProvider serviceProvider)` method.
+
+  More information can be found in the ticket.
+* With [#199](https://github.com/LightBDD/LightBDD/issues/199) the HTML/XML/Text reports will always contain scenarios ordered by name. Before the change, the scenario order varied between test runs, making reports more difficult to compare and work with.
 
 ### LightBDD 3.1
 
