@@ -97,7 +97,7 @@ I'm happy to announce LightBDD 3.1.1 containing a set of small improvements for 
           _ => Then_I_should_have_none());
   }
   ```
-  Before the change, the skipped tests were not included in the reports, but with this change they are captured now:
+  Before the change, the skipped tests were not included in the reports, but with this change they are captured now:  
   [[https://user-images.githubusercontent.com/1894621/67720746-b3ff2c00-f9cc-11e9-9f06-dc731181b1b6.png]]  
   The old behavior can be restored by adding `[assembly: UseXUnitSkipBehavior]` to the test project.
 * With [#187](https://github.com/LightBDD/LightBDD/issues/187) the disposal behvaior of pre-configured DI containers has been improved and made required to be explicitly specified.
