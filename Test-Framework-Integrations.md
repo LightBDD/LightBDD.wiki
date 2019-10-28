@@ -141,7 +141,7 @@ public partial class Basket_feature
 The XUnit [Fact]/[Theory] attributes are replaced by [Scenario] attribute, which is required to run the LightBDD scenarios.
 
 The **LightBddScopeAttribute** is present and has to be used in test assembly in order to support LightBDD.
-It is possible to make a subclass of this attribute and use it instead, which would allow to customize LightBDD configuration.
+It is possible to make a subclass of this attribute and use it instead, which would allow customizing LightBDD configuration.
 
 The **StepExecution.Current.IgnoreScenario()** method is available and it behaves like Assert.Ignore()/Assert.Inconclusive() methods in other frameworks. It stops current test execution, marking it 'Skipped' in xUnit report and 'Ignored' in LightBDD.
 
@@ -154,6 +154,9 @@ In addition to standard LightBDD behavior a following list of XUnit specific fea
   * parallelization is enabled on xunit level.
 
   Example usage: `[assembly: ClassCollectionBehavior(AllowTestParallelization = true)]`
+* (since version 3.1.1) The **Skip** property on `[Scenario]` and `[InlineData]` attributes is recognized and such scenarios are included in LightBDD reports.  
+  It means that any code before LightBDD `Runner.Run...` call is executed for such tests.  
+  If such behavior is undesired, the native xunit behavior can be restored by adding `[assembly: UseXUnitSkipBehavior]` to the test project.
 
 The **DefaultProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
 
