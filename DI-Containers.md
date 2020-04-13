@@ -43,7 +43,7 @@ Finally, container scopes are hierarchical, which means that they are aware of t
 
 ## Configuring DI container
 
-The DI container can be configured during LightBDD configuration with the following code:
+The DI container can be configured during [LightBDD configuration](LightBDD-Configuration) with the following code:
 ```c#
 protected override void OnConfigure(LightBddConfiguration configuration)
 {
