@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.2.0](#lightbdd-320)
 * [LightBDD 3.1.1](#lightbdd-311)
 * [LightBDD 3.1](#lightbdd-31)
 * [LightBDD 3.0.1](#lightbdd-301)
@@ -56,6 +57,20 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.2.0
+
+I am happy to announce LightBDD 3.2.0 containing a few modernizations.
+
+* With [#206](https://github.com/LightBDD/LightBDD/issues/206) all suitable LightBDD packages has been updated to explicitly support `netstandard2.0` in order to simplify the dependency graph for the library, which has been implemented based on [Microsoft guidelines](https://docs.microsoft.com/en-us/dotnet/standard/library-guidance/cross-platform-targeting)
+* With [#210](https://github.com/LightBDD/LightBDD/issues/210) the test library dependencies have been updated to the recent ones:
+
+  * LightBDD.Fixie2 got `Fixie` upgrade from `2.0.3` to `2.2.1`
+  * LightBDD.MsTest2 got `MSTest.TestFramework` upgrade from `1.4.0` to `2.1.1` (please note that while it is a breaking change, I do not believe MSTest.TestFramework is mature enough to introduce distinct LightBDD.MsTest projects differentiating 1.x and 2.x series of this framework)
+  * LightBDD.NUnit3 got `NUnit` upgrade from `3.7.1` to `3.12.0`
+  * LightBDD.XUnit2 got `xunit` upgrade from `2.3.1` to `2.4.1`
+
+Finally, in addition to those changes, the LightBDD license has been updated to cover the year 2020 and reformatted to be properly recognized by Github: [link to license](https://github.com/LightBDD/LightBDD/blob/master/LICENSE.txt)
 
 ### LightBDD 3.1.1
 
