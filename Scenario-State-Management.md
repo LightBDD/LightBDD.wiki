@@ -4,6 +4,7 @@ Page version: **3.x** / [2.x](Scenario-State-Management-(v2.x))
   * [Sharing state via feature fixture members](#sharing-state-via-feature-fixture-members)
   * [Sharing state via context members](#sharing-state-via-context-members)
   * [Sharing state via step method parameters](#sharing-state-via-step-method-parameters)
+* [Sharing state with composite steps](#sharing-state-with-composite-steps)
 * [Practices and patterns](#practices-and-patterns)
   * [Business vs internal state](#business-vs-internal-state)
   * [Ensuring state is initialized before use](#ensuring-state-is-initialized-before-use)
@@ -367,7 +368,179 @@ SCENARIO: Pricing basket
 ```
 
 As presented above, the `Then_all_items_in_the_basket_should_cost_EUR()` step uses the **current** basket state to calculate the expected cost. This is because all the parameters evaluation is done during step execution.  
-_It is worth to mention that an additional effort has been made to ensure that parameter expression is evaluated once, so even the side effect expressions are safe to use (as long as this is the developer intention)._
+_It is worth mentioning that an additional effort has been made to ensure that parameter expression is evaluated once, so even the side effect expressions are safe to use (as long as this is the developer's intention)._
+
+## Sharing state with composite steps
+
+[Composite steps](Composite-Steps-Definition) allows encapsulating a group of business steps for further reuse in multiple scenarios without the need of repeating self. They may use exactly the same context as the parent scenario - in this case, the state management is exactly the same as for normal steps belonging to that scenario. 
+
+However, they may also use their own context with their private state - in this case there may be a need to share the state between scenario and the composite step.
+
+Let's take a look at the following example:
+
+```c#
+public class Refund_management_feature : FeatureFixture
+{
+    [Scenario]
+    public void Order_cancellation()
+    {
+        Runner
+            .WithContext<RefundManagementContext>()
+            .RunScenario(
+                x => x.Given_a_customer(),
+                x => x.Given_the_customer_has_ordered_COUNT_TYPE_items(10, "sweater"),
+                x => x.When_the_customer_cancels_the_last_order(),
+                x => x.Then_the_order_should_be_cancelled(),
+                x => x.Then_the_ordered_items_should_be_put_back_on_stock());
+    }
+}
+```
+
+```c#
+public class RefundManagementContext
+{
+    private readonly CustomerRepository _customerRepository;
+    private readonly ShopStockRepository _stockRepository;
+    private readonly OrdersService _ordersService;
+    
+    private Customer _customer;
+    private Order _order;
+
+    public RefundManagementContext(
+        CustomerRepository customerRepository, 
+        ShopStockRepository stockRepository,
+        OrdersService ordersService) // resolved with DI
+    {
+        _customerRepository = customerRepository;
+        _stockRepository = stockRepository;
+        _ordersService = ordersService;
+    }
+    
+    public void Given_a_customer()
+    {
+        _customer = _customerRepository.CreateNewCustomer();
+    }
+
+    public CompositeStep Given_the_customer_has_ordered_COUNT_TYPE_items(int count, string type)
+    {
+        return CompositeStep.DefineNew()
+            .WithContext<CreateOrderContext>() //how to pass current customer??
+            .AddSteps(
+                x => x.Given_shop_has_stock_of_COUNT_TYPE_items(count, type),
+                x => x.When_the_customer_put_COUNT_TYPE_items_to_the_basket(count,type),
+                x => x.When_the_customer_confirms_the_order(),
+                x => x.Then_the_new_order_should_be_created_for_the_customer())
+            .Build();
+    }
+
+    public void When_the_customer_cancels_the_last_order()
+    {
+        var lastOrderId = _ordersService.GetOrders(_customer).Last().Id;
+        _ordersService.Cancel(lastOrderId);
+        _order = _ordersService.GetOrder(lastOrderId);
+    }
+
+    public void Then_the_order_should_be_cancelled()
+    {
+        Assert.Equal("cancelled",_order.Status);
+    }
+
+    public void Then_the_ordered_items_should_be_put_back_on_stock()
+    {
+        foreach (var item in _order.Items)
+        {
+            Assert.Equal(item.Count,_stockRepository.GetStockFor(item.Type));
+        }
+    }
+}
+```
+
+In example above, the `Given_the_customer_has_ordered_COUNT_TYPE_items()` creates a composite step with `CreateOrderContext` context, which has dependency on the `ShopStockRepository`, `OrdersService` but also needs to know the current `Customer` that is used in the scenario.
+
+The state between the scenario and composite step can be passed in the following ways:
+
+### Explicitly created contexts
+
+```c#
+public CompositeStep Given_the_customer_has_ordered_COUNT_TYPE_items(int count, string type)
+{
+    return CompositeStep.DefineNew()
+        .WithContext(() => new CreateOrderContext(_stockRepository, _ordersService, _customer))
+        .AddSteps(
+            x => x.Given_shop_has_stock_of_COUNT_TYPE_items(count, type),
+            x => x.When_the_customer_put_COUNT_TYPE_items_to_the_basket(count, type),
+            x => x.When_the_customer_confirms_the_order(),
+            x => x.Then_the_new_order_should_be_created_for_the_customer())
+        .Build();
+}
+```
+
+With this approach, we can choose to use dependencies injected to scenario context as well as scenario state made during the execution.
+If `CreateOrderContext` implements `IDisposable` interface, it will be disposed after composite step finish the execution.
+
+It may be an useful option for the cases where composite step context have simple dependencies, which are available in the scenario context.
+
+### Automatically resolved dependencies with scenario data passed via steps
+
+```c#
+public CompositeStep Given_the_customer_has_ordered_COUNT_TYPE_items(int count, string type)
+{
+    return CompositeStep.DefineNew()
+        .WithContext<CreateOrderContext>() //resolved from DI
+        .AddSteps(
+            x => x.Given_a_customer(_customer), //passed via step
+            x => x.Given_shop_has_stock_of_COUNT_TYPE_items(count, type),
+            x => x.When_the_customer_put_COUNT_TYPE_items_to_the_basket(count, type),
+            x => x.When_the_customer_confirms_the_order(),
+            x => x.Then_the_new_order_should_be_created_for_the_customer())
+        .Build();
+}
+```
+With this approach, the `CreateOrderContext` has all the standard dependencies specified in the constructor, i.e. `CreateOrderContext(ShopStockRepository stockRepository, OrdersService ordersService)` and resolved by DI, while the scenario specific state (customer) is passed via `x.Given_a_customer()` step.
+
+Any disposable instances created by DI at the step creation (including `CreateOrderContext`) will be disposed after step is finished.
+
+Please note that a new container lifetime scope is created for this composite step execution, thus all dependencies which are singletons will be shared with scenario and other tests, however all other types **including ones registered with scoped lifetime** will be independently created for this step, thus **not shared with the scenario**.
+
+Finally, the customer is passed via explicit step. It may be a good choice for business related data, however it is not recommended to wire-up this way the state that is not related to the business case. It will make the scenario more difficul to read.
+
+### Dependencies resolved with scenario container scope
+```c#
+using LightBDD.Core.Dependencies;
+
+//..
+
+public CompositeStep Given_the_customer_has_ordered_COUNT_TYPE_items(int count, string type)
+{
+    return CompositeStep.DefineNew()
+        .WithContext(() => StepExecution.Current.GetScenarioDependencyResolver()
+            .Resolve<CreateOrderContext>() // resolve from DI
+            .WithCustomer(_customer)) // pass scenario state
+        .AddSteps(
+            x => x.Given_a_customer(_customer),
+            x => x.Given_shop_has_stock_of_COUNT_TYPE_items(count, type),
+            x => x.When_the_customer_put_COUNT_TYPE_items_to_the_basket(count, type),
+            x => x.When_the_customer_confirms_the_order(),
+            x => x.Then_the_new_order_should_be_created_for_the_customer())
+        .Build();
+}
+```
+
+With this approach, the `CreateOrderContext` is resolved from DI, but unlike the previous example:
+* the scenario scope is used to instantiate this context (`StepExecution.Current.GetScenarioDependencyResolver()`),
+* the custom scenario state is passed by method `WithCustomer()`.
+
+Because the `GetScenarioDependencyResolver()` is used, any type which has been registered with scoped lifetime (Autofac/MS DI) will be shared between the composite step the scenario context. Hovewer it is important to understand that the lifetime of all those dependencies will be also extended to scenario lifetime, thus the disposable instances will live beyond the scope of the composite step.
+
+The custom state is passed independently, via `WithCustomer()` method which looks as follows:
+```c#
+public CreateOrderContext WithCustomer(Customer customer)
+{
+    _customer = customer;
+    return this;
+}
+```
+State passed this way is not included in the execution reports thus this method is suggested for the implementation details that need to flow between the contexts.
 
 ## Practices and patterns
 
