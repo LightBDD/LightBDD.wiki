@@ -30,3 +30,4 @@
 * How to
   * [[Migrating LightBDD Versions]]
   * [[Scenario State Management]]
+  * [[Debugging LightBDD Scenarios]]
