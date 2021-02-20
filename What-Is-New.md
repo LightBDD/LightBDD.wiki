@@ -1,4 +1,10 @@
 ### Releases
+* [LightBDD 3.3.0](#lightbdd-330)
+  * [1. Dependency Injection improvements](#1-dependency-injection-improvements)
+  * [2. Default DI Container improvements](#2-default-di-container-improvements)
+  * [3. LightBDD.Autofac improvements](#3-lightbddautofac-improvements)
+  * [4. LightBDD.Extensions.DependencyInjection improvements](#4-lightbddextensionsdependencyinjection-improvements)
+  * [5. Context configuration improvements](#5-context-configuration-improvements)
 * [LightBDD 3.2.0](#lightbdd-320)
 * [LightBDD 3.1.1](#lightbdd-311)
 * [LightBDD 3.1](#lightbdd-31)
@@ -57,6 +63,196 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.3.0
+
+I am happy to announce LightBDD 3.3.0 containing significant improvements around Dependency Injection and few other improvements:
+* In response to [#219](https://github.com/LightBDD/LightBDD/issues/219) the support for Dependency Injection has been significantly improved (details below)
+* As part of [#219](https://github.com/LightBDD/LightBDD/issues/219) work, the [#143](https://github.com/LightBDD/LightBDD/issues/143) has been implemented, allowing to setup of the scenario and step contexts after instantiation but before steps run
+* With [#214](https://github.com/LightBDD/LightBDD/issues/214) all projects have been updated to support `netstandard2.0` and `net461`. The support for .NET Core 1.0 and .NET Framework versions below 4.6.1 has been dropped
+* With [#221](https://github.com/LightBDD/LightBDD/issues/221) the VSIX Project Templates for .NET Framework and .NET Core has been merged in single template, where Target Framework has been updated to `net5`
+* Finally the LightBDD.Fixie2 got `Fixie` upgrade from `2.2.1` to `2.2.2`
+
+#### 1. Dependency Injection improvements
+
+The LightBDD Dependency Injection mechanisms have been extended with LifetimeScopes to provide the context for container scopes:
+* `LifetimeScope.Global` - used for the container root scope, which is shared between all tests (one for the entire test run),
+* `LifetimeScope.Scenario` - used for scopes created for each scenario (one per scenario),
+* `LifetimeScope.Local` - used for all composite steps (one per composite step), where it is possible to have multiple nested local scopes if nested composite steps are used.
+
+#### 2. Default DI Container improvements
+
+The [Default LightBDD DI Container](DI-Containers#default-di-container) has been rewritten to support instance scopes covering single, scenario, local and transient scopes.  
+
+To allow easy configuration of the container, the new `UseDefault()` configuration method has been added, while `UseDefaultContainer()` has been deprecated:
+
+```c#
+class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration.DependencyContainerConfiguration()
+            .UseDefault(ConfigureDI);
+    }
+
+    private void ConfigureDI(IDefaultContainerConfigurator cfg)
+    {
+        cfg.RegisterType<UserRepository>(InstanceScope.Single, //singleton
+            opt => opt.As<IUserRepository>()); //register as interface only
+
+        cfg.RegisterType<ApiClient>(InstanceScope.Scenario); //register as self, one per scenario, shared with nested composite steps
+
+        cfg.RegisterType<FeatureContext>(InstanceScope.Local); //register as self, one per any scope
+
+        cfg.RegisterType(InstanceScope.Transient, // register transient
+            r => new ModelBuilder<User>("users", r.Resolve<ApiClient>()), // use custom factory method
+            opt => opt.As<IModelBuiler<User>>()); // register as interface
+
+        cfg.RegisterInstance(new Host(), //singleton
+            opt => opt.ExternallyOwned() //don't dispose
+                .As<Host>().As<IHost>()); //register as both types
+    }
+}
+```
+
+The above example demonstrates:
+* ability to define `Single`, `Scenario`, `Local` and `Transient` instance scopes,
+* registration of given type as self, implemented interface or multiple types,
+* ability to instantiate a type using its default public constructor, with inferred dependencies,
+* ability to instantiate a type using custom factory method, with access to the resolver allowing dependency resolution,
+* ability to register singleton instances and control their disposal
+
+Additionally, it is possible now to configure how the container should treat not explicitly registered types:
+
+```c#
+private void ConfigureDI(IDefaultContainerConfigurator cfg)
+{
+    // all types not explicitly registered will be resolved as transient instances
+    cfg.ConfigureFallbackBehavior(FallbackResolveBehavior.ResolveTransient);
+    
+    // resolution of any not registered type will fail with exception
+    cfg.ConfigureFallbackBehavior(FallbackResolveBehavior.ThrowException);
+}
+```
+The default behavior is `FallbackResolveBehavior.ResolveTransient`, which is similar to previous versions of LightBDD.  
+The `FallbackResolveBehavior.ThrowException` can help however in less obvious configurations involving multiple instance scopes, as it will enforce all the dependent types being registered within the reachable scopes.
+
+#### 3. LightBDD.Autofac improvements
+
+The [LightBDD.Autofac](DI-Containers#lightbddautofac) integration has been updated to allow registering types that should be shared within scenario and all nested scopes (composite steps), using `InstancePerMatchingLifetimeScope(LifetimeScope.Scenario)` method.
+
+```c#
+using Autofac;
+using LightBDD.Core.Configuration;
+using LightBDD.Core.Dependencies;
+
+//...
+
+internal class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration.DependencyContainerConfiguration()
+            .UseAutofac(ConfigureDI());
+    }
+
+    private ContainerBuilder ConfigureDI()
+    {
+        var builder = new ContainerBuilder();
+
+        builder.RegisterType<ApiClient>().InstancePerMatchingLifetimeScope(LifetimeScope.Scenario);
+
+        return builder;
+    }
+}
+```
+
+Please note that `InstancePerLifetimeScope()` method makes the instance shared only within a given scope, not nested ones, thus before this update, it was not possible to register instances to be shared within the scenario and its composite steps but different between scenarios.
+
+#### 4. LightBDD.Extensions.DependencyInjection improvements
+
+Similarly to Autofac's `InstancePerLifetimeScope()`, the `ServiceCollection.AddScoped<T>()` makes the given instance shareable within the specified scope, but not the nested ones.  
+Moreover, the `IServiceProvider.CreateScope()` method does not support named scopes and does not provide an option to make such type shareable with nested scopes.  
+In this case, a different strategy had to be implemented instead.
+
+The [LightBDD.Extensions.DependencyInjection](DI-Containers#lightbddextensionsdependencyinjection) integration has been updated to make `AddScoped()` types shared within the scenario and its composite steps by default, which makes more sense from the LightBDD scenarios perspective.
+
+Please note that it is a **potentially breaking change**, however it is possible to control this behavior with new configuration options:
+
+```c#
+internal class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration.DependencyContainerConfiguration()
+            .UseContainer(
+                ConfigureDI(),
+                options => options.EnableScopeNestingWithinScenarios(false));
+                // ^-- configures to share scope between scenario and composite steps (default behavior)
+    }
+
+    private ServiceProvider ConfigureDI()
+    {
+        var services = new ServiceCollection();
+
+        services.AddScoped<ApiClient>(); //registered as scoped instance
+
+        return services.BuildServiceProvider();
+    }
+}
+```
+
+The `EnableScopeNestingWithinScenarios()` works as follows:
+* `true`: composite steps executed within the scenario will run in the nested scope. All instances resolved in that scope will get disposed upon composite step finish, but composite steps will receive different instances of types registered as scoped than the scenario.
+* `false`: composite steps executed within the scenario will run in the scenario scope. The lifetime of all instances resolved from the composite steps will match scenario lifetime, and composite steps, as well as parent scenario, will receive the same instances of types registered as scoped.
+
+The default value is `false`.
+
+#### 5. Context configuration improvements
+
+It is often needed to configure the context after it's instantiation to provide the scenario or composite step-specific data.  
+With [#143](https://github.com/LightBDD/LightBDD/issues/143) the `IBddRunner.WithContext()` and `ICompositeStepBuilder.WithContext()` received overloads supporting this need.
+
+For contexts requiring customization on the constructor level, it is possible to write:
+
+```c#
+Runner
+  .WithContext(resolver => new ModelBuilder<Car>(_scenarioUserId, resolver.Resolve<ApiClient>())) // ModelBuilder<Car>
+```
+or
+```c#
+CompositeStep
+  .DefineNew()
+  .WithContext(resolver => new ModelBuilder<Car>(_scenarioUserId, resolver.Resolve<ApiClient>())) // ModelBuilder<Car>
+```
+
+For contexts requiring additional setup, it is possible to write:
+```c#
+Runner
+  .WithContext<ModelBuilder<Car>>(model => model.UserId = _scenarioUserId)
+```
+or
+```c#
+CompositeStep
+  .DefineNew()
+  .WithContext<ModelBuilder<Car>>(model => model.UserId = _scenarioUserId)
+```
+
+Finally, it is possible to mix both customization methods:
+```c#
+Runner
+  .WithContext(
+    resolver => new ModelBuilder<Car>(_scenarioUserId, resolver.Resolve<ApiClient>()),
+    model => model.ItemsCount = 15)
+```
+or
+```c#
+CompositeStep
+  .DefineNew()
+  .WithContext(
+    resolver => new ModelBuilder<Car>(_scenarioUserId, resolver.Resolve<ApiClient>()),
+    model => model.ItemsCount = 15)
+```
 
 ### LightBDD 3.2.0
 
