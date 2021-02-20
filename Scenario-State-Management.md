@@ -14,7 +14,7 @@ Page version: **3.x** / [2.x](Scenario-State-Management-(v2.x))
 
 The typical scenario is composed of setup (`given`), action (`when`) and assertion(s) (`then`). 
 
-In LightBDD, such scenario steps are represented by methods. While in some cases it is possible to write steps not interacting directly with themselves, in most cases they have to share some state, like in this scenario:
+In LightBDD, such scenario steps are represented by methods. While in some cases it is possible to write steps not interacting directly with themselves, in most cases, they have to share some state, like in this scenario:
 ```c#
 Runner.RunScenario(
     Given_an_empty_basket,
@@ -25,18 +25,18 @@ Runner.RunScenario(
 ```
 where the steps here shares information about basket and sweaters.
 
-LightBDD allows to share scenario state between steps in following ways:
-* via feature fixture fields / properties,
-* via context fields / properties,
+LightBDD allows to share scenario state between steps in the following ways:
+* via feature fixture fields/properties,
+* via context fields/properties,
 * via step method parameters.
 
 **Note:** LightBDD **does not support** step methods returning state nor sharing it this way (more information on step method signature can be found on [Scenario Steps Definition](Scenario-Steps-Definition) and [Composite Steps Definition](Composite-Steps-Definition) wiki page).
 
 ### Sharing state via feature fixture members
 
-Using feature fixture members is the easiest and most typical way of sharing state between scenario steps. It bases on the same concept that is used in writing regular unit tests, where test class methods uses class fields and properties to hold state they are working on. NUnit users are definitely familiar with the `[SetUp]/[TearDown]` attributes and the methods preparing / cleaning-up the system under test to execute test against. XUnit users would think here about using constructors and `IDisposable` interfaces. Regardless the test framework, users write also helper methods that modifies the test state and are used by multiple tests within the test class.
+Using feature fixture members is the easiest and most typical way of sharing state between scenario steps. It bases on the same concept that is used in writing regular unit tests, where test class methods use class fields and properties to hold the state they are working on. NUnit users are definitely familiar with the `[SetUp]/[TearDown]` attributes and the methods preparing / cleaning-up the system under test to execute test against. XUnit users would think here about using constructors and `IDisposable` interfaces. Regardless of the test framework, users write also helper methods that modify the test state and are used by multiple tests within the test class.
 
-In LightBDD, the same approach can be used, where the `given` steps initializes test object state, `when` steps performs action against the system and `then` steps performs asserts the outcome.
+In LightBDD, the same approach can be used, where the `given` steps initialize test object state, `when` steps perform an action against the system and `then` steps perform asserts the outcome.
 
 A very simplistic implementation of the above scenario could look like this:
 ```c#
@@ -83,7 +83,7 @@ public class Basket_management : FeatureFixture
 
 Sometimes using the feature class to share state is not suitable.
 
-Let's take a look at following code:
+Let's take a look at the following code:
 ```c#
 public class Basket_management : FeatureFixture
 {
@@ -149,7 +149,7 @@ public class Basket_management : FeatureFixture
 
 This time, there are two scenarios. If we implement basket and run it with nunit 3 or xunit 2 (after porting `Assert` code to xunit) the tests will pass.
 
-However, if we decide to run all our tests in parallel by adding `[assembly: Parallelizable(ParallelScope.All)]` in nunit,  we may get a following outcome:
+However, if we decide to run all our tests in parallel by adding `[assembly: Parallelizable(ParallelScope.All)]` in nunit,  we may get the following outcome:
 ```
 SCENARIO: Removing items
   STEP 1/3: GIVEN a basket with red sweater...
@@ -170,7 +170,7 @@ We are getting this issue because nunit is using the same instance of the test c
 
 In such situation, it is possible to define context objects and use them in [scenario](Scenario-Steps-Definition#contextual-scenarios) (or [composite step](Composite-Steps-Definition)) while still using the favorite test framework.
 
-Conceptually, sharing the state with context classes is not much different than via feature fixture members, except the fact that state and step methods are implemented in the context class. The context class is instantiated in each scenario method and used to call all the steps.
+Conceptually, sharing the state with context classes is not much different than via feature fixture members, except for the fact that state and step methods are implemented in the context class. The context class is instantiated in each scenario method and used to call all the steps.
 
 ```c#
 using LightBDD.Framework.Scenarios;
@@ -252,16 +252,16 @@ Each scenario implementation has been changed as well:
 After this change, scenarios are executed against different instances of the context classes, making them passing even if run in parallel in nunit.
 
 The usage of context classes, while more complex, brings additional benefits as well:
-* it allows to encapsulate the logic around specific features and use it in various fixtures, without need of using inheritance hierarchy (so it is cleaner and more flexible),
-* it works well with steps implemented as extension methods, so the example `x => x.Then_response_should_have_status_code(HttpStatusCode.Ok)` step could be implemented as extension method and used on any context class, as long as it is related to handling HTTP requests,
-* it allows to use dependency injections, described on the [DI Containers](DI-Containers#using-di-containers-in-contextual-scenarios) wiki page,
-* finally, it allows to compose context objects, which is described [later in this page](#composing-context-objects).
+* it allows to encapsulate the logic around specific features and use it in various fixtures, without the need of using inheritance hierarchy (so it is cleaner and more flexible),
+* it works well with steps implemented as extension methods, so the example `x => x.Then_response_should_have_status_code(HttpStatusCode.Ok)` step could be implemented as an extension method and used on any context class, as long as it is related to handling HTTP requests,
+* it allows using dependency injections, described on the [DI Containers](DI-Containers#using-di-containers-in-contextual-scenarios) wiki page,
+* finally, it allows composing context objects, which is described [later in this page](#composing-context-objects).
 
 ### Sharing state via step method parameters
 
-The [extended scenario syntax](Scenario-Steps-Definition#extended-scenarios) allows to use parameterized steps and pass state this way.
+The [extended scenario syntax](Scenario-Steps-Definition#extended-scenarios) allows to use parameterized steps and pass the state this way.
 
-The parameterized steps allows to reduce the number of methods by making them more generic purpose:
+The parameterized steps allow to reduce the number of methods by making them more generic purpose:
 ```c#
 public class Basket_management : FeatureFixture
 {
@@ -374,7 +374,7 @@ _It is worth mentioning that an additional effort has been made to ensure that p
 
 [Composite steps](Composite-Steps-Definition) allows encapsulating a group of business steps for further reuse in multiple scenarios without the need of repeating self. They may use exactly the same context as the parent scenario - in this case, the state management is exactly the same as for normal steps belonging to that scenario. 
 
-However, they may also use their own context with their private state - in this case there may be a need to share the state between scenario and the composite step.
+However, they may also use their own context with their private state - in this case, there may be a need to share the state between the scenario and the composite step.
 
 Let's take a look at the following example:
 
@@ -455,7 +455,7 @@ public class RefundManagementContext
 }
 ```
 
-In example above, the `Given_the_customer_has_ordered_COUNT_TYPE_items()` creates a composite step with `CreateOrderContext` context, which has dependency on the `ShopStockRepository`, `OrdersService` but also needs to know the current `Customer` that is used in the scenario.
+In the example above, the `Given_the_customer_has_ordered_COUNT_TYPE_items()` creates a composite step with `CreateOrderContext` context, which has a dependency on the `ShopStockRepository`, `OrdersService` but also needs to know the current `Customer` that is used in the scenario.
 
 The state between the scenario and composite step can be passed in the following ways:
 
@@ -476,9 +476,19 @@ public CompositeStep Given_the_customer_has_ordered_COUNT_TYPE_items(int count, 
 ```
 
 With this approach, we can choose to use dependencies injected to scenario context as well as scenario state made during the execution.
-If `CreateOrderContext` implements `IDisposable` interface, it will be disposed after composite step finish the execution.
+If `CreateOrderContext` implements `IDisposable` interface, it will be disposed after the composite step execution.
 
-It may be an useful option for the cases where composite step context have simple dependencies, which are available in the scenario context.
+It may be a useful option for the cases where the composite step context has simple dependencies, which are available in the scenario context.
+
+Since LightBDD version `3.3.0` it is possible to use an alternative method that offers access to the `IDependencyResolver`:
+
+```c#
+return CompositeStep.DefineNew()
+    .WithContext(resolver => new CreateOrderContext(_stockRepository, resolver.Resolve<OrdersService>(), _customer))
+```
+
+This method provides flexibility in choosing what dependencies are resolved from the composite step dependency resolver and which are passed explicitly.  
+Similarly to the previous method, the context will get disposed (if applicable) after the composite step execution. The `OrdersService` will also be resolved from the composite step scope, thus depending on the DI container configuration, it may be a candidate to disposal after the composite step execution.
 
 ### Automatically resolved dependencies with scenario data passed via steps
 
@@ -500,11 +510,14 @@ With this approach, the `CreateOrderContext` has all the standard dependencies s
 
 Any disposable instances created by DI at the step creation (including `CreateOrderContext`) will be disposed after step is finished.
 
-Please note that a new container lifetime scope is created for this composite step execution, thus all dependencies which are singletons will be shared with scenario and other tests, however all other types **including ones registered with scoped lifetime** will be independently created for this step, thus **not shared with the scenario**.
+Please note that a new container lifetime scope is created for this composite step execution and the composite step may receive different instances of the dependencies than the scenario. To learn how to control dependency resolution, please read [DI Containers](DI-Containers) wiki page.
 
-Finally, the customer is passed via explicit step. It may be a good choice for business related data, however it is not recommended to wire-up this way the state that is not related to the business case. It will make the scenario more difficul to read.
+Finally, the customer is passed via explicit step. It may be a good choice for business-related data, however, it is not recommended to wire-up this way the state that is not related to the business case. It will make the scenario more difficult to read.
 
-### Dependencies resolved with scenario container scope
+### Dependencies configured post-resolution
+
+This method is available from LightBDD version `3.3.0`.
+
 ```c#
 using LightBDD.Core.Dependencies;
 
@@ -513,9 +526,8 @@ using LightBDD.Core.Dependencies;
 public CompositeStep Given_the_customer_has_ordered_COUNT_TYPE_items(int count, string type)
 {
     return CompositeStep.DefineNew()
-        .WithContext(() => StepExecution.Current.GetScenarioDependencyResolver()
-            .Resolve<CreateOrderContext>() // resolve from DI
-            .WithCustomer(_customer)) // pass scenario state
+        .WithContext<CreateOrderContext>( // use DI to resolve context
+            ctx => ctx.WithCustomer(_customer)) // pass scenario state via onConfigure delegate
         .AddSteps(
             x => x.Given_a_customer(_customer),
             x => x.Given_shop_has_stock_of_COUNT_TYPE_items(count, type),
@@ -526,11 +538,8 @@ public CompositeStep Given_the_customer_has_ordered_COUNT_TYPE_items(int count, 
 }
 ```
 
-With this approach, the `CreateOrderContext` is resolved from DI, but unlike the previous example:
-* the scenario scope is used to instantiate this context (`StepExecution.Current.GetScenarioDependencyResolver()`),
-* the custom scenario state is passed by method `WithCustomer()`.
+With this approach, the `CreateOrderContext` is resolved from DI with all dependencies resolved automatically and scenario-specific data is passed via `onConfigure` delegate.
 
-Because the `GetScenarioDependencyResolver()` is used, any type which has been registered with scoped lifetime (Autofac/MS DI) will be shared between the composite step the scenario context. Hovewer it is important to understand that the lifetime of all those dependencies will be also extended to scenario lifetime, thus the disposable instances will live beyond the scope of the composite step.
 
 The custom state is passed independently, via `WithCustomer()` method which looks as follows:
 ```c#
