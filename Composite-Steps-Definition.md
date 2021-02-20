@@ -93,4 +93,6 @@ To see more examples of composite steps, please take a look at:
 
 The example above shows various ways of defining composite (basic, extended, contextual, async) as well as shows that it is possible to mix them.
 
+Finally, to learn how to pass the state between the scenarios and composite steps, please read [Scenario State Management | Sharing state with composite steps](Scenario-State-Management#sharing-state-with-composite-steps) how-to page.
+
 _Continue reading: [DI Containers](DI-Containers)_
