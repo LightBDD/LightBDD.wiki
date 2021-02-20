@@ -12,7 +12,7 @@ To read LightBDD 1.x documentation please continue reading here: [Quick Start (v
 
 ### Examples
 
-To see the LightBDD feature and integration examples, please browse to [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) source directory
+To see the LightBDD feature and integration examples, please browse [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) source directory
 
 ### Tutorials
 
