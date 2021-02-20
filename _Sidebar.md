@@ -9,6 +9,9 @@
     * [Contextual Scenarios](Scenario-Steps-Definition#contextual-scenarios)
 * [[Composite Steps Definition]]
 * [[DI Containers]]
+    * [Default DI container](DI-Containers#default-di-container)
+    * [LightBDD.Autofac](DI-Containers#lightbddautofac)
+    * [LightBDD.Extensions.DependencyInjection](DI-Containers#lightbddextensionsdependencyinjection)
 * Step parameters
   * [[Formatting Parameterized Steps]]
   * [Inline Verifiable Parameters](Advanced-Step-Parameters#inline-verifiable-parameters)
