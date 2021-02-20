@@ -12,8 +12,8 @@ To read LightBDD 1.x documentation please continue reading here: [Quick Start (v
 
 ### Examples
 
-To see the LightBDD feature and integration examples, please browse to: [examples directory](https://github.com/LightBDD/LightBDD/tree/master/examples)
+To see the LightBDD feature and integration examples, please browse to [examples](https://github.com/LightBDD/LightBDD/tree/master/examples) source directory
 
 ### Tutorials
 
-The LightBDD tutorials are maintained in https://github.com/LightBDD/LightBDD.Tutorials repository.
+The LightBDD tutorials are maintained in [LightBDD/LightBDD.Tutorials](https://github.com/LightBDD/LightBDD.Tutorials) repository.
