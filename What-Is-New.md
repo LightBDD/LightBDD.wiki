@@ -210,7 +210,7 @@ The default value is `false`.
 
 #### 5. Context configuration improvements
 
-It is often needed to configure the context after it's instantiation to provide the scenario or composite step-specific data.  
+It is often needed to configure the context after its instantiation to provide the scenario or composite step-specific data.  
 With [#143](https://github.com/LightBDD/LightBDD/issues/143) the `IBddRunner.WithContext()` and `ICompositeStepBuilder.WithContext()` received overloads supporting this need.
 
 For contexts requiring customization on the constructor level, it is possible to write:
