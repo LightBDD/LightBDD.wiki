@@ -19,27 +19,46 @@ Page version: **3.x** / [2.x](DI-Containers-(v2.x))
 LightBDD offers support for DI containers, simplifying dependencies management between scenario and step contexts.
 The main scenario for DI is to resolve context instances for the [contextual scenarios](Scenario-Steps-Definition#contextual-scenarios) and [contextual composite steps](Composite-Steps-Definition), however, it is also possible to use DI in standard scenarios.
 
-By default, LightBDD uses a very basic implementation of DI container (that does not require any package dependencies), however, it offers also few integrations with mature DI implementations.
+By default, LightBDD uses a custom implementation of DI container (that does not require any package dependencies), however, it may offer less features than well-known DI implementations.
  
 ## How does DI work in LightBDD
 
 LightBDD uses the hierarchical (scoped) container approach.
 
+From LightBDD 3.3.0, the following Lifetime Scopes are used by the LightBDD engine:
+* `LifetimeScope.Global` - container root scope covering all tests,
+* `LifetimeScope.Scenario` - scenario scope covering single scenario,
+* `LifetimeScope.Local` - local scope covering given composite step, where it is possible to have multiple nested local scopes if nested composite steps are used.
+
 ### Root container
 
-The root container is configured and instantiated during LightBDD configuration. This is the time when any singleton instances are configured in the container.
+The root container is configured and instantiated during LightBDD configuration.  
+Its lifetime covers the execution of all scenarios.  
+It is disposed after LightBDD finishes execution of all scenarios, after report generation.  
 
-The root container is disposed after LightBDD finish execution of all scenarios, after report generation.
+The root container holds all singleton instances of the dependencies that should be shared within all tests.
+
+The implementations of DI containers should associate `LifetimeScope.Global` with the root container.
 
 ### Container scopes
 
-For every scenario, a new container scope is instantiated, which is later used to resolve any dependencies needed by the scenario. The lifespan of that scope is the scenario, where any new instances resolved within the scope will have a chance to be disposed after scenario finish (depending on the configuration and container implementation).
+The container scopes are hierarchical and LightBDD leverages them to control the lifetime of the dependencies resolved for scenarios or composite steps.
 
-Similarly to scenarios, a new container scope is also created for every [composite step](Composite-Steps-Definition) (no matter if it uses own context or not).
+During DI configuration it is possible to specify the instantiation strategy and instance shareability within given scopes and between nested scopes, where the possible configuration options depend on the chosen DI implementation.
 
-When a scope is created, it is shared between all steps belonging to the scenario or composite step.
+#### Scenarios
 
-Finally, container scopes are hierarchical, which means that they are aware of their parent and depending on configuration can use dependencies specified in higher scopes for injections.
+For every scenario, a new container scope is instantiated, which is then used to resolve any dependencies needed by the scenario. The lifetime of that scope matches the scenario execution period, where any new instances resolved within the scope have a chance to be disposed after scenario finish (depending on the configuration and container implementation).
+
+Since LightBDD 3.3.0, the engine initiates the scenario scope with `LifetimeScope.Scenario` parameter, allowing DI implementations to handle the scenario-specific dependency registrations.
+
+#### Composite steps
+
+Similarly to scenarios, a new container scope is also created for every [composite step](Composite-Steps-Definition) - no matter if it was created with custom context (`WithContext<T>()`) or not.
+
+Since LightBDD 3.3.0, the engine initiates composite step scopes with `LifetimeScope.Local` parameter.
+
+_Please note that for nested composite steps, every composite step is executed within its own container scope._
 
 ## Configuring DI container
 
@@ -54,7 +73,7 @@ protected override void OnConfigure(LightBddConfiguration configuration)
 
 ...where `UseXXX()` method represents chosen DI implementation.
 
-**Please note** that the DI configuration is an optional step. If no explicit configuration is made, the [default DI container](#default-di-container) will be used by LightBDD, offering some basic DI capability.
+**Please note** that the DI configuration is an optional step. If no explicit configuration is made, the [default DI container](#default-di-container) will be used by LightBDD.
 
 Please check [DI implementations](#di-implementations) section to learn how to integrate with specific DI implementations.
 
@@ -62,7 +81,7 @@ Please check [DI implementations](#di-implementations) section to learn how to i
 
 ## Using DI containers in contextual scenarios
 
-The contextual scenarios and composite steps are the places where DI can be used most seamlessly.
+The contextual scenarios and composite steps are the places where DI can be used in the most seamless way.
 
 The parameter-less versions of `WithContext<T>()` methods use DI to instantiate the `T` context and are capable of instantiating context having parameterized constructors.
 
@@ -94,6 +113,50 @@ public class My_feature: FeatureFixture
 ```
 
 In both cases, the `.WithContext<MyContext>()` will use DI to resolve `MyContext` and it's dependencies.
+
+Since LightBDD 3.3.0, it is possible to configure the context after its instantiation and provide the scenario or composite step-specific data.
+
+For contexts requiring customization on the constructor level, it is possible to write:
+
+```c#
+Runner
+  .WithContext(resolver => new MyContext(_dependency1, resolver.Resolve<MyDependency2>()))
+```
+or
+```c#
+CompositeStep
+  .DefineNew()
+  .WithContext(resolver => new MyContext(_dependency1, resolver.Resolve<MyDependency2>()))
+```
+
+For contexts requiring additional setup after instantiation, it is possible to write:
+```c#
+Runner
+  .WithContext<MyContext>(context => context.UserId = _scenarioUserId)
+```
+or
+```c#
+CompositeStep
+  .DefineNew()
+  .WithContext<MyContext>(context => context.UserId = _scenarioUserId)
+```
+
+Finally, it is possible to mix both methods:
+
+```c#
+Runner
+  .WithContext(
+    resolver => new MyContext(_dependency1, resolver.Resolve<MyDependency2>()),
+    context => context.UserId = _scenarioUserId)
+```
+or
+```c#
+CompositeStep
+  .DefineNew()
+  .WithContext(
+    resolver => new MyContext(_dependency1, resolver.Resolve<MyDependency2>()),
+    context => context.UserId = _scenarioUserId)
+```
 
 ## Programmatic access to DI container
 
