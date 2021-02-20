@@ -9,6 +9,10 @@ Page version: **3.x** / [2.x](DI-Containers-(v2.x))
   * [Access to DI container from decorators](#access-to-di-container-from-decorators)
 * [DI implementations](#di-implementations)
   * [Default DI container](#default-di-container)
+    * [Default behavior](#default-behavior)
+    * [Configuration options](#configuration-options)
+    * [Resolving not registered types](#resolving-not-registered-types)
+    * [Container limitations](#container-limitations)
   * [LightBDD.Autofac](#lightbddautofac)
   * [LightBDD.Extensions.DependencyInjection](#lightbddextensionsdependencyinjection)
 * [Support classes](#support-classes)
@@ -25,7 +29,7 @@ By default, LightBDD uses a custom implementation of DI container (that does not
 
 LightBDD uses the hierarchical (scoped) container approach.
 
-From LightBDD 3.3.0, the following Lifetime Scopes are used by the LightBDD engine:
+Since LightBDD `3.3.0`, the following Lifetime Scopes are used by the LightBDD engine:
 * `LifetimeScope.Global` - container root scope covering all tests,
 * `LifetimeScope.Scenario` - scenario scope covering single scenario,
 * `LifetimeScope.Local` - local scope covering given composite step, where it is possible to have multiple nested local scopes if nested composite steps are used.
@@ -50,13 +54,13 @@ During DI configuration it is possible to specify the instantiation strategy and
 
 For every scenario, a new container scope is instantiated, which is then used to resolve any dependencies needed by the scenario. The lifetime of that scope matches the scenario execution period, where any new instances resolved within the scope have a chance to be disposed after scenario finish (depending on the configuration and container implementation).
 
-Since LightBDD 3.3.0, the engine initiates the scenario scope with `LifetimeScope.Scenario` parameter, allowing DI implementations to handle the scenario-specific dependency registrations.
+Since LightBDD `3.3.0`, the engine initiates the scenario scope with `LifetimeScope.Scenario` parameter, allowing DI implementations to handle the scenario-specific dependency registrations.
 
 #### Composite steps
 
 Similarly to scenarios, a new container scope is also created for every [composite step](Composite-Steps-Definition) - no matter if it was created with custom context (`WithContext<T>()`) or not.
 
-Since LightBDD 3.3.0, the engine initiates composite step scopes with `LifetimeScope.Local` parameter.
+Since LightBDD `3.3.0`, the engine initiates composite step scopes with `LifetimeScope.Local` parameter.
 
 _Please note that for nested composite steps, every composite step is executed within its own container scope._
 
@@ -114,7 +118,7 @@ public class My_feature: FeatureFixture
 
 In both cases, the `.WithContext<MyContext>()` will use DI to resolve `MyContext` and it's dependencies.
 
-Since LightBDD 3.3.0, it is possible to configure the context after its instantiation and provide the scenario or composite step-specific data.
+Since LightBDD `3.3.0`, it is possible to configure the context after its instantiation and provide the scenario or composite step-specific data.
 
 For contexts requiring customization on the constructor level, it is possible to write:
 
@@ -209,39 +213,91 @@ Please note that unlike `StepExecution.Current.GetScenarioDependencyResolver()`,
 
 ## Default DI container
 
-The default DI container (called also `BasicDependencyContainer`) is used by LightBDD if no DI is configured.
+The default DI container (called also `DefaultDependencyContainer`) is used by LightBDD if no other DI is configured.
 
-It offers the following features:
-* allows resolving types (classes and structures) with 1 public constructor,
-* supports constructor dependency injections,
-* supports singleton registrations, 
-* supports disposing dependencies upon its disposal, if dependency implements `IDisposable` interface,
-* supports container scopes.
+### Default behavior
 
-To use `BasicDependencyContainer` no additional configuration, nor explicit types registration is needed. Upon type resolution, it will analyze its constructor and try to resolve all dependencies by either:
-* returning the registered singleton instance (if configured),
-* instantiating the dependency using its constructor.
+If not configured, it will automatically resolve types (classes and structures), where:
+* all types will get resolved as `transient`, i.e. every time a new instance will be provided,
+* the public constructor will be used to instantiate the type, with all dependencies automatically resolved,
+* the types implementing `IDisposable` interface will be disposed on container scope disposal.
 
-Please note that `BasicDependencyContainer` only operates on concrete types, so it does not support automatic instantiation of interfaces or abstract classes unless they are explicitly registered.
+### Configuration options
 
-To register singletons in `BasicDependencyContainer` a following code is needed:
+The container offers various configuration options allowing to:
+* specify instance scope,
+* register the given type as self, or one or multiple types and interfaces it extends/implements,
+* instantiate a type using its default public constructor, with inferred dependencies,
+* instantiate a type using custom factory method, with access to the resolver allowing dependency resolution,
+* register singleton instances and customize their disposal behavior.
+
+It can be configured by using `configuration.DependencyContainerConfiguration().UseDefault()` method:
 
 ```c#
-protected override void OnConfigure(LightBddConfiguration configuration)
+class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
 {
-  configuration.DependencyContainerConfiguration()
-    .UseDefaultContainer(cfg => 
+    protected override void OnConfigure(LightBddConfiguration configuration)
     {
-       cfg.RegisterInstance(new MySingleton(), new RegistrationOptions());
-       cfg.RegisterInstance(new MyOtherSingleton(), new RegistrationOptions().ExternallyOwned().As<IOtherSingleton>().As<ISomethigElse>());
-    });
+        configuration.DependencyContainerConfiguration()
+            .UseDefault(ConfigureDI);
+    }
+
+    private void ConfigureDI(IDefaultContainerConfigurator cfg)
+    {
+        cfg.RegisterType<UserRepository>(InstanceScope.Single, //singleton
+            opt => opt.As<IUserRepository>()); //register as interface only
+
+        cfg.RegisterType<ApiClient>(InstanceScope.Scenario); //register as self, one per scenario, shared with nested composite steps
+
+        cfg.RegisterType<FeatureContext>(InstanceScope.Local); //register as self, one per any scope
+
+        cfg.RegisterType(InstanceScope.Transient, // register transient
+            r => new ModelBuilder<User>("users", r.Resolve<ApiClient>()), // use custom factory method
+            opt => opt.As<IModelBuiler<User>>()); // register as interface
+
+        cfg.RegisterInstance(new Host(), //singleton
+            opt => opt.ExternallyOwned() //don't dispose
+                .As<Host>().As<IHost>()); //register as both types
+    }
 }
 ```
 
-Please note that `RegistrationOptions` allows customizing the registration, where:
-* `new RegistrationOptions()` means registering type as self, where DI should dispose it if it implements `IDisposable` interface,
-* `.ExternallyOwned()` means that type should never be disposed by DI,
-* `.As<T>()` allows to register the type as a base class or interface.
+The `InstanceScope` offers the following options:
+* `Single`: The same instance is returned for requests within the root and nested scopes.
+* `Scenario`: The instance is shared within the given scenario scope and across all nested scopes, but instantiated independently between scenarios.
+* `Local`: The same instance is returned for requests within the given scope, however not shared with nested scopes. Each scope will receive one instance upon request.
+* `Transient`: The new instance is returned upon every request.
+
+Please note that types registered with `InstanceScope.Scenario` will not be resolved from the root container. They only become available from the container scope with `LifetimeScope.Scenario` or nested ones.
+
+The `opt` parameter allows configuring `RegistrationOptions`, where:
+* `.ExternallyOwned()` configures DI to not dispose the instance,
+* `.As<T>()` allows registering the type as a base class or interface. It can be used multiple times. If not specified, the type is registered as self.
+
+### Resolving not registered types
+
+Since LightBDD `3.3.0` it is possible to configure how the container should treat not explicitly registered types:
+
+```c#
+private void ConfigureDI(IDefaultContainerConfigurator cfg)
+{
+    // all types not explicitly registered will be resolved as transient instances
+    cfg.ConfigureFallbackBehavior(FallbackResolveBehavior.ResolveTransient);
+    
+    // resolution of any not registered type will fail with exception
+    cfg.ConfigureFallbackBehavior(FallbackResolveBehavior.ThrowException);
+}
+```
+
+The default behavior is `FallbackResolveBehavior.ResolveTransient`, which is similar to previous versions of LightBDD.  
+The `FallbackResolveBehavior.ThrowException` can help however in less obvious configurations involving multiple instance scopes, as it will enforce all the dependent types being registered within the reachable scopes.
+
+### Container limitations
+
+* Only concrete types (classes and struct) can be automatically instantiated. To resolve interfaces, abstract classes please register the concrete type and use `opt=>opt.As<TInterface>()` or `opt=>opt.As<TAbstract>()` configuration to make it resolvable via interface/abstract type
+* Only types with 1 public constructor can be automatically instantiated. To resolve types with multiple/none public constructors, please register them using the factory method approach: `cfg.RegisterInstance(scope, resolver => new MySpecialType("param1", resolver.Resolve<Dependency>()))`
+* The DI does not support multiple registrations of the same type. If multiple registrations are made for the same type, the last registration will be effective.
+* The DI does not support collection resolution for the given type. To resolve `IEnumerable<T>` or `T[]` dependencies, they have to be explicitly registered using the factory method.
 
 ## LightBDD.Autofac
 
@@ -275,6 +331,15 @@ ContainerBuilder ConfigureContainer()
 }
 ```
 
+Since LightBDD `3.3.0`, it is possible to register types that should be shared within the scenario and all nested scopes (composite steps), by using `InstancePerMatchingLifetimeScope(LifetimeScope.Scenario)` method.
+
+```c#
+builder.RegisterType<ApiClient>().InstancePerMatchingLifetimeScope(LifetimeScope.Scenario);
+```
+
+Unlike `InstancePerMatchingLifetimeScope()`, the `InstancePerLifetimeScope()` method makes the instance shared only within a given scope, not nested ones, thus before version `3.3.0`, it was not possible to register instances to be shared within the given scenario and its composite steps but different between scenarios.
+
+
 ## LightBDD.Extensions.DependencyInjection
 
 LightBDD supports also integration with any DI container that is compatible with `Microsoft.Extensions.DependencyInjection.Abstractions` and implements `IServiceProvider` interface.
@@ -293,6 +358,41 @@ protected override void OnConfigure(LightBddConfiguration configuration)
     .UseContainer(serviceCollection.BuildServiceProvider());
 }
 ```
+
+It is worth noting that similarly to Autofac's `InstancePerLifetimeScope()`, the `ServiceCollection.AddScoped<T>()` makes the given instance shareable within the specified scope, but not the nested ones.
+
+In order to make the experience more suitable to LightBDD scenario nature, since version `3.3.0` the scenario and composite steps share the same container scopes, so that types registered with `AddScoped()` are shared within the scenario and its composite steps.
+
+Please note that it is a potentially breaking change, however, it is possible to control this behavior with new configuration options:
+
+```c#
+internal class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration.DependencyContainerConfiguration()
+            .UseContainer(
+                ConfigureDI(),
+                options => options.EnableScopeNestingWithinScenarios(false));
+                // ^-- configures to share scope between scenario and composite steps (default behavior)
+    }
+
+    private ServiceProvider ConfigureDI()
+    {
+        var services = new ServiceCollection();
+
+        services.AddScoped<ApiClient>(); //registered as scoped instance
+
+        return services.BuildServiceProvider();
+    }
+}
+```
+
+The `EnableScopeNestingWithinScenarios()` works as follows:
+* `true`: composite steps executed within the scenario will run in the nested scope. All instances resolved in that scope will get disposed upon composite step finish, but composite steps will receive different instances of types registered as scoped than the scenario.
+* `false`: composite steps executed within the scenario will run in the scenario scope. The lifetime of all instances resolved from the composite steps will match scenario lifetime, and composite steps, as well as parent scenario, will receive the same instances of types registered as scoped.
+
+The default value is `false`.
 
 # Support classes
 ## ResourcePool and ResourceHandle
