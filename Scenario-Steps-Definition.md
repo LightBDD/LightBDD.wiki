@@ -206,7 +206,8 @@ Assuming that we have `MyContext` class, to make a scenario running with an inst
 ```c#
 Runner.WithContext<MyContext>().RunScenario(...);
 Runner.WithContext(myContext).RunScenario(...);
-Runner.WithContext(() = > new MyContext("abc")).RunScenario(...);
+Runner.WithContext(() => new MyContext("abc")).RunScenario(...);
+Runner.WithContext(resolver => new MyContext("abc", resolver.Resolve<OtherDependency>())).RunScenario(...);
 ```
 
 Please note that instances of the context will be created just before scenario execution when LightBDD controls the creation of the context.
