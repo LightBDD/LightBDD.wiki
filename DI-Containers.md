@@ -231,8 +231,6 @@ The container offers various configuration options allowing to:
 * instantiate a type using custom factory method, with access to the resolver allowing dependency resolution,
 * register singleton instances and customize their disposal behavior.
 
-It can be configured by using `configuration.DependencyContainerConfiguration().UseDefault()` method:
-
 ```c#
 class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
 {
@@ -247,7 +245,8 @@ class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
         cfg.RegisterType<UserRepository>(InstanceScope.Single, //singleton
             opt => opt.As<IUserRepository>()); //register as interface only
 
-        cfg.RegisterType<ApiClient>(InstanceScope.Scenario); //register as self, one per scenario, shared with nested composite steps
+        cfg.RegisterType<ApiClient>(InstanceScope.Scenario);
+        // ^-- register as self, one per scenario, shared with nested composite steps
 
         cfg.RegisterType<FeatureContext>(InstanceScope.Local); //register as self, one per any scope
 
@@ -294,8 +293,8 @@ The `FallbackResolveBehavior.ThrowException` can help however in less obvious co
 
 ### Container limitations
 
-* Only concrete types (classes and struct) can be automatically instantiated. To resolve interfaces, abstract classes please register the concrete type and use `opt=>opt.As<TInterface>()` or `opt=>opt.As<TAbstract>()` configuration to make it resolvable via interface/abstract type
-* Only types with 1 public constructor can be automatically instantiated. To resolve types with multiple/none public constructors, please register them using the factory method approach: `cfg.RegisterInstance(scope, resolver => new MySpecialType("param1", resolver.Resolve<Dependency>()))`
+* Only concrete types (classes and structs) can be automatically instantiated. To resolve interfaces, abstract classes please register the concrete type and use `opt=>opt.As<TInterface>()` or `opt=>opt.As<TAbstract>()` configuration to make it resolvable via interface/abstract type
+* Only types with 1 public constructor can be automatically instantiated. To resolve types with multiple/none public constructors, please register them using the factory method approach: `cfg.RegisterType(scope, resolver => new MySpecialType("param1", resolver.Resolve<Dependency>()))`
 * The DI does not support multiple registrations of the same type. If multiple registrations are made for the same type, the last registration will be effective.
 * The DI does not support collection resolution for the given type. To resolve `IEnumerable<T>` or `T[]` dependencies, they have to be explicitly registered using the factory method.
 
