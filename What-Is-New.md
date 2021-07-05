@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.3.1](#lightbdd-331)
 * [LightBDD 3.3.0](#lightbdd-330)
   * [1. Dependency Injection improvements](#1-dependency-injection-improvements)
   * [2. Default DI Container improvements](#2-default-di-container-improvements)
@@ -63,6 +64,12 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.3.1
+
+The LightBDD 3.3.1 contains the following changes:
+* [#238](https://github.com/LightBDD/LightBDD/issues/328) (Core)(Fix) Included parameter results in failed steps
+* [#231](https://github.com/LightBDD/LightBDD/issues/231) (Framework)(New) Updated ResourcePool with constructor accepting async resource factory method
 
 ### LightBDD 3.3.0
 
