@@ -68,7 +68,7 @@
 ### LightBDD 3.3.1
 
 The LightBDD 3.3.1 contains the following changes:
-* [#238](https://github.com/LightBDD/LightBDD/issues/328) (Core)(Fix) Included parameter results in failed steps
+* [#238](https://github.com/LightBDD/LightBDD/issues/238) (Core)(Fix) Included parameter results in failed steps
 * [#231](https://github.com/LightBDD/LightBDD/issues/231) (Framework)(New) Updated ResourcePool with constructor accepting async resource factory method
 
 ### LightBDD 3.3.0
