@@ -75,9 +75,9 @@ The `MessageListener` class was added to help write test scenarios for the servi
 Assuming that service tests use queueing mechanism (like [Rebus](https://github.com/rebus-org/Rebus), [NServiceBus](https://github.com/Particular/NServiceBus), or similar), the `MessageListener` can be instantiated at the beginning of each test to listen and collect all received messages. Having it done, it is possible to verify that the service has sent/published a given message with code like follows:
 
 ```c#
-private async Task Then_OrderCreatedEvent_should_be_published()
+private async Task Then_an_OrderPlacedEvent_should_be_published_for_this_order_id()
 {
-     await _listener.EnsureReceived<OrderCreatedEvent>(x => x.OrderId == _order.Id);
+     await _listener.EnsureReceived<OrderPlacedEvent>(x => x.OrderId == _order.Id);
 }
 ```
 In the method above, the listener will return immediately if the matching message was already received or wait for the pre-defined time until it arrives.
