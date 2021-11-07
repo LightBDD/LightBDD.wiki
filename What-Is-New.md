@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.4.0](#lightbdd-340)
 * [LightBDD 3.3.1](#lightbdd-331)
 * [LightBDD 3.3.0](#lightbdd-330)
   * [1. Dependency Injection improvements](#1-dependency-injection-improvements)
@@ -64,6 +65,33 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.4.0
+
+The LightBDD 3.4.0 brings [#245](https://github.com/LightBDD/LightBDD/issues/245) (Framework)(New) Implemented MessageListener to help testing message based services.
+
+The `MessageListener` class was added to help write test scenarios for the services using messaging-based communication, where `Then` step need to verify that a specific message has been sent/published by the service under test.
+
+Assuming that service tests use queueing mechanism (like [Rebus](https://github.com/rebus-org/Rebus), [NServiceBus](https://github.com/Particular/NServiceBus), or similar), the `MessageListener` can be instantiated at the beginning of each test to listen and collect all received messages. Having it done, it is possible to verify that the service has sent/published a given message with code like follows:
+
+```c#
+private async Task Then_OrderCreatedEvent_should_be_published()
+{
+     await _listener.EnsureReceived<OrderCreatedEvent>(x => x.OrderId == _order.Id);
+}
+```
+In the method above, the listener will return immediately if the matching message was already received or wait for the pre-defined time until it arrives.
+
+Listening for the messages can be initiated with method `MessageListener.Start(source)` where the source is a service test specific implementation of:
+```c#
+public interface IMessageSource
+{
+    public event Action<object> OnMessage;
+}
+```
+
+Please note that the `MessageListener` instances have to be disposed when no longer required, otherwise they will collect messages for the entire duration of the service tests run.
+
 
 ### LightBDD 3.3.1
 
