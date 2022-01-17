@@ -1,1 +1,1 @@
-Copyright (c) 2013-2021 Wojciech Kotlarski
+Copyright (c) 2022 Wojciech Kotlarski
