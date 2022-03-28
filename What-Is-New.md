@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.4.1](#lightbdd-341)
 * [LightBDD 3.4.0](#lightbdd-340)
 * [LightBDD 3.3.1](#lightbdd-331)
 * [LightBDD 3.3.0](#lightbdd-330)
@@ -65,6 +66,14 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.4.1
+
+The LightBDD 3.4.1 brings small usability improvements.
+
+With [#248](https://github.com/LightBDD/LightBDD/issues/248), `MessageListener.EnsureReceived()` provides now more friendly message dumps for common types such as `DateTimeOffset`, `DateTime` (both formatted with `O` format) or all types that implement `IFormattable` interface.
+
+With [#252](https://github.com/LightBDD/LightBDD/issues/252), the LightBdd.XUnit2 `LightBddScopeAttribute` provides now `DiagnosticMessageSink` property, allowing to use diagnostic messages during `OnSetUp()`, `OnTearDown()` and `OnConfigure()` methods.
 
 ### LightBDD 3.4.0
 
