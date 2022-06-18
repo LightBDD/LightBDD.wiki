@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.4.2](#lightbdd-342)
 * [LightBDD 3.4.1](#lightbdd-341)
 * [LightBDD 3.4.0](#lightbdd-340)
 * [LightBDD 3.3.1](#lightbdd-331)
@@ -66,6 +67,11 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.4.2
+
+This is a very small release containing only a bug fix:
+* [#257](https://github.com/LightBDD/LightBDD/issues/257) (Core)(Bug) Added reset of step and scenario results upon retry in decorator
 
 ### LightBDD 3.4.1
 
