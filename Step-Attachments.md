@@ -1,9 +1,9 @@
 Page version: **3.x**
 
 With LightBDD 3.5.0 it is possible to add file attachments to the step by using **StepExecution.Current.AttachFile()** method.
-The usage of mentioned method is valid only in a scope of test step, otherwise an exception will be thrown.
+The usage of mentioned method is valid only in the scope of the test step, otherwise, an exception will be thrown.
 
-The method provides `IFileAttachmentsManager` via it's lambda parameter which allows to create a named attachment with content originating from one of the following sources:
+The method provides `IFileAttachmentsManager` via its lambda parameter which allows creating a named attachment with content originating from one of the following sources:
 * **file**: by using `CreateFromFile()` method,
 * **stream**: by using `CreateFromStream()` method,
 * **byte array**: by using `CreateFromData()` method,
@@ -44,9 +44,9 @@ The file attachments are also included in the reports:
 The file attachments are placed by default in `~\\Reports` directory (where `~` corresponds to `AppContext.BaseDirectory`).  
 
 The storage location can be changed in [LightBDD configuration](LightBDD-Configuration) by calling `configuration.ReportWritersConfiguration().UpdateFileAttachmentsManager()`.  
-*Note: please note that the path of file attachments and reports should be placed in the same folder for attachments to be resolved from report files*
+*Note: Please note that the path of file attachments and reports should be placed in the same folder for attachments to be resolved from report files*
 
-Following example presents re-configuration of the reports and attachment files to be placed in `Reports` folder and subfolder containing time of test execution, like: `Reports\\22-07-08_13_29_38`:
+The following example presents the re-configuration of the reports and attachment files to be placed in the `Reports` folder and subfolder containing the time of test execution, like: `Reports\\22-07-08_13_29_38`:
 
 ```c#
 protected override void OnConfigure(LightBddConfiguration configuration)
@@ -59,5 +59,18 @@ protected override void OnConfigure(LightBddConfiguration configuration)
         .AddFileWriter<HtmlReportFormatter>($"{reportsDirectoryPath}\\FeaturesReport.html");
 }
 ```
+
+## Example usages
+
+### Simple usage within the scenario step
+
+The example projects have been updated to present file attachments. Please see [Example.LightBDD.NUnit3/Features/Customer_journey.Steps.cs](https://github.com/LightBDD/LightBDD/blob/master/examples/Example.LightBDD.NUnit3/Features/Customer_journey.Steps.cs#L19) for details.
+
+### Using file attachments with step decorators
+
+The LightBDD.AcceptanceTests project uses a step decorator to take a snapshot of the browser screen when the Selenium scenario fails.
+The example of the step decorator can be found here: [LightBDD.AcceptanceTests/Helpers/ScreenshotCaptureOnFailure.cs](https://github.com/LightBDD/LightBDD/blob/master/test/LightBDD.AcceptanceTests/Helpers/ScreenshotCaptureOnFailure.cs)
+
+The decorator is enabled for all scenarios in LightBDD configuration here: [LightBDD.AcceptanceTests/ConfiguredLightBddScopeAttribute.cs#L29](https://github.com/LightBDD/LightBDD/blob/master/test/LightBDD.AcceptanceTests/ConfiguredLightBddScopeAttribute.cs#L29)
 
 _Continue reading: [Extending test behavior](Extending-test-behavior)_
