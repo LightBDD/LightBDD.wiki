@@ -1,6 +1,6 @@
 Page version: **3.x**
 
-With LightBDD 3.5.0 it is possible to add file attachments to the step by using **StepExecution.Current.AttachFile()** method.
+With LightBDD 3.5.0 it is possible to add file attachments to the step by using `StepExecution.Current.AttachFile()` method.
 The usage of mentioned method is valid only in the scope of the test step, otherwise, an exception will be thrown.
 
 The method provides `IFileAttachmentsManager` via its lambda parameter which allows creating a named attachment with content originating from one of the following sources:
