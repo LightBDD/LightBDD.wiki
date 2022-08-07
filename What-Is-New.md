@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.5.0](#lightbdd-350)
 * [LightBDD 3.4.2](#lightbdd-342)
 * [LightBDD 3.4.1](#lightbdd-341)
 * [LightBDD 3.4.0](#lightbdd-340)
@@ -67,6 +68,18 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.5.0
+
+I am happy to announce LightBDD 3.5.0 which provides the ability to attach files to step results as well as brings a few improvements:
+* With [#255](https://github.com/LightBDD/LightBDD/issues/255) it is possible to attach files with `StepExecution.Current.AttachFile()` method. For more details please visit the wiki page: [Step Attachments](https://github.com/LightBDD/LightBDD/wiki/Step-Attachments),
+* With [#225](https://github.com/LightBDD/LightBDD/issues/225) a new `IProgressNotifier` interface has been introduced to replace the former `IScenarioProgressNotifier` and `IFeatureProgressNotifier` interfaces in order to provide more flexible ways of introducing new notification events which are used by the LightBDD engine under the hood.
+* With [#260](https://github.com/LightBDD/LightBDD/issues/260) a set of package dependencies has been updated, and obsolete frameworks has been removed, including:
+  * Update of `MSTest.TestFramework` dependency to 2.2.10,
+  * Update of `NUnit` dependency to 3.13.3,
+  * Drop support of netcoreapp2.0 in `LightBDD.Fixie2`,
+  * Drop support of netcoreapp2.0 in `LightBDD.Fixie2`,
+  * Remove of Example.LightBDD.MsTest2.UWP project as UWP is deprecated.
 
 ### LightBDD 3.4.2
 
