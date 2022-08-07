@@ -22,7 +22,7 @@
 * [[Execution Time Measurement]]
 * [[Feature Fixture]]
 * [[Step Comments]]
-* [[Step Atttachments]]
+* [[Step Attachments]]
 * [[Extending Test Behavior]]
 * [[Test Framework Integrations]]
   * [NUnit 3](Test-Framework-Integrations#lightbddnunit3)
