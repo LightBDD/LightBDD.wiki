@@ -14,7 +14,8 @@ Example usage:
 private async Task When_user_requests_an_invoice()
 {
     _invoiceContent = GenerateInvoice();
-    await StepExecution.Current.AttachFile(m => m.CreateFromText("invoice", "txt", _invoiceContent, Encoding.UTF8));
+    await StepExecution.Current.AttachFile(
+        m => m.CreateFromText("invoice", "txt", _invoiceContent, Encoding.UTF8));
 }
 ```
 
