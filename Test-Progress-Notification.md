@@ -122,6 +122,8 @@ By default it is used in **LightBDD.NUnit3** to disable feature level notificati
 
 ## Customizing progress notification
 
+### Before LightBDD 3.5.0
+
 A custom implementation of progress notification can be configured in LightBDD initialization.
 The LightBDD configuration mechanism is described in section [LightBDD Configuration](LightBDD-Configuration).
 It is possible to customize progress notification with following code:
@@ -153,5 +155,22 @@ configuration.Get<ScenarioProgressNotifierConfiguration>()
 	.AppendNotifierProviders<FeatureFixture>(
 		fixture => new CustomScenarioProgressNotifier2(fixture));
 ```
+
+### LightBDD 3.5.0 onward
+
+With LightBDD 3.5.0 the `IScenarioProgressNotifier` and `IFeatureProgressNotifier` have been obsoleted in favor of a unified `IProgressNotifier` interface which now covers both, scenario and feature progress notification using the new event-based mechanism.
+
+The configuration mechanism now looks as follows:
+
+```c#
+configuration.ProgressNotifierConfiguration()
+	.Clear() // remove defaults
+	.Append(new CustomProgressNotifier(), new CustomProgressNotifier2());
+```
+
+In case the notifier requires to use of test specific object such as `ITestOutputProvider` for `LightBDD.XUnit2`, the new `ScenarioExecutionContext.GetCurrentScenarioFixtureIfPresent<T>()` method can be used to retrieve it just before reporting the progress.  
+The implementation of [XUnit2ProgressNotifier.cs](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.XUnit2/Implementation/XUnit2ProgressNotifier.cs#L37) uses this mechanism.
+
+To configure 
 
 _Continue reading: [Generating Reports](Generating-Reports)_
