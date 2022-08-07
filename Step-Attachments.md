@@ -46,7 +46,7 @@ The file attachments are placed by default in `~\\Reports` directory (where `~` 
 The storage location can be changed in [LightBDD configuration](LightBDD-Configuration) by calling `configuration.ReportWritersConfiguration().UpdateFileAttachmentsManager()`.  
 *Note: please note that the path of file attachments and reports should be placed in the same folder for attachments to be resolved from report files*
 
-Following example presents re-configuration of the reports and attachment files to be placed in `Reports` folder and subfolder representing run time, like: `Reports\\22-07-08_13_29_38`:
+Following example presents re-configuration of the reports and attachment files to be placed in `Reports` folder and subfolder containing time of test execution, like: `Reports\\22-07-08_13_29_38`:
 
 ```c#
 protected override void OnConfigure(LightBddConfiguration configuration)
