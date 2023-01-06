@@ -238,6 +238,9 @@ SCENARIO: Retrieving user details
 ```
 [[images/advanced-steps-parameters-inputtable.png]]
 
+Since version 3.6.0 the input table cells are rendered with background color to better expose test values and separate them from table schema or scenario text.
+[[images/advanced-steps-parameters-inputtable_v360.png]]
+
 ### VerifiableDataTable
 
 The `VerifiableDataTable<TRow>` is a mixture of `InputTable<TRow>` and `Verifiable<T>` concepts. It allows defining the expected collection, which will be compared against actual collection provided in the step method body, similarly to the comparison done in `Verifiable<T>`.  
@@ -636,8 +639,8 @@ SCENARIO: Retrieving user details
 If default column detection does not fulfill the needs, it is possible to customize them with using the creation methods accepting `Action<IInputTableBuilder<T>> definitionBuilder`, `Action<IVerifiableDataTableBuilder<TRow>> definitionBuilder` or `Action<ITableValidatorBuilder<TRow>> definitionBuilder` depending on the type of table is being built.
 
 The builders offers 3 kinds of methods to use:
-* `WithInferredColumns()` (available in `InputTable<>` and `VerifiableDataTable<>`) that will try to infer the columns automatically,
-* `WithColumn()` (available in all builders) that will allow to name column, specify expression extracting it's value (where pure calculated columns are also possible) and specify the expectation expression,
+* `WithInferredColumns()` (available in `InputTable<>` and `VerifiableDataTable<>`) that will try to infer the columns automatically (since version 3.6.0 it is possible to choose column sorting method to either follow declaration or name order),
+* `WithColumn()` (available in all builders) that will allow to name column, specify expression extracting its value (where purely calculated columns are also possible) and specify the expectation expression,
 * `WithKey()` (available only for `VerifiableDataTable<>`) that has the same functionality like `WithColumn()` but also marks the column as a key.
 
 Please note here that it is possible to mix `WithInferredColumns()` with `WithColumn()` and `WithKey()`, where columns created explicitly will take precedence over inferred ones (i.e. they will override them).
