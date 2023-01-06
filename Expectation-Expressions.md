@@ -82,7 +82,8 @@ Signature:
 Expectation<T> Equal<T>(T expected)
 ```
 
-Expects values to equal specified expected value, where `object.Equals(x, y)` is used to verify it.
+Expects values to equal specified expected value, where `object.Equals(x, y)` is used to verify it.  
+Since version 3.6.0 the expectation supports comparison between different types of numeric values, i.e. `sbyte, byte, ushort, short, int, uint, long, ulong, float, double, decimal` and returns `true` if both values are conversible to the same type without precision loss, nor overflow and both values are equal.
 
 Usages: 
 ```c#
@@ -503,6 +504,7 @@ Notes:
   IExpectation<object> baseExpectation = Expect.To.Not.BeNull();
   IExpectation<string> expectation = baseExpectation;
   ```
+* Since version 3.6.0 the expectation supports conversion between different types of numeric values, i.e. `sbyte, byte, ushort, short, int, uint, long, ulong, float, double, decimal` as long as conversion can be performed without precision loss, nor overflow.
 
 #### ToVerifiable
 
