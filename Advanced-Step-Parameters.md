@@ -11,6 +11,9 @@ Page version: **3.x** / [2.x](Advanced-Step-Parameters-(v2.x))
   * [Building tables](#building-tables)
     * [Inferring table columns](#inferring-table-columns)
     * [Customizing table columns](#customizing-table-columns)
+* [Tree-hierarchy parameters](#tree-hierarchy-parameters)
+  * [InputTree](#inputtree)
+  * [VerifiableTree](#verifiabletree)
 
 ## Inline Verifiable Parameters
 
@@ -638,12 +641,130 @@ SCENARIO: Retrieving user details
 
 If default column detection does not fulfill the needs, it is possible to customize them with using the creation methods accepting `Action<IInputTableBuilder<T>> definitionBuilder`, `Action<IVerifiableDataTableBuilder<TRow>> definitionBuilder` or `Action<ITableValidatorBuilder<TRow>> definitionBuilder` depending on the type of table is being built.
 
-The builders offers 3 kinds of methods to use:
+The builders offer 3 kinds of methods to use:
 * `WithInferredColumns()` (available in `InputTable<>` and `VerifiableDataTable<>`) that will try to infer the columns automatically (since version 3.6.0 it is possible to choose column sorting method to either follow declaration or name order),
 * `WithColumn()` (available in all builders) that will allow to name column, specify expression extracting its value (where purely calculated columns are also possible) and specify the expectation expression,
 * `WithKey()` (available only for `VerifiableDataTable<>`) that has the same functionality like `WithColumn()` but also marks the column as a key.
 
 Please note here that it is possible to mix `WithInferredColumns()` with `WithColumn()` and `WithKey()`, where columns created explicitly will take precedence over inferred ones (i.e. they will override them).
 
+## Tree-hierarchy parameters
+
+Since version 3.6.0, LightBDD offers the ability to provide detailed insights into the object structure and structural verification of actual versus expected object trees.
+
+### InputTree
+
+`InputTree<TData>` provides insights into the object structure upon progress and results rendering. The below code presents an example usage:
+
+```c#
+[Scenario]
+public void Persisting_address_book()
+{
+    Runner.RunScenario(
+        _ => Given_an_address_book_with_contacts(new[]
+        {
+            new ContactAddress("Joey",
+                new Contact("Joe Jonnes", "666777888", "joe67@email.com"),
+                new PostalAddress("UK", "London", "AB1 2CD", "47 Main Street")),
+            new ContactAddress("Janek",
+                new Contact("Jan Nowak", "123654789", "nowak33@email.com"),
+                new PostalAddress("Poland", "Kraków", "31-042", "Rynek Główny 1"))
+        }),
+        /* ... */);
+}
+/*...*/
+
+private void Given_an_address_book_with_contacts(InputTree<ContactAddress[]> contacts)
+{
+    var input = contacts.Input;
+    /* ... */
+}
+```
+which renders the following output:
+[[images/advanced-steps-parameters-inputtree.png]]
+
+```
+  STEP 1/4: GIVEN an address book with contacts "<tree>" (Passed after 2ms)
+    contacts:
+      $: <array:2>
+      $[0]: <object>
+      $[0].Address: <object>
+      $[0].Address.Address: 47 Main Street
+      $[0].Address.City: London
+      $[0].Address.Country: UK
+      $[0].Address.PostCode: AB1 2CD
+      $[0].Alias: Joey
+      $[0].Contact: <object>
+      $[0].Contact.Email: joe67@email.com
+      $[0].Contact.Name: Joe Jonnes
+      $[0].Contact.PhoneNumber: 666777888
+      $[1]: <object>
+      $[1].Address: <object>
+      $[1].Address.Address: Rynek Główny 1
+      $[1].Address.City: Kraków
+      $[1].Address.Country: Poland
+      $[1].Address.PostCode: 31-042
+      $[1].Alias: Janek
+      $[1].Contact: <object>
+      $[1].Contact.Email: nowak33@email.com
+      $[1].Contact.Name: Jan Nowak
+      $[1].Contact.PhoneNumber: 123654789
+```
+
+The `Given_an_address_book_with_contacts()` step method accepts `InputTree<ContactAddress[]> contacts` parameter, where the input data of this parameter is accessible via `Input` property.
+
+The scenario method can pass the input data to the step method in one of the following ways:
+* by using implicit conversion (presented in this example),
+* by calling `Tree.For(inputData)` method, i.e. `Tree.For(new []{ new ContactAddress(/*...*/), /*...*/})`, where the mapping and presenting the input tree can be further customized, for example by excluding `null` properties.
+
+The model itself is composed of the plain classes, presented below:
+```c#
+public class ContactAddress
+{
+    public string Alias { get; }
+    public Contact Contact { get; }
+    public PostalAddress Address { get; }
+
+    public ContactAddress(string alias, Contact contact, PostalAddress address)
+    {
+        Alias = alias;
+        Contact = contact;
+        Address = address;
+    }
+}
+public class Contact
+{
+    public string Name { get; }
+    public string PhoneNumber { get; }
+    public string Email { get; }
+
+    public Contact(string name, string phoneNumber, string email)
+    {
+        PhoneNumber = phoneNumber;
+        Email = email;
+        Name = name;
+    }
+}
+public class PostalAddress
+{
+    public string Address { get; }
+    public string City { get; }
+    public string PostCode { get; }
+    public string Country { get; }
+
+    public PostalAddress(string country, string city, string postCode, string address)
+    {
+        Address = address;
+        City = city;
+        PostCode = postCode;
+        Country = country;
+    }
+}
+```
+
+TBC
+
+### VerifiableTree
+TBC
 
 _Continue reading: [Expectation Expressions](Expectation-Expressions)_
