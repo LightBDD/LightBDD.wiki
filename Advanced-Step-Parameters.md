@@ -982,7 +982,7 @@ private void Then_address_book_should_match_persisted_json(VerifiableTree json)
 ```
 [[images/advanced-steps-parameters-verifiabletree_equivalent_json.png]]
 
-This mode allows also using [[Expectation Expressions]] on the expected model, which if specified, would be used to verify actual model values.
+This mode allows also using [[Expectation Expressions]] on the expected model, which if specified, would be used to verify actual model values:
 
 ```c#
 class DataRecord
@@ -1042,7 +1042,7 @@ private void Then_the_saved_records_should_match_expectation(VerifiableTree expe
 [[images/advanced-steps-parameters-verifiabletree_equivalent_expectations.png]]
 
 #### Tree.ExpectAtLeastContaining
-This mode allows verifying that the actual tree contains all nodes that the expected tree has and that all the node values match.
+This mode allows verifying that the actual tree contains all nodes specified on the expected tree and that all the node values match.
 Any additional nodes that are present on the actual tree will be present on the reports but not participate in the verification (their verification status will be `NotApplicable`):
 
 ```c#
@@ -1087,7 +1087,7 @@ private void Then_address_by_email_should_match(VerifiableTree match)
 _Note: Please note that all surplus nodes are represented with a different background color._
 
 #### Tree.ExpectContaining
-This mode allows verifying that the actual tree contains all nodes that the expected tree has and that all the node values match.
+This mode allows verifying that the actual tree contains all nodes specified on the expected tree and that all the node values match.
 Any additional nodes that are present on the actual tree will be excluded from verification and the report:
 
 ```c#
