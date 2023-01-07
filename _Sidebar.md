@@ -16,6 +16,7 @@
   * [[Formatting Parameterized Steps]]
   * [Inline Verifiable Parameters](Advanced-Step-Parameters#inline-verifiable-parameters)
   * [Tabular Parameters](Advanced-Step-Parameters#tabular-parameters)
+  * [Tree-hierarchy parameters](Advanced-Step-Parameters#tree-hierarchy-parameters)
   * [[Expectation Expressions]]
 * [[Test Progress Notification]]
 * [[Generating Reports]]
