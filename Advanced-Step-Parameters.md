@@ -1137,6 +1137,17 @@ public void Matching_addresses_by_email()
 [[images/advanced-steps-parameters-verifiabletree_containing.png]]
 
 ### Object Tree Mapping
-TBC
+
+The InputTree and VerifiableTree structure is created by analysis and mapping of provided expected and actual object instances. The mapping behavior can be configured during [LightBDD Configuration](LightBDD-Configuration):
+```c#
+protected override void OnConfigure(LightBddConfiguration configuration)
+{
+    configuration.ObjectTreeConfiguration().ConfigureBuilder(
+        ObjectTreeBuilderOptions.Default.AppendMapper(/*...*/));
+}
+```
+... where the [ObjectTreeBuilderOptions](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Framework/Parameters/ObjectTrees/ObjectTreeBuilderOptions.cs) class provides a set of methods to configure tree mapping.
+
+The formatting of node values is controlled by standard [Parameter Value Formatting](Formatting-Parameterized-Steps#formatting-parameter-values) rules.
 
 _Continue reading: [Expectation Expressions](Expectation-Expressions)_
