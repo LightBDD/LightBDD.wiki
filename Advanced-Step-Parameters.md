@@ -247,7 +247,7 @@ SCENARIO: Retrieving user details
 ```
 [[images/advanced-steps-parameters-inputtable.png]]
 
-Since version 3.6.0 the input table cells are rendered with background color to better expose test values and separate them from table schema or scenario text.
+Since version 3.6.0 the input table cells are rendered with background color to better expose test values and separate them from table schema or scenario text.  
 [[images/advanced-steps-parameters-inputtable_v360.png]]
 
 ### VerifiableDataTable
