@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.6.0](#lightbdd-360)
 * [LightBDD 3.5.0](#lightbdd-350)
 * [LightBDD 3.4.2](#lightbdd-342)
 * [LightBDD 3.4.1](#lightbdd-341)
@@ -68,6 +69,18 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.6.0
+
+Happy New Year 2023! With the new year, I am happy to announce LightBDD 3.6.0 which brings the ability to work with tree-hierarchy step parameters and a few smaller improvements:
+* With [#268](https://github.com/LightBDD/LightBDD/issues/268) it is possible to pass parameters as `InputTree` and `VerifiableTree` and not only provide better insights into the model structure but also verify models on the structural level. The `VerifiableTree` supports various comparison methods, including the ability to compare domain models, ExpandoObjects, anonymous types, JsonElements, and more. For more details please see [Tree-hierarchy Parameters](https://github.com/LightBDD/LightBDD/wiki/Advanced-Step-Parameters#tree-hierarchy-parameters) wiki page.<br/>A sneak peek of `VerifiableTree` in action: [[https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/advanced-steps-parameters-tree.png]]
+* As part of [#268](https://github.com/LightBDD/LightBDD/issues/268) work, the [Equal Expression](https://github.com/LightBDD/LightBDD/wiki/Expectation-Expressions#equal) and [CastFrom Expression](https://github.com/LightBDD/LightBDD/wiki/Expectation-Expressions#castfrom) has been updated to support numeric types conversion and/or comparison, as long as the conversion does not cause precision loss, overflow or underflow.
+* Finally, with [#268](https://github.com/LightBDD/LightBDD/issues/268) work, `InputTable` has been updated to render their value cells with background color consistent with non-verifiable parameter values (pink).
+* With [#241](https://github.com/LightBDD/LightBDD/issues/241) tabular parameters have now an option to infer columns and render them in the declaration order.
+* With [#264](https://github.com/LightBDD/LightBDD/issues/264) the Html Report has been corrected to expand the feature background with the content
+* With [#265](https://github.com/LightBDD/LightBDD/issues/265) the `InputTable` and `VerifiableTable` have been updated to include `Item` column if no other columns are present and fail if provided object count and instances do not match.
+* Also with [#265](https://github.com/LightBDD/LightBDD/issues/265), the `CollectionFormatter` and `DictionaryFormatter` have been updated format empty collections as `<empty>`
+* With [#273](https://github.com/LightBDD/LightBDD/issues/273) the LightBDD.XUnit2 integration has been updated to detect exceptions thrown in LightBDD `LightBddScopeAttribute.OnSetUp()` and fail scenarios instead of breaking the test pipeline
 
 ### LightBDD 3.5.0
 
