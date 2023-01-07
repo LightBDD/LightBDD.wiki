@@ -945,16 +945,185 @@ public class AddressBook
 }
 ```
 [[images/advanced-steps-parameters-verifiabletree_equivalent_anonymous.png]]
-The `VerifiableTree` is created with a model made of anonymous type. The step method accepts `VerifiableTree addresses`, where the `addresses.Expected` property is of `object` type. The actual model however is represented by `IEnumerable<PostalAddress>` with underlying type of Linq query product.
+The `VerifiableTree` is created with a model made of anonymous type. The step method accepts `VerifiableTree addresses`, where the `addresses.Expected` property is of `object` type. The actual model however is represented by `IEnumerable<PostalAddress>` with an underlying type of Linq query product.
 
+By default, LightBDD supports also a comparison of trees made from domain models, ExpandoObjects and System.Text.Json.JsonElements, which may become handy for testing API responses or persisted state.
+The following example presents verification of the domain model against JSON loaded with System.Text.Json and Newtonsoft:
 
-This mode allows using [[Expectation Expressions]] on the expected model, which if specified, would be used to verify actual model values
+```c#
+[Scenario]
+public void Persisting_address_book()
+{
+    Runner.RunScenario(
+        _ => Given_an_address_book_with_contacts(new[]
+        {
+            new ContactAddress("Joey",
+                new Contact("Joe Jonnes", "666777888", "joe67@email.com"),
+                new PostalAddress("UK", "London", "AB1 2CD", "47 Main Street")),
+            new ContactAddress("Janek",
+                new Contact("Jan Nowak", "123654789", "nowak33@email.com"),
+                new PostalAddress("Poland", "Kraków", "31-042", "Rynek Główny 1"))
+        }),
+        _ => When_I_persist_book_as_json(),
+        _ => Then_address_book_should_match_persisted_json(Tree.ExpectEquivalent(JsonDocument.Parse(_json, default).RootElement)),
+        _ => Then_address_book_should_match_persisted_json(Tree.ExpectEquivalent(JsonConvert.DeserializeObject<ExpandoObject>(_json))));
+}
+
+private void When_I_persist_book_as_json()
+{
+    _json = JsonSerializer.Serialize(_book);
+}
+
+private void Then_address_book_should_match_persisted_json(VerifiableTree json)
+{
+    StepExecution.Current.Comment($"Underlying type: {json.Expected?.GetType().Name}");
+    json.SetActual(_book);
+}
+```
+[[images/advanced-steps-parameters-verifiabletree_equivalent_json.png]]
+
+This mode allows also using [[Expectation Expressions]] on the expected model, which if specified, would be used to verify actual model values.
+
+```c#
+class DataRecord
+{
+    public Guid Id { get; set; }
+    public DateTimeOffset ModifiedDate { get; set; }
+    public string Name { get; set; }
+}
+
+[Scenario]
+public void Saving_data()
+{
+    var testRunDate = DateTimeOffset.UtcNow;
+
+    Runner.RunScenario(
+        _ => Given_no_saved_records(),
+        _ => When_I_save_records(new[] { "Record 1", "Record 2" }),
+        _ => Then_the_saved_records_should_match_expectation(Tree.ExpectEquivalent(new[]
+        {
+            new
+            {
+                Id = Expect.To.Not.Equal(Guid.Empty),
+                ModifiedDate = Expect.To.BeGreaterOrEqual(testRunDate),
+                Name = Expect.To.BeLike("Recr*")
+            },
+            new
+            {
+                Id = Expect.To.Equal(Guid.Empty),
+                ModifiedDate = Expect.To.BeLessThan(testRunDate),
+                Name = Expect.To.Equal("Record 2")
+            },
+        }))
+    );
+}
+
+private List<DataRecord> _records = new List<DataRecord>();
+
+private void Given_no_saved_records()
+{
+    _records.Clear();
+}
+
+private void When_I_save_records(InputTree<string[]> records)
+{
+    foreach (var name in records.Input)
+    {
+        _records.Add(new DataRecord { Id = Guid.NewGuid(), ModifiedDate = DateTimeOffset.UtcNow, Name = name });
+        Thread.Sleep(TimeSpan.FromSeconds(1));
+    }
+}
+
+private void Then_the_saved_records_should_match_expectation(VerifiableTree expectation)
+{
+    expectation.SetActual(_records);
+}
+```
+[[images/advanced-steps-parameters-verifiabletree_equivalent_expectations.png]]
 
 #### Tree.ExpectAtLeastContaining
-#### Tree.ExpectContaining
+This mode allows verifying that the actual tree contains all nodes that the expected tree has and that all the node values match.
+Any additional nodes that are present on the actual tree will be present on the reports but not participate in the verification (their verification status will be `NotApplicable`):
 
-For more details on how the input tree is rendered, please see [Tree Node Rendering](#tree-node-rendering) section.  
-To learn how different object types are mapped into an object tree, please see [Object Tree Mapping](#object-tree-mapping) section.
+```c#
+[Scenario]
+public void Matching_addresses_by_email()
+{
+    Runner.RunScenario(
+        _ => Given_an_empty_address_book(),
+        _ => When_I_associate_contact_with_address_as_alias(
+            new Contact("Joe Jonnes", "666777888", "joe67@email.com"),
+            new PostalAddress("UK", "London", "AB1 2CD", "47 Main Street"),
+            "Joey"),
+        _ => When_I_associate_contact_with_address_as_alias(
+            new Contact("Jan Nowak", "123654789", "nowak33@email.com"),
+            new PostalAddress("Poland", "Kraków", "31-042", "Rynek Główny 1"),
+            "Janek"),
+        _ => Then_address_by_email_should_match(Tree.ExpectAtLeastContaining(new Dictionary<string, object>
+        {
+            {
+                "nowak33@email.com",
+                new
+                {
+                    Address = new { City = "Kraków", PostCode = "31-042", Address = "Rynek Główny 1" }
+                }
+            },
+            {
+                "joe67@email.com",
+                new
+                {
+                    Address = new { City = "London", PostCode = "AB1 2CD", Address = "47 Main Street" }
+                }
+            }
+        })));
+}
+
+private void Then_address_by_email_should_match(VerifiableTree match)
+{
+    match.SetActual(_book.ContactsByEmail);
+}
+```
+[[images/advanced-steps-parameters-verifiabletree_atleastcontaining.png]]  
+_Note: Please note that all surplus nodes are represented with a different background color._
+
+#### Tree.ExpectContaining
+This mode allows verifying that the actual tree contains all nodes that the expected tree has and that all the node values match.
+Any additional nodes that are present on the actual tree will be excluded from verification and the report:
+
+```c#
+[Scenario]
+public void Matching_addresses_by_email()
+{
+    Runner.RunScenario(
+        _ => Given_an_empty_address_book(),
+        _ => When_I_associate_contact_with_address_as_alias(
+            new Contact("Joe Jonnes", "666777888", "joe67@email.com"),
+            new PostalAddress("UK", "London", "AB1 2CD", "47 Main Street"),
+            "Joey"),
+        _ => When_I_associate_contact_with_address_as_alias(
+            new Contact("Jan Nowak", "123654789", "nowak33@email.com"),
+            new PostalAddress("Poland", "Kraków", "31-042", "Rynek Główny 1"),
+            "Janek"),
+        _ => Then_address_by_email_should_match(Tree.ExpectContaining(new Dictionary<string, object>
+        {
+            {
+                "nowak33@email.com",
+                new
+                {
+                    Address = new { City = "Kraków", PostCode = "31-042", Address = "Rynek Główny 1" }
+                }
+            },
+            {
+                "joe67@email.com",
+                new
+                {
+                    Address = new { City = "London", PostCode = "AB1 2CD", Address = "47 Main Street" }
+                }
+            }
+        })));
+}
+```
+[[images/advanced-steps-parameters-verifiabletree_containing.png]]
 
 ### Tree Node Rendering
 TBC
