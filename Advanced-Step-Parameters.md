@@ -918,6 +918,38 @@ public class AddressBook
 ```
 
 #### Tree.ExpectEquivalent
+This mode expects both models to have the equivalent structure and equal values of corresponding properties or collection items as well as the same length of corresponding collections.
+
+Unlike `ExpectStrictMatch()`, both models and their members can be represented by different types, which enables comparison of different collection types or structurally equivalent types (domain models, ExpandoObjects, JsonElements, and anonymous types).
+
+The following example presents usage of anonymous types for expressing expectations:
+```c#
+_ => Then_address_book_should_contain_postal_addresses(Tree.ExpectEquivalent(new[]
+{
+    new { Country = "Poland", City = "Kraków", PostCode = "31-042", Address = "Rynek Główny 1" },
+    new { Country = "UK", City = "London", PostCode = "AB1 2CD", Address = "47 Main Street" }
+}))
+
+/*...*/
+private void Then_address_book_should_contain_postal_addresses(VerifiableTree addresses)
+{
+    addresses.SetActual(_book.GetAddresses());
+}
+/*...*/
+public class AddressBook
+{
+    private readonly Dictionary<string, ContactAddress> _contactsByEmail = new Dictionary<string, ContactAddress>();
+    /*...*/
+    public IEnumerable<PostalAddress> GetAddresses() => _contactsByEmail.Values.Select(x => x.Address)
+        .OrderBy(x => x.Country).ThenBy(x => x.PostCode);
+}
+```
+[[images/advanced-steps-parameters-verifiabletree_equivalent_anonymous.png]]
+The `VerifiableTree` is created with a model made of anonymous type. The step method accepts `VerifiableTree addresses`, where the `addresses.Expected` property is of `object` type. The actual model however is represented by `IEnumerable<PostalAddress>` with underlying type of Linq query product.
+
+
+This mode allows using [[Expectation Expressions]] on the expected model, which if specified, would be used to verify actual model values
+
 #### Tree.ExpectAtLeastContaining
 #### Tree.ExpectContaining
 
