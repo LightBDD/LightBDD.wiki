@@ -19,7 +19,6 @@ Page version: **3.x** / [2.x](Advanced-Step-Parameters-(v2.x))
     * [Tree.ExpectEquivalent](#treeexpectequivalent)
     * [Tree.ExpectAtLeastContaining](#treeexpectatleastcontaining)
     * [Tree.ExpectContaining](#treeexpectcontaining)
-  * [Tree Node Rendering](#tree-node-rendering)
   * [Object Tree Mapping](#object-tree-mapping)
 
 ## Inline Verifiable Parameters
@@ -659,6 +658,21 @@ Please note here that it is possible to mix `WithInferredColumns()` with `WithCo
 
 Since version 3.6.0, LightBDD offers the ability to provide detailed insights into the object structure and structural verification of actual versus expected object trees.
 
+Below, there is an example of a tree parameter:
+[[images/advanced-steps-parameters-tree.png]]
+
+Unlike tabular parameters, the tree parameter supports representing the multi-level tree structure of the object model, where each node is represented by the name-value pair, like: `Name: Joe Jonnes`
+
+The node background color represents if a node has been successfully verified (green), failed verification (red), or did not participate in the verification (pink).
+
+If the node represents an object or an array, all its child nodes that have singular value (i.e. value nodes) are placed horizontally, on the same level as the parent. `Email`, `Name`, and `PhoneNumber` are all value nodes and are placed in the same row as their parent `Contact`.
+
+All child nodes that themselves have sub-nodes are arranged vertically, under the parent node - i.e. both `Contact` and `Address` nodes are placed under their parent `[0]`.
+
+Nodes are arranged by their names or by array item index. Any unexpected or surplus nodes are placed behind or under the expected nodes - that is why an `$[0].Address` node is placed under `$[0].Contact`.
+
+Verifiable tree rows start with an indicator, highlighting if the given row has any failed nodes (`!`), successful nodes (`=`) or nodes with non-applicable status (` `).
+
 ### InputTree
 
 `InputTree<TData>` provides insights into the object structure upon progress and results rendering.
@@ -811,9 +825,6 @@ _Note: the model has been adjusted slightly to allow explicit property initializ
 [[images/advanced-steps-parameters-inputtree_options.png]]
 
 While both steps get the same input, the second step renders the tree without any `null` values, resulting in a more compact view that focuses more on provided data.
-
-For more details on how the input tree is rendered, please see [Tree Node Rendering](#tree-node-rendering) section.  
-To learn how different object types are mapped into an object tree, please see [Object Tree Mapping](#object-tree-mapping) section.
 
 ### VerifiableTree
 
@@ -1124,9 +1135,6 @@ public void Matching_addresses_by_email()
 }
 ```
 [[images/advanced-steps-parameters-verifiabletree_containing.png]]
-
-### Tree Node Rendering
-TBC
 
 ### Object Tree Mapping
 TBC
