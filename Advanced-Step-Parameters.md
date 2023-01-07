@@ -15,6 +15,10 @@ Page version: **3.x** / [2.x](Advanced-Step-Parameters-(v2.x))
   * [InputTree](#inputtree)
     * [Input Tree Options](#input-tree-options)
   * [VerifiableTree](#verifiabletree)
+    * [Tree.ExpectStrictMatch](#treeexpectstrictmatch)
+    * [Tree.ExpectEquivalent](#treeexpectequivalent)
+    * [Tree.ExpectAtLeastContaining](#treeexpectatleastcontaining)
+    * [Tree.ExpectContaining](#treeexpectcontaining)
   * [Tree Node Rendering](#tree-node-rendering)
   * [Object Tree Mapping](#object-tree-mapping)
 
@@ -767,7 +771,7 @@ The `Given_an_address_book_with_contacts()` step method accepts `InputTree<Conta
 
 The scenario method can pass the input data to the step method in one of the following ways:
 * by using implicit conversion (presented in this example),
-* by calling `Tree.For()` method, i.e. `Tree.For(new []{ new ContactAddress(/*...*/), /*...*/})`, where the mapping and presenting the input tree can be further customized, for example by excluding `null` properties.
+* by calling `Tree.For()` method, i.e. `Tree.For(new []{ new ContactAddress(/*...*/), /*...*/})`.
 
 
 #### Input Tree Options
@@ -809,12 +813,116 @@ _Note: the model has been adjusted slightly to allow explicit property initializ
 While both steps get the same input, the second step renders the tree without any `null` values, resulting in a more compact view that focuses more on provided data.
 
 For more details on how the input tree is rendered, please see [Tree Node Rendering](#tree-node-rendering) section.  
-To learn on how different object types are mapped into an object tree, please see [Object Tree Mapping](#object-tree-mapping) section.
+To learn how different object types are mapped into an object tree, please see [Object Tree Mapping](#object-tree-mapping) section.
 
 ### VerifiableTree
 
-`VerifiableTree` and `VerifiableTree<TData>` 
-TBC
+`VerifiableTree` and `VerifiableTree<TData>` types allow detailed structural verification of actual versus expected object trees.
+
+The following code presents an example usage:
+```c#
+[Scenario]
+public void Adding_contacts()
+{
+    Runner.RunScenario(
+        _ => Given_an_empty_address_book(),
+        _ => When_I_associate_contact_with_address_as_alias(
+            new Contact("Joe Jonnes", "666777888", "joe67@email.com"),
+            new PostalAddress("UK", "London", "AB1 2CD", "47 Main Street"),
+            "Joey"),
+        _ => When_I_associate_contact_with_address_as_alias(
+            new Contact("Jan Nowak", "123654789", "nowak33@email.com"),
+            new PostalAddress("Poland", "Kraków", "31-042", "Rynek Główny 1"),
+            "Janek"),
+        _ => Then_address_book_should_contain_contacts(Tree.ExpectEquivalent(new[]
+        {
+            new Contact("Jan Nowak", "123654789", "nowak33@email.com"),
+            new Contact("Joel Jonnes", "666777888", "joe67@email.com")
+        })));
+}
+/*...*/
+private void Then_address_book_should_contain_contacts(VerifiableTree<Contact[]> contacts)
+{
+    contacts.SetActual(_book.GetContacts());
+}
+```
+[[images/advanced-steps-parameters-verifiabletree_equivalent.png]]
+```
+  ...
+  STEP 4/4: THEN address book should contain contacts "<tree>" (Failed after 20ms)
+    contacts:
+    = $: <array:2>
+    = $[0]: <object>
+    = $[0].Email: nowak33@email.com
+    = $[0].Name: Jan Nowak
+    = $[0].PhoneNumber: 123654789
+    = $[1]: <object>
+    = $[1].Email: joe67@email.com
+    ! $[1].Name: Joel Jonnes/Joe Jonnes
+    = $[1].PhoneNumber: 666777888
+  SCENARIO RESULT: Failed after 61ms
+    Step 4: System.InvalidOperationException : Parameter 'contacts' verification failed: $[1].Name: expected: equals 'Joel Jonnes', but got: 'Joe Jonnes'
+```
+
+The `Then_address_book_should_contain_contacts()` step method accepts `VerifiableTree<Contact[]> contacts` parameter, where the provided expected data can be retrieved via `contacts.Expected` property, and the actual value is set via `contacts.SetActual()` method.  
+_Note: Similarly to other parameter types, providing an actual value that does not match the expectations will not cause the method to throw an exception immediately, but rather will be verified by LightBDD engine after the step method is finished. This allows to have multiple parameters and verifying them independently within single step method_.
+
+The scenario method can specify verifiable tree parameter by calling one of the available `Tree` methods:
+* `Tree.ExpectStrictMatch()` - expects both models and their member instances to be of the same type and equal values of corresponding properties or collection items as well as the same length of corresponding collections;
+* `Tree.ExpectEquivalent()` - expects both models to have the equivalent structure and equal values of corresponding properties or collection items as well as the same length of corresponding collections. Unlike `ExpectStrictMatch()`, both models and their members can be represented by different types, which enables comparison of different collection types or structurally equivalent types (domain models, ExpandoObjects, JsonElements, and anonymous types). This mode allows using [[Expectation Expressions]] on the expected model, which if specified, would be used to verify actual model values;
+* `Tree.ExpectAtLeastContaining()` - similar to `Tree.ExpectEquivalent()` but allows the actual model to have additional properties or collection items that will be present on the reports but not participate in the verification (their verification status will be `NotApplicable`);
+* `Tree.ExpectContaining()` - similar to `Tree.ExpectAtLeastContaining()` but any additional properties or collection items of the actual model will be excluded from the reports and verification;
+* `Tree.Expect()` - general method allowing to build `VerifiableTree<T>` and configure its behavior by providing `VerifiableTreeOptions` parameter.
+
+#### Tree.ExpectStrictMatch
+This is the most restrictive verification mode, where both object trees have to have exactly the same structure and their nodes have to have the same type and equal values.
+
+Assuming the following code:
+
+```c#
+/*...*/
+_ => Then_address_book_should_contain_contacts(Tree.ExpectStrictMatch(new[]
+{
+    new Contact("Jan Nowak", "123654789", "nowak33@email.com"),
+    new Contact("Joel Jonnes", "666777888", "joe67@email.com")
+}))
+/*...*/
+private void Then_address_book_should_contain_contacts(VerifiableTree<Contact[]> contacts)
+{
+    contacts.SetActual(_book.GetContacts());
+}
+/*...*/
+public class AddressBook
+{
+    private readonly Dictionary<string, ContactAddress> _contactsByEmail = new Dictionary<string, ContactAddress>();
+    /*...*/
+    public IEnumerable<Contact> GetContacts() => _contactsByEmail.Values.Select(x => x.Contact).OrderBy(x => x.Name);
+}
+```
+... the step will fail on both, collection types mismatch and not matching name:
+```
+  STEP 4/4: THEN address book should contain contacts "<tree>" (Failed after 20ms)
+    contacts:
+    ! $: <array:2>/<array:2>
+    = $[0]: <object>
+    = $[0].Email: nowak33@email.com
+    = $[0].Name: Jan Nowak
+    = $[0].PhoneNumber: 123654789
+    = $[1]: <object>
+    = $[1].Email: joe67@email.com
+    ! $[1].Name: Joel Jonnes/Joe Jonnes
+    = $[1].PhoneNumber: 666777888
+  SCENARIO RESULT: Failed after 59ms
+    Step 4: System.InvalidOperationException : Parameter 'contacts' verification failed: $: expected 'Example.Domain.Domain.Contact[]' type, but got 'System.Linq.OrderedEnumerable`2[Example.Domain.Domain.Contact,System.String]'
+    		$[1].Name: expected: equals 'Joel Jonnes', but got: 'Joe Jonnes'
+```
+
+#### Tree.ExpectEquivalent
+#### Tree.ExpectAtLeastContaining
+#### Tree.ExpectContaining
+
+For more details on how the input tree is rendered, please see [Tree Node Rendering](#tree-node-rendering) section.  
+To learn how different object types are mapped into an object tree, please see [Object Tree Mapping](#object-tree-mapping) section.
 
 ### Tree Node Rendering
 TBC
