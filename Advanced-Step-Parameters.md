@@ -13,7 +13,10 @@ Page version: **3.x** / [2.x](Advanced-Step-Parameters-(v2.x))
     * [Customizing table columns](#customizing-table-columns)
 * [Tree-hierarchy parameters](#tree-hierarchy-parameters)
   * [InputTree](#inputtree)
+    * [Input Tree Options](#input-tree-options)
   * [VerifiableTree](#verifiabletree)
+  * [Tree Node Rendering](#tree-node-rendering)
+  * [Object Tree Mapping](#object-tree-mapping)
 
 ## Inline Verifiable Parameters
 
@@ -654,7 +657,9 @@ Since version 3.6.0, LightBDD offers the ability to provide detailed insights in
 
 ### InputTree
 
-`InputTree<TData>` provides insights into the object structure upon progress and results rendering. The below code presents an example usage:
+`InputTree<TData>` provides insights into the object structure upon progress and results rendering.
+
+The following code presents an example usage:
 
 ```c#
 [Scenario]
@@ -710,14 +715,9 @@ which renders the following output:
       $[1].Contact.Name: Jan Nowak
       $[1].Contact.PhoneNumber: 123654789
 ```
+<details>
+<summary>The used model itself is composed of the plain classes - expand to see details</summary>
 
-The `Given_an_address_book_with_contacts()` step method accepts `InputTree<ContactAddress[]> contacts` parameter, where the input data of this parameter is accessible via `Input` property.
-
-The scenario method can pass the input data to the step method in one of the following ways:
-* by using implicit conversion (presented in this example),
-* by calling `Tree.For(inputData)` method, i.e. `Tree.For(new []{ new ContactAddress(/*...*/), /*...*/})`, where the mapping and presenting the input tree can be further customized, for example by excluding `null` properties.
-
-The model itself is composed of the plain classes, presented below:
 ```c#
 public class ContactAddress
 {
@@ -761,10 +761,65 @@ public class PostalAddress
     }
 }
 ```
+</details>
 
-TBC
+The `Given_an_address_book_with_contacts()` step method accepts `InputTree<ContactAddress[]> contacts` parameter, where the input data of this parameter is accessible via `Input` property.
+
+The scenario method can pass the input data to the step method in one of the following ways:
+* by using implicit conversion (presented in this example),
+* by calling `Tree.For()` method, i.e. `Tree.For(new []{ new ContactAddress(/*...*/), /*...*/})`, where the mapping and presenting the input tree can be further customized, for example by excluding `null` properties.
+
+
+#### Input Tree Options
+
+`Tree.For()` method allows providing an additional `InputTreeOptions` parameter, with the following options:
+* `ExcludeNullProperties` - Determines if properties of `null` values should be excluded or captured on the input tree. By default, it is set to `true`
+
+The following example presents the difference:
+```c#
+[Scenario]
+public void Managing_contacts()
+{
+    var contacts = new[]
+    {
+        new ContactAddress
+        {
+            Alias = "Joey",
+            Contact = new() { Name = "Joe Jonnes", Email = "joe67@email.com" },
+            Address = new() { City = "London", PostCode = "AB1 2CD", Address = "47 Main Street" }
+        },
+        new ContactAddress
+        {
+            Alias = "Janek",
+            Contact = new() { Name = "Jan Nowak", PhoneNumber = "123654789", Email = "nowak33@email.com" }
+        }
+    };
+
+    Runner.RunScenario(
+        _ => Given_contacts(Tree.For(contacts)),
+        _ => Given_contacts(Tree.For(contacts, InputTreeOptions.Default.WithExcludeNullProperties(true))),
+        /* ... */
+        );
+}
+```
+_Note: the model has been adjusted slightly to allow explicit property initialization_
+
+[[images/advanced-steps-parameters-inputtree_options.png]]
+
+While both steps get the same input, the second step renders the tree without any `null` values, resulting in a more compact view that focuses more on provided data.
+
+For more details on how the input tree is rendered, please see [Tree Node Rendering](#tree-node-rendering) section.  
+To learn on how different object types are mapped into an object tree, please see [Object Tree Mapping](#object-tree-mapping) section.
 
 ### VerifiableTree
+
+`VerifiableTree` and `VerifiableTree<TData>` 
+TBC
+
+### Tree Node Rendering
+TBC
+
+### Object Tree Mapping
 TBC
 
 _Continue reading: [Expectation Expressions](Expectation-Expressions)_
