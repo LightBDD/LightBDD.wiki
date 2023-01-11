@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.6.1](#lightbdd-361)
 * [LightBDD 3.6.0](#lightbdd-360)
 * [LightBDD 3.5.0](#lightbdd-350)
 * [LightBDD 3.4.2](#lightbdd-342)
@@ -69,6 +70,11 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.6.1
+
+This is a very small release containing one bug fix:
+* [#276](https://github.com/LightBDD/LightBDD/issues/276) (LightBDD.Framework)(Fix) Fixed casting null to Nullable for CastExpectation
 
 ### LightBDD 3.6.0
 
