@@ -28,8 +28,8 @@
 * [[Test Framework Integrations]]
   * [NUnit 3](Test-Framework-Integrations#lightbddnunit3)
   * [XUnit 2](Test-Framework-Integrations#lightbddxunit2)
-  * [MsTest 2](Test-Framework-Integrations#lightbddmstest2)
-  * [Fixie 2](Test-Framework-Integrations#lightbddfixie2)
+  * [MsTest 3](Test-Framework-Integrations#lightbddmstest3)
+  * [Fixie 3](Test-Framework-Integrations#lightbddfixie3)
 * [[LightBDD Configuration]]
 * [[Visual Studio Extensions]]
 * How to
