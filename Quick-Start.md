@@ -80,12 +80,12 @@ Please also note that **LightBDD** supports various step method signatures, whic
 In order to integrate with chosen test framework, one of the following nuget package has to be added to the test project:
 * LightBDD.NUnit3
 * LightBDD.XUnit2
-* LightBDD.MsTest2
-* LightBDD.Fixie2
+* LightBDD.MsTest3
+* LightBDD.Fixie3
 
 After chosen package is added, please add following code to the test assembly to enable the integration:
 * For **NUnit 3** or **xUnit 2** integration: `[assembly: LightBddScope]`
-* For **MsTest 2** integration:
+* For **MsTest 3** integration:
   ```c#
   [TestClass]
   public class LightBddIntegration
@@ -96,12 +96,8 @@ After chosen package is added, please add following code to the test assembly to
       public static void Cleanup() { LightBddScope.Cleanup(); }
   }
   ```
-* For **Fixie 2** integration:
+* For **Fixie 3** integration:
   ```c#
-  internal class WithLightBddConventions : LightBddDiscoveryConvention
-  {
-  }
-
   internal class ConfiguredLightBddScope : LightBddScope
   {
   }
