@@ -656,7 +656,7 @@ Please note here that it is possible to mix `WithInferredColumns()` with `WithCo
 Since version 3.6.0, LightBDD offers the ability to provide detailed insights into the object structure and structural verification of actual versus expected object trees.
 
 Below, there is an example of a tree parameter:
-[[images/advanced-steps-parameters-tree.png]]
+[[images/advanced-steps-parameters-tree_v370.png]]
 
 Unlike tabular parameters, the tree parameter supports representing the multi-level tree structure of the object model, where each node is represented by the name-value pair, like: `Name: Joe Jonnes`
 
