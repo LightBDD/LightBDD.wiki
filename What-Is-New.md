@@ -95,7 +95,7 @@ Starting with actual scenarios, the look has changed from:
 [[images/html-report-v361-scenario.png]]  
 to  
 [[images/html-report-v370-scenario.png]]  
-The scenario and step status are now represented by icons. The step parameters are now more visible by using background and rounded borders around parameter values. The color of non-verifiable input parameters has changed from magenta to cyan.  
+The scenario and step status are now represented by icons. The step parameters are now more visible by using distinct background color and rounded borders around parameter values. The color of non-verifiable input parameters has changed from magenta to cyan.  
 
 The report execution summary has been simplified to provide overall information on test execution, highlighting if the overall execution has succeeded or failed.  
 [[images/html-report-v370-execution-summary.png]]
