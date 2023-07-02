@@ -89,7 +89,7 @@ I am happy to announce LightBDD version 3.7.0:
 
 #### 1. Html Report refresh
 
-The Html Reporting capability present since the beginning of LightBDD, yet over these 10 years it did not have any significant refresh. With [#207](https://github.com/LightBDD/LightBDD/issues/207) it has finally changed! Below, I would like to mention a few differences.  
+The Html Reporting capability is present since the beginning of LightBDD, yet over these 10 years it did not have any significant refresh. With [#207](https://github.com/LightBDD/LightBDD/issues/207) it has finally changed! Below, I would like to mention a few differences.  
 
 Starting with actual scenarios, the look has changed from:  
 [[images/html-report-v361-scenario.png]]  
