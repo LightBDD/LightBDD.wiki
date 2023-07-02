@@ -228,7 +228,7 @@ public void Given_flag_is_in_state([FormatBoolean("on","off")bool state)
 {
 }
 ```
-It is also possible to make more complex scenario case source attributes by implementing own attributes with `IScenarioCaseSourceAttribute` interface (see [example implementation](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Fixie2/InlineCase.cs)).
+It is also possible to make more complex scenario case source attributes by implementing own attributes with `IScenarioCaseSourceAttribute` interface (see [example implementation](https://github.com/LightBDD/LightBDD/blob/master/src/LightBDD.Fixie3/InlineCase.cs)).
 
 
 The **ParallelProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
