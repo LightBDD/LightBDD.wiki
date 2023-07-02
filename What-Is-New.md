@@ -114,17 +114,18 @@ With [#288](https://github.com/LightBDD/LightBDD/issues/288), all non-inline ste
 
 Finally, the new HTML report can be customized during configuration with the following code:
 ```c#
-cfg.ReportWritersConfiguration().Clear().AddFileWriter<HtmlReportFormatter>("~\\Reports\\FeaturesReport.html", formatter
-  => formatter.WithCustomCss(/*...*/)
-     .WithCustomLogo(/*...*/)
-     .WithCustomFavicon(/*...*/));
+cfg.ReportWritersConfiguration().Clear()
+  .AddFileWriter<HtmlReportFormatter>("~\\Reports\\FeaturesReport.html", 
+     formatter => formatter.WithCustomCss(/*...*/)
+        .WithCustomLogo(/*...*/)
+        .WithCustomFavicon(/*...*/));
 ```
 
 #### 2. Improved global and scenario level set up and tear down
 
-With [#281](https://github.com/LightBDD/LightBDD/issues/281) it is possible now to configure global and scenario level set up and tear down actions.
+[#281](https://github.com/LightBDD/LightBDD/issues/281) simplifies the global and scenario-level configuration of set up and tear down actions.
 
-It is possible now to implement `IScenarioSetUp` and/or `IScenarioTearDown` interfaces on the feature fixture class to write an asynchronous code that will be executed before or after each scenario that is defined on the fixture class.
+It is possible now to implement `IScenarioSetUp` and/or `IScenarioTearDown` interfaces on the feature fixture class to write an asynchronous code that will be executed before or after the execution of each scenario that is defined on the fixture class.
 
 For global set up/tear down it was always possible to use the `OnSetUp()`/`OnTearDown()` of [LightBddScope](https://github.com/LightBDD/LightBDD/wiki/Test-Framework-Integrations). Such an approach had limitations though. These methods are not asynchronous thus async operations had to be written in a blocking manner. Also, in case multiple resources had to be created/destroyed upon global set up, the clean up logic had to ensure that all the resources are correctly torn down, even if some of them threw exceptions during that operation.
 
