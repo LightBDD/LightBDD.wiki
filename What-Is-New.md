@@ -1,4 +1,10 @@
 ### Releases
+* [LightBDD 3.7.0](#lightbdd-370)
+  * [1. Html Report refresh](#1-html-report-refresh)
+  * [2. Improved global and scenario level set up and tear down](#2-improved-global-and-scenario-level-set-up-and-tear-down)
+  * [3. LightBDD.Fixie3](#3-lightbddfixie3)
+  * [4. LightBDD.MsTest3](#4-lightbddmstest3)
+  * [5. Dependency version update](#5-dependency-version-update)
 * [LightBDD 3.6.1](#lightbdd-361)
 * [LightBDD 3.6.0](#lightbdd-360)
 * [LightBDD 3.5.0](#lightbdd-350)
@@ -71,6 +77,120 @@
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
 
+### LightBDD 3.7.0
+
+I am happy to announce LightBDD version 3.7.0:
+* [#207](https://github.com/LightBDD/LightBDD/issues/207) brings refreshed Html Reports with updated look&feel and possibility to customize CSS and logos (more below).
+* [#281](https://github.com/LightBDD/LightBDD/issues/281) brings quality of life improvements related to set up and tear down on global and scenario levels.
+* With [#292](https://github.com/LightBDD/LightBDD/issues/292) `LightBDD.Fixie2` package is now deprecated in favor of `LightBDD.Fixie3` that uses now `fixie` version `3.x`
+* With [#293](https://github.com/LightBDD/LightBDD/issues/293) `LightBDD.MsTest2` package is now deprecated in favor of `LightBDD.MsTest3` that uses now `MSTest.Framework` version `3.x`
+* With [#294](https://github.com/LightBDD/LightBDD/issues/294) all LightBDD packages targetting no longer supported `net461` have been updated to target `net462`. `LightBDD.Framework` system package dependencies have been increased to version `6.x`
+* With [#296](https://github.com/LightBDD/LightBDD/issues/296) all LightBDD packages got an additional target of `net6`
+
+#### 1. Html Report refresh
+
+The Html Reporting capability present since the beginning of LightBDD, yet over these 10 years it did not have any significant refresh. With [#207](https://github.com/LightBDD/LightBDD/issues/207) it has finally changed! Below, I would like to mention a few differences.  
+
+Starting with actual scenarios, the look has changed from:  
+[[images/html-report-v361-scenario.png]]  
+to  
+[[images/html-report-v370-scenario.png]]  
+The scenario and step status are now represented by icons. The step parameters are now more visible by using background and rounded borders around parameter values. The color of non-verifiable input parameters has changed from magenta to cyan.  
+
+The report execution summary has been simplified to provide overall information on test execution, highlighting if the overall execution has succeeded or failed.  
+[[images/html-report-v370-execution-summary.png]]
+
+The feature summary table has been re-styled with the visual grouping of scenario, step, and duration details and explicitly shows sortable columns.  
+[[images/html-report-v370-feature-summary.png]]
+
+If the scenario contains ([composite steps](https://github.com/LightBDD/LightBDD/wiki/Composite-Steps-Definition)), it is possible now to expand/collapse them in the report, where by default they are collapsed. This change has been implemented as part of [#282](https://github.com/LightBDD/LightBDD/issues/282).  
+[[images/html-report-v370-collapsible-composite-steps.png]]
+
+The representation of [tree-hierarchy parameters](https://github.com/LightBDD/LightBDD/wiki/Advanced-Step-Parameters#tree-hierarchy-parameters) has been re-done from scratch. The parameter structure is no longer displayed in a tabular form but uses a more flexible flow display, that adjusts with screen size. The branch nodes are displayed with rectangular shapes, where leaf nodes are rounded on the right side. The branch is rendered in a way that first all its leaves are rendered next to each other, followed by all remaining sub-branches, where each sub-branch is rendered in a new line. Nodes can be hovered, in which case the node itself and all its descendant nodes are highlighted to better visualize the hierarchy.  
+
+[[images/html-report-v370-tree-parameters.png]]
+
+With [#288](https://github.com/LightBDD/LightBDD/issues/288), all non-inline step parameters are formatted with <$name> parameter reference in the step name, which is presented in the above screenshot.
+
+Finally, the new HTML report can be customized during configuration with following code:
+```c#
+cfg.ReportWritersConfiguration().Clear().AddFileWriter<HtmlReportFormatter>("~\\Reports\\FeaturesReport.html", formatter
+  => formatter.WithCustomCss(/*...*/)
+     .WithCustomLogo(/*...*/)
+     .WithCustomFavicon(/*...*/));
+```
+
+#### 2. Improved global and scenario level set up and tear down
+
+With [#281](https://github.com/LightBDD/LightBDD/issues/281) it is possible now to configure global and scenario level set up and tear down actions.
+
+It is possible now to implement `IScenarioSetUp` and/or `IScenarioTearDown` interfaces on the feature fixture class to write an asynchronous code that will be executed before or after each scenario that is defined on the fixture class.
+
+For global set up/tear down it was always possible to use the `OnSetUp()`/`OnTearDown()` of [LightBddScope](https://github.com/LightBDD/LightBDD/wiki/Test-Framework-Integrations). Such an approach had limitations though. These methods are not asynchronous thus async operations had to be written in a blocking manner. Also, in case multiple resources had to be created/destroyed upon global set up, the clean up logic had to ensure that all the resources are correctly torn down, even if some of them threw exceptions during that operation.
+
+As of version 3.7.0, all these problems can be mitigated by using `RegisterGlobalSetUp()`/`RegisterGlobalTearDown()` methods:
+
+```c#
+class MyGlobalDependency: IGlobalResourceSetUp
+{
+    public async Task SetUpAsync() { /* ... */}
+    public async Task TearDownAsync() { /* ... */}
+}
+
+class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration.ExecutionExtensionsConfiguration()
+            .RegisterGlobalSetUp<MyGlobalDependency>()
+            .RegisterGlobalSetUp("database", SetUpDatabase, TearDownDatabase)
+            .RegisterGlobalTearDown("cleanup", RunCleanup);
+
+        configuration.DependencyContainerConfiguration()
+          .UseDefault(c =>
+          {
+              c.RegisterType<MyGlobalDependency>(InstanceScope.Single);
+              /*...*/
+          });
+    }
+
+    private async Task SetUpDatabase() { /* ... */ }
+    private async Task TearDownDatabase() { /* ... */ }
+    private async Task RunCleanup() { /* ... */ }
+}
+```
+
+In the example above, `MyGlobalDependency` (registered as singleton in DI) will be used as the first to run the global set up. It will be followed then by `SetUpDatabase()` method.
+
+During tear down, operations will be called in the reverse registration order, starting with `RunCleanup()`, followed by `TearDownDatabase()` (but only if `SetUpDatabase()` was run), and then followed by `MyGlobalDependency.TearDownAsync()` (if corresponding `SetUpAsync()` was called).
+
+As a final note, it is possible now to access the fixture class instance from `IScenarioDecorator` implementations via `IScenario.Fixture` property.
+
+#### 3. LightBDD.Fixie3
+
+With this release, the `LightBDD.Fixie2` package has been deprecated and replaced by `LightBDD.Fixie3` which uses now `fixie` version 3.x. In order to upgrade the test projects, it is necessary to:
+* uninstall `LightBDD.Fixie2` package,
+* install `LightBDD.Fixie3` package,
+* update all usings to refer to `LightBDD.Fixie3`,
+* remove `class WithLightBddDiscovery: LightBddDiscoveryConvention { /*...*/ }` as it is no longer needed.
+
+With `LightBDD.Fixie3` it is possible now to run tests from Test Explorer and Resharper. For details, see: https://github.com/fixie/fixie/wiki/Test-Runner-Integrations
+
+#### 4. LightBDD.MsTest3
+
+With this release, the `LightBDD.MsTest2` package has been deprecated and replaced by `LightBDD.MsTest3` which uses now `MSTest.Framework` version 3.x. In order to upgrade the test projects, it is necessary to:
+* uninstall `LightBDD.MsTest2` package,
+* install `LightBDD.MsTest3` package,
+* update all usings to refer to `LightBDD.MsTest3`.
+
+#### 5. Dependency version update
+
+As part of this release, all LightBDD projects have been updated to additionally target `net6`.  
+
+Projects that have been targetting `net461` have been updated to target `net462`. The change has been made as `net461` is no longer officially supported. Having said that, as these packages targets also `netstandard 2.0`, it is still possible to use them on `net461` via that TFM.
+
+LightBDD.Framework dependencies on System.Text.Json and System.Collections.Immutable has been upgraded to series 6.x (only for target framework != `net6`).
+
 ### LightBDD 3.6.1
 
 This is a very small release containing one bug fix:
@@ -79,7 +199,7 @@ This is a very small release containing one bug fix:
 ### LightBDD 3.6.0
 
 Happy New Year 2023! With the new year, I am happy to announce LightBDD 3.6.0 which brings the ability to work with tree-hierarchy step parameters and a few smaller improvements:
-* With [#268](https://github.com/LightBDD/LightBDD/issues/268) it is possible to pass parameters as `InputTree` and `VerifiableTree` and not only provide better insights into the model structure but also verify models on the structural level. The `VerifiableTree` supports various comparison methods, including the ability to compare domain models, ExpandoObjects, anonymous types, JsonElements, and more. For more details please see [Tree-hierarchy Parameters](https://github.com/LightBDD/LightBDD/wiki/Advanced-Step-Parameters#tree-hierarchy-parameters) wiki page.<br/>A sneak peek of `VerifiableTree` in action: [[https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/advanced-steps-parameters-tree.png]]
+* With [#268](https://github.com/LightBDD/LightBDD/issues/268) it is possible to pass parameters as `InputTree` and `VerifiableTree` and not only provide better insights into the model structure but also verify models on the structural level. The `VerifiableTree` supports various comparison methods, including the ability to compare domain models, ExpandoObjects, anonymous types, JsonElements, and more. For more details please see [Tree-hierarchy Parameters](https://github.com/LightBDD/LightBDD/wiki/Advanced-Step-Parameters#tree-hierarchy-parameters) wiki page.<br/>A sneak peek of `VerifiableTree` in action: [[images/advanced-steps-parameters-tree_v360.png]]
 * As part of [#268](https://github.com/LightBDD/LightBDD/issues/268) work, the [Equal Expression](https://github.com/LightBDD/LightBDD/wiki/Expectation-Expressions#equal) and [CastFrom Expression](https://github.com/LightBDD/LightBDD/wiki/Expectation-Expressions#castfrom) has been updated to support numeric types conversion and/or comparison, as long as the conversion does not cause precision loss, overflow or underflow.
 * Finally, with [#268](https://github.com/LightBDD/LightBDD/issues/268) work, `InputTable` has been updated to render their value cells with background color consistent with non-verifiable parameter values (pink).
 * With [#241](https://github.com/LightBDD/LightBDD/issues/241) tabular parameters have now an option to infer columns and render them in the declaration order.
