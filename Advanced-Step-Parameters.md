@@ -123,18 +123,18 @@ Below, there are sample progress messages and report:
 ```
 SCENARIO: Retrieving user details
   STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com"...
-  STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com" (Passed after 12ms)
+  STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com" (Passed after 4ms)
   STEP 2/3: WHEN I request user details for id "124"...
   STEP 2/3: WHEN I request user details for id "124" (Passed after <1ms)
   STEP 3/3: THEN I should receive user with id "expected: equals '124'" name "expected: equals 'Joe'" surname "expected: equals 'Johnson'" and email "expected: equals 'jj@gmail.com'"...
-  STEP 3/3: THEN I should receive user with id "124" name "expected: equals 'Joe', but got: 'JOE'" surname "expected: equals 'Johnson', but got: 'JOHNSON'" and email "jj@gmail.com" (Failed after 8ms)
-  SCENARIO RESULT: Failed after 142ms
+  STEP 3/3: THEN I should receive user with id "124" name "expected: equals 'Joe', but got: 'JOE'" surname "expected: equals 'Johnson', but got: 'JOHNSON'" and email "jj@gmail.com" (Failed after 30ms)
+  SCENARIO RESULT: Failed after 60ms
     Step 3: System.InvalidOperationException : Parameter 'name' verification failed: expected: equals 'Joe', but got: 'JOE'
     	Parameter 'surname' verification failed: expected: equals 'Johnson', but got: 'JOHNSON'
-    	at LightBDD.Core.Execution.Implementation.RunnableStep.VerifyParameters()
-    	at LightBDD.Core.Execution.Implementation.RunnableStep.<InvokeStepMethodAsync>d__29.MoveNext()
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.VerifyParameterResults() in D:\dev\LightBDD\src\LightBDD.Core\Execution\Implementation\RunnableStep.cs:line 174
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.RunStepAsync() in D:\dev\LightBDD\src\LightBDD.Core\Execution\Implementation\RunnableStep.cs:line 146
 ```
-[[images/advanced-steps-parameters-verifiable1.png]]
+[[images/advanced-steps-parameters-verifiable1_v370.png]]
 _Please note here that even though the name and surname verification failed, the email has been successfully verified and this fact was reported._
 
 ### Verifiable class and Expect.To expressions
@@ -158,14 +158,14 @@ Runner.RunScenario(
 ```
 and the outcome:
 ```
-SCENARIO: Retrieving user details
+SCENARIO: Validating user details
   STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com"...
-  STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com" (Passed after 15ms)
+  STEP 1/3: GIVEN a user with id "124" name "Joe" surname "Johnson" and email "jj@gmail.com" (Passed after <1ms)
   STEP 2/3: WHEN I request user details for id "124"...
   STEP 2/3: WHEN I request user details for id "124" (Passed after <1ms)
   STEP 3/3: THEN I should receive user with id "expected: equals '124'" name "expected: like 'Joe' ignore case" surname "expected: not empty" and email "expected: matches '[a-z]+@([a-z]+)(\.[a-z]+)+' ignore case"...
-  STEP 3/3: THEN I should receive user with id "124" name "JOE" surname "JOHNSON" and email "jj@gmail.com" (Passed after 39ms)
-  SCENARIO RESULT: Passed after 151ms
+  STEP 3/3: THEN I should receive user with id "124" name "JOE" surname "JOHNSON" and email "jj@gmail.com" (Passed after <1ms)
+  SCENARIO RESULT: Passed after 5ms
 ```
 
 ## Tabular parameters
@@ -231,7 +231,7 @@ private void Given_users(InputTable<User> users)
 ```
 
 ```
-SCENARIO: Retrieving user details
+SCENARIO: User search
   STEP 1/3: GIVEN users "<table>"...
   STEP 1/3: GIVEN users "<table>" (Passed after 14ms)
     users:
@@ -245,10 +245,7 @@ SCENARIO: Retrieving user details
     +----------------+--+------+--------+
   STEP 2/3: WHEN ...
 ```
-[[images/advanced-steps-parameters-inputtable.png]]
-
-Since version 3.6.0 the input table cells are rendered with background color to better expose test values and separate them from table schema or scenario text.  
-[[images/advanced-steps-parameters-inputtable_v360.png]]
+[[images/advanced-steps-parameters-inputtable_v370.png]]
 
 ### VerifiableDataTable
 
@@ -325,7 +322,7 @@ Table.ExpectData(
 public class User_management : FeatureFixture
 {
     [Scenario]
-    public void Retrieving_user_details()
+    public void User_search()
     {
         Runner.RunScenario(
 
@@ -363,9 +360,9 @@ public class User_management : FeatureFixture
 }
 ```
 ```
-SCENARIO: Retrieving user details
-  STEP 1/3: GIVEN users "<table>"...
-  STEP 1/3: GIVEN users "<table>" (Passed after 12ms)
+SCENARIO: User search
+  STEP 1/3: GIVEN users "<$users>"...
+  STEP 1/3: GIVEN users "<$users>" (Passed after <1ms)
     users:
     +----------------+--+------+--------+
     |Email           |Id|Name  |Surname |
@@ -376,9 +373,9 @@ SCENARIO: Retrieving user details
     |monsmi22@bar.com|4 |Monica|Larsen  |
     +----------------+--+------+--------+
   STEP 2/3: WHEN I search for users by surname pattern ".*sen"...
-  STEP 2/3: WHEN I search for users by surname pattern ".*sen" (Passed after 51ms)
-  STEP 3/3: THEN I should receive users "<table>"...
-  STEP 3/3: THEN I should receive users "<table>" (Failed after 27ms)
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen" (Passed after 5ms)
+  STEP 3/3: THEN I should receive users "<$users>"...
+  STEP 3/3: THEN I should receive users "<$users>" (Failed after 7ms)
     users:
     +-+-----------------------+--------+-------------+-------------+
     |#|Email                  |Id      |Name         |Surname      |
@@ -387,16 +384,16 @@ SCENARIO: Retrieving user details
     |=|henry123@foo.com       |2       |Henry        |Hansen       |
     |+|monsmi22@bar.com/<none>|4/<none>|Monica/<none>|Larsen/<none>|
     +-+-----------------------+--------+-------------+-------------+
-  SCENARIO RESULT: Failed after 237ms
+  SCENARIO RESULT: Failed after 15ms
     Step 3: System.InvalidOperationException : Parameter 'users' verification failed: [0].Name: expected: equals 'Josh', but got: 'Joe'
     		[2].Email: unexpected value
     		[2].Id: unexpected value
     		[2].Name: unexpected value
     		[2].Surname: unexpected value
-    	at LightBDD.Core.Execution.Implementation.RunnableStep.VerifyParameters()
-    	at LightBDD.Core.Execution.Implementation.RunnableStep.<InvokeStepMethodAsync>d__29.MoveNext()
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.VerifyParameterResults() in D:\dev\LightBDD\src\LightBDD.Core\Execution\Implementation\RunnableStep.cs:line 174
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.RunStepAsync() in D:\dev\LightBDD\src\LightBDD.Core\Execution\Implementation\RunnableStep.cs:line 146
 ```
-[[images/advanced-steps-parameters-verifiabledatatable.png]]
+[[images/advanced-steps-parameters-verifiabledatatable_v370.png]]
 
 ### TableValidator
 
@@ -425,7 +422,7 @@ The `TableValidator<TRow>` offers a set of `SetActual()` methods to specify actu
 public class User_management : FeatureFixture
 {
     [Scenario]
-    public void Retrieving_user_details()
+    public void Validating_found_users()
     {
         Runner.RunScenario(
 
@@ -465,9 +462,9 @@ public class User_management : FeatureFixture
 }
 ```
 ```
-SCENARIO: Retrieving user details
-  STEP 1/3: GIVEN users "<table>"...
-  STEP 1/3: GIVEN users "<table>" (Passed after 15ms)
+SCENARIO: Validating found users
+  STEP 1/3: GIVEN users "<$users>"...
+  STEP 1/3: GIVEN users "<$users>" (Passed after <1ms)
     users:
     +-----------------+--+------+--------+
     |Email            |Id|Name  |Surname |
@@ -478,9 +475,9 @@ SCENARIO: Retrieving user details
     |monsmi22@bar.com |4 |Monica|Larsen  |
     +-----------------+--+------+--------+
   STEP 2/3: WHEN I search for users by surname pattern ".*sen"...
-  STEP 2/3: WHEN I search for users by surname pattern ".*sen" (Passed after 41ms)
-  STEP 3/3: THEN I should receive users "<table>"...
-  STEP 3/3: THEN I should receive users "<table>" (Failed after 14ms)
+  STEP 2/3: WHEN I search for users by surname pattern ".*sen" (Passed after <1ms)
+  STEP 3/3: THEN I should receive users "<$users>"...
+  STEP 3/3: THEN I should receive users "<$users>" (Failed after 4ms)
     users:
     +-+------------------+------+--------+-----------------------------------------------------------------+
     |#|Id                |Name  |Surname |Email                                                            |
@@ -489,13 +486,13 @@ SCENARIO: Retrieving user details
     |!|2                 |Henry |Hansen  |henry123@foo2.com/matches '[\w]+@([a-z]+)(\.[a-z]+)+' ignore case|
     |=|4                 |Monica|Larsen  |monsmi22@bar.com                                                 |
     +-+------------------+------+--------+-----------------------------------------------------------------+
-  SCENARIO RESULT: Failed after 254ms
+  SCENARIO RESULT: Failed after 8ms
     Step 3: System.InvalidOperationException : Parameter 'users' verification failed: [0].Id: expected: greater than '0', but got: '0'
     		[1].Email: expected: matches '[\w]+@([a-z]+)(\.[a-z]+)+' ignore case, but got: 'henry123@foo2.com'
-    	at LightBDD.Core.Execution.Implementation.RunnableStep.VerifyParameters()
-    	at LightBDD.Core.Execution.Implementation.RunnableStep.<InvokeStepMethodAsync>d__29.MoveNext()
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.VerifyParameterResults() in D:\dev\LightBDD\src\LightBDD.Core\Execution\Implementation\RunnableStep.cs:line 174
+    	at LightBDD.Core.Execution.Implementation.RunnableStep.RunStepAsync() in D:\dev\LightBDD\src\LightBDD.Core\Execution\Implementation\RunnableStep.cs:line 146
 ```
-[[images/advanced-steps-parameters-tablevalidator.png]]
+[[images/advanced-steps-parameters-tablevalidator_v370.png]]
 
 ### Building tables
 #### Inferring table columns

@@ -14,7 +14,7 @@ By default, "Reports\FeaturesReport.html" file will be created (or "Reports/Feat
 
 The HTML report is designed for readability and can be used to present the test outcome to the business.
 
-![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report.png)
+![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report_v370.png)
 
 ## Report generation configuration
 

@@ -404,7 +404,7 @@ Below, there are a few examples of parameterized scenarios:
           );
   }
   ```
-* LightBDD.MsTest2
+* LightBDD.MsTest3
   ```c#
   [Scenario]
   [DataRow("EN")]
@@ -421,6 +421,25 @@ Below, there are a few examples of parameterized scenarios:
           );
   }
   ```
+* LightBDD.Fixie3
+  ```c#
+  [Scenario]
+  [InlineCase("EN")]
+  [InlineCase("PL")]
+  [InlineCase("DE")]
+  public void Displaying_home_page_in_LANG(string lang)
+  {
+      Runner.RunScenario(
+          _ => Given_a_customer_with_LANG_language_selected(lang),
+          _ => When_the_customer_opens_the_home_page(),
+          _ => Then_header_should_display_LANG_language(lang),
+          _ => Then_page_title_should_be_translated(),
+          _ => Then_all_menu_items_should_be_translated()
+          );
+  }
+  ```
+
+[[images/parameterized_scenarios.png]]
 
 To learn how to parameterized scenarios are rendered, please read [Formatting Parameterized Steps > Formatting Parameterized Scenarios](Formatting-Parameterized-Steps#formatting-parameterized-scenarios).
 

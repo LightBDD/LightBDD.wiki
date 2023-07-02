@@ -134,7 +134,7 @@ SCENARIO: [Ticket-1] Successful login
 
 After all the tests are finished, *Reports\FeaturesReport.html* will be created in the project output folder with scenario execution details.
 
-![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report.png)
+![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report_v370.png)
 
 To see the full HTML report, please take a look ([here](http://htmlpreview.github.io/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
 
