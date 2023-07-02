@@ -136,7 +136,7 @@ After all the tests are finished, *Reports\FeaturesReport.html* will be created 
 
 ![](https://raw.githubusercontent.com/wiki/LightBDD/LightBDD/images/scenario_report.png)
 
-To see the full HTML report, please take a look ([here](http://htmlpreview.github.com/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
+To see the full HTML report, please take a look ([here](http://htmlpreview.github.io/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
 
 Please note that while creating *FeaturesReport.html* is the default behavior, more report types are supported and they can be customized in LightBDDScope setup - please see [Generating Reports](Generating-Reports) section for details.
 
