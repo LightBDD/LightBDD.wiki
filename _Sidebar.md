@@ -8,6 +8,9 @@
     * [Compact Scenarios](Scenario-Steps-Definition#compact-scenarios)
     * [Contextual Scenarios](Scenario-Steps-Definition#contextual-scenarios)
 * [[Composite Steps Definition]]
+* [[SetUp and TearDown]]
+    * [Global](SetUp-and-TearDown#global-setup-and-teardown)
+    * [Scenario](SetUp-and-TearDown#scenario-setup-and-teardown)
 * [[DI Containers]]
     * [Default DI container](DI-Containers#default-di-container)
     * [LightBDD.Autofac](DI-Containers#lightbddautofac)
