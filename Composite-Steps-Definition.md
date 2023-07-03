@@ -95,4 +95,4 @@ The example above shows various ways of defining composite (basic, extended, con
 
 Finally, to learn how to pass the state between the scenarios and composite steps, please read [Scenario State Management | Sharing state with composite steps](Scenario-State-Management#sharing-state-with-composite-steps) how-to page.
 
-_Continue reading: [DI Containers](DI-Containers)_
+_Continue reading: [SetUp and TearDown](SetUp-and-TearDown)_
