@@ -3,8 +3,8 @@ Page version: **3.x** / [2.x](LightBDD-Configuration-(v2.x))
 * [LightBDD Configuration](#lightbdd-configuration)
   * [LightBDD.NUnit3 configuration](#lightbddnunit3-configuration)
   * [LightBDD.XUnit2 configuration](#lightbddxunit2-configuration)
-  * [LightBDD.MsTest2 configuration](#lightbddmstest2-configuration)
-  * [LightBDD.Fixie2 configuration](#lightbddfixie2-configuration)
+  * [LightBDD.MsTest3 configuration](#lightbddmstest3-configuration)
+  * [LightBDD.Fixie3 configuration](#lightbddfixie3-configuration)
 * [Configurable LightBDD features](#configurable-lightbdd-features)
 
 ## LightBDD Configuration
@@ -96,16 +96,16 @@ namespace Example.LightBDD.XUnit2
 
 Note: Please note that `OnSetUp()` / `OnTearDown()` methods can be overridden to run additional code before any tests or after all tests are executed. It is worth to note that `OnTearDown()` method is executed *before* any reports are generated.
 
-### LightBDD.MsTest2 configuration
+### LightBDD.MsTest3 configuration
 
 ```c#
 using LightBDD.Core.Configuration;
 using LightBDD.Framework.Configuration;
 using LightBDD.Framework.Reporting.Formatters;
-using LightBDD.MsTest2;
+using LightBDD.MsTest3;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Example.LightBDD.MsTest2
+namespace Example.LightBDD.MsTest3
 {
     [TestClass] // please note that [TestClass] attribute is required here
     public class LightBddIntegration
@@ -129,15 +129,15 @@ namespace Example.LightBDD.MsTest2
 }
 ```
 
-### LightBDD.Fixie2 configuration
+### LightBDD.Fixie3 configuration
 
 ```c#
 using LightBDD.Core.Configuration;
-using LightBDD.Fixie2;
+using LightBDD.Fixie3;
 using LightBDD.Framework.Configuration;
 using LightBDD.Framework.Reporting.Formatters;
 
-namespace Example.LightBDD.Fixie2
+namespace Example.LightBDD.Fixie3
 {
     internal class ConfiguredLightBddScope : LightBddScope
     {
