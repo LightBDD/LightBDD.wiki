@@ -167,6 +167,8 @@ During tear down, operations will be called in the reverse registration order, s
 
 As a final note, it is possible now to access the fixture class instance from `IScenarioDecorator` implementations via `IScenario.Fixture` property.
 
+Documentation link: [SetUp and TearDown](https://github.com/LightBDD/LightBDD/wiki/SetUp-and-TearDown)
+
 #### 3. LightBDD.Fixie3
 
 With this release, the `LightBDD.Fixie2` package has been deprecated and replaced by `LightBDD.Fixie3` which uses now `fixie` version 3.x. In order to upgrade the test projects, it is necessary to:
