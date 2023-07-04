@@ -28,6 +28,9 @@
 * [[Step Comments]]
 * [[Step Attachments]]
 * [[Extending Test Behavior]]
+* [[Test Utilities]]
+  * [State&lt;T>](Test-Utilities#statet)
+  * [MessageListener](Test-Utilities#messagelistener)
 * [[Test Framework Integrations]]
   * [NUnit 3](Test-Framework-Integrations#lightbddnunit3)
   * [XUnit 2](Test-Framework-Integrations#lightbddxunit2)
