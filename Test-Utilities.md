@@ -78,4 +78,6 @@ public interface IMessageSource
 ```
 LightBDD does not provide any implementation of `IMessageSource`, but assuming the tests uses queueing mechanisms like [Rebus](https://github.com/rebus-org/Rebus), [NServiceBus](https://github.com/Particular/NServiceBus), or similar, the implementation of this interface would be a handler of messages coming from the service bus.
 
+The [WebApi Service Tests with mocked dependencies](https://github.com/LightBDD/LightBDD.Tutorials/tree/master/WebApiWithDependenciesServiceTests) tutorial presents usage of `MessageListener`.
+
 _Continue reading: [Test framework integrations](Test-Framework-Integrations)_
