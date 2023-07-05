@@ -103,7 +103,7 @@ The report execution summary has been simplified to provide overall information 
 The feature summary table has been re-styled with the visual grouping of scenario, step, and duration details and explicitly shows sortable columns.  
 [[images/html-report-v370-feature-summary.png]]
 
-If the scenario contains ([composite steps](https://github.com/LightBDD/LightBDD/wiki/Composite-Steps-Definition)), it is possible now to expand/collapse them in the report, where by default they are collapsed. This change has been implemented as part of [#282](https://github.com/LightBDD/LightBDD/issues/282).  
+If the scenario contains [composite steps](https://github.com/LightBDD/LightBDD/wiki/Composite-Steps-Definition), it is possible now to expand/collapse them in the report, where by default they are collapsed. This change has been implemented as part of [#282](https://github.com/LightBDD/LightBDD/issues/282).  
 [[images/html-report-v370-collapsible-composite-steps.png]]
 
 The representation of [tree-hierarchy parameters](https://github.com/LightBDD/LightBDD/wiki/Advanced-Step-Parameters#tree-hierarchy-parameters) has been re-done from scratch. The parameter structure is no longer displayed in a tabular form but uses a more flexible flow display, that adjusts to the screen size. The branch nodes are displayed with rectangular shapes, where leaf nodes are rounded on the right side. The branch is rendered in a way that first, all its leaves are rendered next to each other, followed by all remaining sub-branches, where each sub-branch is rendered in a new line. Nodes can be hovered, in which case the node itself and all descendant nodes are highlighted to better visualize the hierarchy.  
