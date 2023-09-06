@@ -3,12 +3,12 @@
 To describe execution pipeline changes, let's see the following example first:
 
 ```c#
-public class Calculator_feature : FeatureFixture
+public class Calculator_feature : FeatureFixture //#1
 {
    [Scenario]
-   public async Task Adding_numbers()
+   public async Task Adding_numbers() //#2
    {
-      await Runner.RunScenarioAsync(
+      await Runner.RunScenarioAsync( //#3
          _ => Given_a_calculator(),
          _ => When_X_is_added_to_Y(3, 5),
          _ => Then_the_result_should_be_RESULT(8)
@@ -25,16 +25,19 @@ subgraph net[IDE/vstest]
 Disco[discover phase]
 Execute[execute phase]
 end
-subgraph TF[test framework]
-Disco_tests[discover tests] --> Disco_scen[discover Adding_numbers]
-Execute_tests[execute tests] --> Order[order tests] --> parallelize --> if[instantiate fixture] --> run_an[run Adding_numbers]
+subgraph tf[test framework]
+Disco_tests[discover tests] --> Disco_scen[discover Adding_numbers #1/#2]
+Execute_tests[execute tests] --> Order[order tests] --> parallelize --> if[instantiate fixture #1] --> run_an[run Adding_numbers #2]
 end
-subgraph Lb[LightBDD]
-run_sc[RunScenarioAsync]
+subgraph lb[LightBDD]
+run_sc[RunScenarioAsync #3]
 end
 Disco --> Disco_tests
 Execute --> Execute_tests
 run_an --> run_sc
+style net fill:#966
+style tf fill:#669
+style lb fill:#696
 ```
 
 With `LightBDD 4` the execution pipeline has been reimplemented to give LightBDD control over the test discovery and orchestration of the execution.
@@ -45,16 +48,19 @@ subgraph net[IDE/vstest]
 Disco[discover phase]
 Execute[execute phase]
 end
-subgraph TF[test framework]
+subgraph tf[test framework]
 Disco_tests[discover tests]
 Execute_tests[execute tests]
 end
-subgraph Lb[LightBDD]
-Disco_scen[discover Adding_numbers]
-Order[order tests] --> parallelize --> if[instantiate fixture] --> run_an[run Adding_numbers] --> run_sc[RunScenarioAsync]
+subgraph lb[LightBDD]
+Disco_scen[discover Adding_numbers #1/#2]
+Order[order tests] --> parallelize --> if[instantiate fixture #1] --> run_an[run Adding_numbers #2] --> run_sc[RunScenarioAsync]
 end
 Disco --> Disco_tests
 Disco_tests --> Disco_scen
 Execute --> Execute_tests
 Execute_tests --> Order
+style net fill:#966
+style tf fill:#669
+style lb fill:#696
 ```
