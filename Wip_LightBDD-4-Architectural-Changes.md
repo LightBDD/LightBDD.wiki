@@ -64,3 +64,9 @@ style net fill:#966
 style tf fill:#669
 style lb fill:#696
 ```
+
+With this change the underlying test framework integration was reduced to orchestrate communication with IDE/dotnet or plugins such as resharper. 
+
+
+
+As underlying test framework role is minimal now, the xunit has been selected as sole integration implementation because it is most customizable and most widely used comparing to other frameworks.
