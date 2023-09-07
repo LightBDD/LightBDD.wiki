@@ -20,21 +20,22 @@ public class Calculator_feature : FeatureFixture //#1
 The execution pipeline in `LightBDD 3` is handled mainly by the underlying test framework(s) with LightBDD taking over at `RunScenarioAsync()` stage to perform scenario and step execution. With this approach the instantiation of the fixture class, scheduling and execution of scenario method (including parameterization) is managed by the underlying frameworks and differs between unit, xunit, mstest and fixie.
 
 ```mermaid
-flowchart LR
+flowchart TB
 subgraph net[IDE/vstest]
-Disco[discover phase]
-Execute[execute phase]
+direction LR
+disco[discover phase]
+execute[execute phase]
 end
-subgraph tf[test framework]
-Disco_tests[discover tests] --> Disco_scen[discover Adding_numbers #1/#2]
-Execute_tests[execute tests] --> Order[order tests] --> parallelize --> if[instantiate fixture #1] --> run_an[run Adding_numbers #2]
+subgraph tf[Test framework]
+disco_tests[discover tests] ==> disco_fixtures[discover test classes #1] ==> disco_scens[discover test methods #2]
+execute_tests[execute tests] --for each test--> inst_f[instantiate test class #1] --> run_tst[run test method #2]
 end
 subgraph lb[LightBDD]
 run_sc[RunScenarioAsync #3]
 end
-Disco --> Disco_tests
-Execute --> Execute_tests
-run_an --> run_sc
+disco ==> disco_tests
+execute ==> execute_tests
+run_tst --> run_sc
 style net fill:#966
 style tf fill:#669
 style lb fill:#696
@@ -43,23 +44,24 @@ style lb fill:#696
 With `LightBDD 4` the execution pipeline has been reimplemented to give LightBDD control over the test discovery and orchestration of the execution.
 
 ```mermaid
-flowchart LR
+flowchart TB
 subgraph net[IDE/vstest]
-Disco[discover phase]
-Execute[execute phase]
+direction LR
+disco[discover phase]
+execute[execute phase]
 end
-subgraph tf[test framework]
-Disco_tests[discover tests]
-Execute_tests[execute tests]
+subgraph tf[Test framework]
+disco_tests[discover tests]
+execute_tests[execute tests] 
 end
 subgraph lb[LightBDD]
-Disco_scen[discover Adding_numbers #1/#2]
-Order[order tests] --> parallelize --> if[instantiate fixture #1] --> run_an[run Adding_numbers #2] --> run_sc[RunScenarioAsync]
+disco_fixtures[discover test classes #1] ==> disco_scens[discover test methods #2]
+orchestrate_tests[orchestrate test execution] --for each test--> inst_f[instantiate test class #1] --> run_tst[run test method #2] --> run_sc[RunScenarioAsync #3]
 end
-Disco --> Disco_tests
-Disco_tests --> Disco_scen
-Execute --> Execute_tests
-Execute_tests --> Order
+disco ==> disco_tests
+disco_tests ==> disco_fixtures
+execute ==> execute_tests
+execute_tests ==> orchestrate_tests
 style net fill:#966
 style tf fill:#669
 style lb fill:#696
