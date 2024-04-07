@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.8.0](#lightbdd-380)
 * [LightBDD 3.7.0](#lightbdd-370)
   * [1. Html Report refresh](#1-html-report-refresh)
   * [2. Improved global and scenario level set up and tear down](#2-improved-global-and-scenario-level-set-up-and-tear-down)
@@ -76,6 +77,14 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.8.0
+
+I am happy to announce LightBDD version 3.8.0:
+* [#338](https://github.com/LightBDD/LightBDD/issues/338) brings an ability to add a description to scenarios via `ScenarioDescriptionAttribute`, which is then included in HTML, XML, TXT reports, and progress notifiers
+* With [#344](https://github.com/LightBDD/LightBDD/issues/344) it is possible now to create IReportFormatter and IGlobalResourceSetUp implementations that inherit from `LightBDDConfigurationAware` base type.
+
+Special thanks to [@goldsam](https://github.com/goldsam) for his contribution to this release.
 
 ### LightBDD 3.7.0
 
