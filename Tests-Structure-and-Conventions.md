@@ -38,6 +38,7 @@ Code|Meaning|Notes
 -----|---------|------
 method-level **[Scenario]** attribute | represents method to be scenario| It is equivalent of NUnit [Test], XUnit [Fact]/[Theory], MSTest [TestMethod] attributes, where test runner specific test method attributes are not supported.
 method name|scenario name|preferred method names with underscores
+method level **[ScenarioDescription]** attribute | scenario description (narration) |  optional
 method-level **[Label]** attribute | can be used to correlate scenario with *ticket number* | optional, multiple allowed
 method-level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute, XUnit **[Trait("Category", "...")]** attribute | associates scenario with a *logical group* like *business epic*| optional, multiple allowed, attribute type mixing allowed, scenario would be associated to all categories defined on test method level and class level
 method-level **[MultiAssert]** attribute | can be used to instruct runner to run all its direct sub-steps no matter of their outcome and collect results after all steps are finished | optional; it overrides the default behavior where scenario execution will stop on first failed/ignored step
