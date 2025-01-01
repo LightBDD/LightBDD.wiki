@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.9.0](#lightbdd-390)
 * [LightBDD 3.8.0](#lightbdd-380)
 * [LightBDD 3.7.0](#lightbdd-370)
   * [1. Html Report refresh](#1-html-report-refresh)
@@ -77,6 +78,15 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.9.0
+
+With the New Year 2025 just approached, I am happy to announce LightBDD 3.9.0 with a few bug fixes and small improvements:
+* [#357](https://github.com/LightBDD/LightBDD/issues/357) brings small additions to `Expect.To` expectation expressions, where `BeOfType<T>()` and `BeCastableTo<T>()` methods allow to validate the type of values.
+* [#356](https://github.com/LightBDD/LightBDD/issues/356) is an improvement around `LightBddScopeAttribute.OnConfigure()` method to properly capture and report any initialization exceptions. The improvement is applied to LightBDD.XUnit2, LightBDD.NUnit3, LightBDD.MsTest3 and LightBDD.Fixie3 integrations.
+* [#353](https://github.com/LightBDD/LightBDD/issues/353) is a fix to `StepExecution.Current.Bypass()` and `StepExecution.Current.IgnoreScenario()` to validate that they are called within a running scenario. Previously it was possible to call these methods outside of `Runner.RunScenario*()` scope, which was causing inconsistent reporting of tests.
+* [#352](https://github.com/LightBDD/LightBDD/issues/352) obsoleted `FeatureFixture` constructor that accepts `ITestOutputHelper` parameter in favor of the parameterless version. The parameterless constructor was introduced later to simplify the initialization of xunit fixtures and it was already a preferred option for a long time. As recent xunit changes have caused the parameterized constructor not to work anymore, I have obsoleted it.
+* with [#351](https://github.com/LightBDD/LightBDD/issues/351) the `Expect.To.BeLike()` / `BeLikeIgnoreCase()` expectation expressions have been updated to work with multiline strings. Technically the `Expect.To.Match(string)` expression should be altered to support multiline strings too, but as such change would be a breaking change, I have provided `Expect.To.Match(string, RegexOptions)` overload instead which gives users possibility to provide desired options.
 
 ### LightBDD 3.8.0
 
