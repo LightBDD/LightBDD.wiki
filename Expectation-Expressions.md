@@ -18,6 +18,9 @@ Page version: **3.x** / [2.x](Expectation-Expressions-(v2.x))
     * [MatchIgnoreCase](#matchignorecase)
     * [BeLike](#belike)
     * [BeLikeIgnoreCase](#belikeignorecase)
+  * [Type expectations](#type-expectations)
+    * [BeOfType](#beoftype)
+    * [BeCastableTo](#becastableto)
   * [Collection expectations](#collection-expectations)
     * [Contain](#contain)
     * [EqualCollection](#equalcollection)
@@ -221,9 +224,11 @@ Notes:
 Signature:
 ```c#
 Expectation<string> Match(string pattern)
+Expectation<string> Match(string pattern, RegexOptions options)
 ```
 
-Expect values to match regular expression specified by parameter `pattern`, using full, case sensitive matching.
+Expect values to match regular expression specified by parameter `pattern`, using full, case-sensitive matching.  
+With LightBDD 3.9.0 an overload was added with `options` parameter.
 
 Usages: 
 ```c#
@@ -232,6 +237,7 @@ Expect.To.Match("fi.e[0-9]+.txt");
 
 Notes:
 * the whole string has to match the specified pattern, i.e. `$"^{pattern}$"` regex is used under the hood.
+* the overload without `RegexOptions options` parameter uses `RegexOptions.None` for the underlying regex. Inline control characters can be used to alter these options ([see Microsoft documentation](https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options)).
 
 #### MatchIgnoreCase
 
@@ -277,7 +283,7 @@ Signature:
 Expectation<string> BeLikeIgnoreCase(string pattern)
 ```
 
-Expect values to match specified `pattern`, using full, case insensitive matching, where `pattern` can contain following wildcards:
+Expect values to match specified `pattern`, using full, case insensitive matching, where `pattern` can contain the following wildcards:
 * `?` - any character,
 * `#` - any digit,
 * `*` - 0 or more characters.
@@ -290,6 +296,40 @@ Expect.To.BeLikeIgnoreCase("report###-*.txt");
 Notes:
 * the whole string has to match the specified pattern. Use `*` wildcard to match part of the string, i.e. `text*`.
 
+### Type expectations
+#### BeOfType
+
+Signature:
+```c#
+Expectation<object> BeOfType<T>()
+```
+
+Expect values to be of type `T` where the actual type has to be the same as expected.
+
+Usages: 
+```c#
+Expect.To.BeOfType<string>();
+```
+
+#### BeCastableTo
+
+Signature:
+```c#
+Expectation<object> BeCastableTo<T>()
+```
+
+Expect values to be castable to type `T`, which means that:
+- they are of type `T` or derive from this type,
+- they implement it, if `T` is an interface,
+- they are convertible to `T` if both, expected and actual values are numeric types and conversion is not lossless,
+- they are convertible via boxing/unboxing operation, including `Nullable<>` type,
+- the actual value is `null` while `T` is the reference type.
+
+Usages: 
+```c#
+Expect.To.BeCastableTo<IEnumerable>();
+```
+
 ### Collection expectations
 #### Contain
 
@@ -298,7 +338,7 @@ Signature:
 Expectation<IEnumerable<T>> Contain<T>(T value)
 ```
 
-Expect collections to contain the `value`, where comparison is done using standard `IEnumerable<T>.Contains()` method.
+Expect collections to contain the `value`, where comparison is done using the standard `IEnumerable<T>.Contains()` method.
 
 Usages: 
 ```c#
