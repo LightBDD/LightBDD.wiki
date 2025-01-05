@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.10.0](#lightbdd-3100)
 * [LightBDD 3.9.0](#lightbdd-390)
 * [LightBDD 3.8.0](#lightbdd-380)
 * [LightBDD 3.7.0](#lightbdd-370)
@@ -78,6 +79,31 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.10.0
+
+I am happy to announce LightBDD 3.10.0 which contains the following new features and improvements:
+* [#358](https://github.com/LightBDD/LightBDD/issues/358) brings Github Markdown support for LightBDD reporting with `MarkdownReportFormatter` class (details below).
+* With [#350](https://github.com/LightBDD/LightBDD/issues/350) the `IScenario` interface was extended with `Descriptor` property providing access to scenario MethodInfo and input parameters. The interface is accessible from `IScenarioDecorator` implementations, or via `ScenarioExecutionContext.CurrentScenario`.
+* With [#365](https://github.com/LightBDD/LightBDD/issues/365) the `Verifiable/VerifiableTable/VerifiableTree` types got `ResetActual()` method which allows resetting actual values and using these parameter instances once more. The main use case for such behavior is scenario retry.
+
+As Github actions do not offer a nice way to capture and present HTML Reports, the `MarkdownReportFormatter` has been added to LightBDD to provide a nicer experience when working with LightBDD in Github.  
+The Markdown reporting can be enabled in the following way:
+```c#
+internal class ConfiguredLightBddScopeAttribute : LightBddScopeAttribute
+{
+    protected override void OnConfigure(LightBddConfiguration configuration)
+    {
+        configuration
+            .ReportWritersConfiguration()
+            .AddFileWriter<MarkdownReportFormatter>("~\\Reports\\FeaturesReport.md");
+    }
+}
+```
+and will produce output reports like [examples/ExampleReports/FeaturesReport.md](https://github.com/LightBDD/LightBDD/blob/ee737300d9e5853714f2eb2c2701777f1bf1f466/examples/ExampleReports/FeaturesReport.md).
+
+The example projects in [/examples](https://github.com/LightBDD/LightBDD/tree/master/examples) folder were updated to present new functionality.
+
 
 ### LightBDD 3.9.0
 
