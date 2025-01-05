@@ -45,7 +45,8 @@ Please note that `ReportWritersConfiguration` has `Add(IReportWriter)` method al
 Currently, **LightBDD** framework offers following types of **IReportFormatter** implementations, that can be used for report formatting:
 * LightBDD.Framework.Reporting.Formatters.**XmlReportFormatter** ([see example file](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.xml)),
 * LightBDD.Framework.Reporting.Formatters.**PlainTextReportFormatter** ([see example file](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.txt)),
-* LightBDD.Framework.Reporting.Formatters.**HtmlReportFormatter** ([see example file](http://htmlpreview.github.io/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)).
+* LightBDD.Framework.Reporting.Formatters.**HtmlReportFormatter** ([see example file](http://htmlpreview.github.io/?https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.html)),
+* LightBDD.Framework.Reporting.Formatters.**MarkdownReportFormatter** ([see example file](https://github.com/LightBDD/LightBDD/blob/master/examples/ExampleReports/FeaturesReport.md)).
 
 ## Example projects using various report generators
 
