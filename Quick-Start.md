@@ -69,7 +69,7 @@ public partial class Login_feature : FeatureFixture
 *Note: The feature class derives from `FeatureFixture` in order to get access to `Runner` property, that allows running scenarios!*
 
 Please note that the project contains a set of templates that can be used with Visual Studio to create Feature tests.
-To use them, please install [LightBDD for Visual Studio](https://marketplace.visualstudio.com/items?itemName=Suremaker.LightBDDforVisualStudio) extension from Visual Studio Marketplace.
+To use them, please install [LightBDD for Visual Studio](https://marketplace.visualstudio.com/items?itemName=Suremaker.LightBDD) extension from Visual Studio Marketplace.
 
 Please also note that **LightBDD** supports various step method signatures, which are described in [Scenario Steps Definition](Scenario-Steps-Definition) section.
 
