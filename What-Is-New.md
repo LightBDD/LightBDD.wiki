@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.11.0](#lightbdd-3110)
 * [LightBDD 3.10.0](#lightbdd-3100)
 * [LightBDD 3.9.0](#lightbdd-390)
 * [LightBDD 3.8.0](#lightbdd-380)
@@ -79,6 +80,11 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.11.0
+
+I am happy to announce LightBDD 3.11.0 which with [#373](https://github.com/LightBDD/LightBDD/issues/373) includes support for [TUnit](https://thomhurst.github.io/TUnit/) framework. The example usage of TUnit integration can be viewed [here](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.TUnit). Special thanks to the author of TUnit, [@thomhurst](https://github.com/thomhurst) for providing integration with his framework!
+
 
 ### LightBDD 3.10.0
 
