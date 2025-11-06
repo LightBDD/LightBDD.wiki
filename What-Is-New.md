@@ -84,7 +84,7 @@
 
 ### LightBDD 3.11.1
 
-The LightBDD 3.11.1 version has [#391](https://github.com/LightBDD/LightBDD/pull/391) change where TUnit package version is updated to 1.0 for LightBDD.TUni.
+The LightBDD 3.11.1 version has [#391](https://github.com/LightBDD/LightBDD/pull/391) change where TUnit package version is updated to 1.0 for LightBDD.TUnit.
 
 ### LightBDD 3.11.0
 
