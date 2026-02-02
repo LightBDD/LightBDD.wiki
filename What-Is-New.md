@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.11.2](#lightbdd-3112)
 * [LightBDD 3.11.1](#lightbdd-3111)
 * [LightBDD 3.11.0](#lightbdd-3110)
 * [LightBDD 3.10.0](#lightbdd-3100)
@@ -81,6 +82,12 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.11.2
+
+The LightBDD 3.11.2 version has [#385](https://github.com/LightBDD/LightBDD/pull/385) which:
+- Updated LightBDD.MsTest3 to use MSTest.TestFramework 3.11.1
+- Added LightBDD.MsTest4 to use MSTest.TestFramework 4.0.2
 
 ### LightBDD 3.11.1
 
