@@ -108,7 +108,7 @@ The **DefaultProgressNotifier** is used by default to report execution progress 
 Please browse [Example.LightBDD.MsTest3](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.MsTest3) project to see it in action and learn more about how to run tests from the console.
 
 ## LightBDD.XUnit2
-**LightBDD** supports [xUnit](http://xunit.github.io/) series 2.x.
+**LightBDD** supports [xUnit](https://xunit.net/) series 2.x.
 
 ```c#
 [assembly: LightBddScope]
@@ -167,7 +167,7 @@ To see the progress of all scenarios during their execution, please use `xunit.c
 Please browse [Example.LightBDD.XUnit2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit2) project to see it in action and learn more about how to run tests from the console.
 
 ## LightBDD.XUnit3
-**LightBDD** supports [xUnit](http://xunit.github.io/) series 3.x.
+**LightBDD** supports [xUnit](https://xunit.net/) series 3.x.
 
 ```c#
 [assembly: TestPipelineStartup(typeof(LightBddScope))]
