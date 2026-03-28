@@ -167,7 +167,7 @@ To see the progress of all scenarios during their execution, please use `xunit.c
 Please browse [Example.LightBDD.XUnit2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit2) project to see it in action and learn more about how to run tests from the console.
 
 ## LightBDD.XUnit3
-**LightBDD** supports [xUnit](https://xunit.net/) series 3.x.
+**LightBDD** supports [xUnit](https://xunit.net/) series 3.x - big thanks to [@lemonlion](https://github.com/lemonlion) for implementing it!
 
 ```c#
 [assembly: TestPipelineStartup(typeof(LightBddScope))]
