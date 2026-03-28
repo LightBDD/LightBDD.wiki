@@ -62,7 +62,8 @@ Code|Meaning|Notes
 -----|---------|------
 method name |step name|preferred method names with underscores
 method-level **[MultiAssert]** attribute | if step is a [composite](Composite-Steps-Definition), it can be used to instruct runner to run all its direct sub-steps no matter of their outcome and collect results after all steps are finished | optional; it overrides the default behavior where composite step execution will stop on first failed/ignored sub-step
-method-level **[IgnoreScenario]** | can be used to instruct runner to mark step as **ignored** without executing it | optional
+method-level **[IgnoreScenario]**/**[IgnoreScenarioIf]** | can be used to instruct runner to mark step as **ignored** without executing it | optional
+method-level **[BypassStepIf]** | can be used to instruct runner to mark step as **bypassed** without executing it and continue execution of other steps | optional
 
 See example below:
 ```c#
@@ -114,10 +115,10 @@ The **naming convention** for all names used by **LightBDD** is that the `_` cha
 
 The default steps' behavior is interpreted as follows:
 * if all steps exit without exception, the scenario finishes with **passed** status,
-* if a given step has **[IgnoreScenario]** attribute or calls **Assert.Ignore()** (NUnit) or **Assert.Inconclusive()** (NUnit/MsTest) or **StepExecution.Current.IgnoreScenario()** (xUnit), other steps are not executed and the scenario finishes with **ignored** status,
+* if a given step has **[IgnoreScenario]**/**[IgnoreScenarioIf]** attribute or calls **Assert.Ignore()** (NUnit) or **Assert.Inconclusive()** (NUnit/MsTest) or **StepExecution.Current.IgnoreScenario()** (xUnit), other steps are not executed and the scenario finishes with **ignored** status,
 * if a given step throws an exception, other steps are not executed and scenario finishes with **failed** status,
 
-Steps can also finish with **bypassed** status if **StepExecution.Current.Bypass()** method is called. Such steps, however, would not stop scenario execution. The scenario result would be as follows:
+Steps can also finish with **bypassed** status if step has **[BypassStepIf]** attribute or **StepExecution.Current.Bypass()** method is called. Such steps, however, would not stop scenario execution. The scenario result would be as follows:
 * if all other steps are passed/bypassed, the test would be reported as passed in testing framework, but LightBDD would report it as **bypassed**,
 * if any consecutive step would be ignored or failed, the entire scenario would finish in a way described above.
 
@@ -126,8 +127,8 @@ A table below shows steps behavior. A first matching row will correspond to over
 Trigger|Step result|Scenario behavior|Test result|Scenario result
 -------|-----------|-----------------|-----------|---------------
 Assert.Fail() / exception|Failed|Stop|Failed|Failed
-[IgnoreScenario] / Assert.Ignore() / Assert.Inconclusive() / StepExecution.Current.IgnoreScenario()|Ignored|Stop|Ignored / Skipped / Inconclusive|Ignored
-StepExecution.Current.Bypass()|Bypassed|Continue|Passed|Bypassed
+[IgnoreScenario] / [IgnoreScenarioIf] / Assert.Ignore() / Assert.Inconclusive() / StepExecution.Current.IgnoreScenario()|Ignored|Stop|Ignored / Skipped / Inconclusive|Ignored
+[BypassStepIf] / StepExecution.Current.Bypass()|Bypassed|Continue|Passed|Bypassed
 no exceptions|Passed|Continue|Passed|Passed
 
 _Note: please note that applying the underlying test framework `[Ignore]` or `[Fact(Skip="reason")]` attribute on scenario method will affect the test as being ignored in the test framework and it will not appear in the report as `Runner.RunScenario()` would be never be executed._
