@@ -26,7 +26,7 @@ class name | feature name |preferred method names with underscores
 class level **[FeatureDescription]** attribute, NUnit **[Description]** attribute | feature description (narration) |  optional, [FeatureDescription] precedes implementation specific attributes 
 class level **[Label]** attribute | can be used to correlate feature with *ticket number* | optional, multiple allowed
 class level **[ScenarioCategory]** attribute, NUnit **[Category]** attribute, MsTest **[TestCategory]** attribute, XUnit **[Trait("Category", "...")]** attribute | associates all feature scenarios with a *logical group* like *business epic* | optional, multiple allowed, attribute type mixing allowed, equivalent of applying those categories to each test method in class
-class level **[IgnoreScenario]** attribute | can be used to instruct runner to mark all scenarios as **ignored** without executing them but still include in reports | optional
+class level **[IgnoreScenario]** / **[IgnoreScenarioIf]** attribute | can be used to instruct runner to mark all scenarios as **ignored** without executing them but still include in reports | optional
 
 _Note: The LightBDD feature classes should derive from **FeatureFixture** type._
 
@@ -62,7 +62,7 @@ Code|Meaning|Notes
 -----|---------|------
 method name |step name|preferred method names with underscores
 method-level **[MultiAssert]** attribute | if step is a [composite](Composite-Steps-Definition), it can be used to instruct runner to run all its direct sub-steps no matter of their outcome and collect results after all steps are finished | optional; it overrides the default behavior where composite step execution will stop on first failed/ignored sub-step
-method-level **[IgnoreScenario]**/**[IgnoreScenarioIf]** | can be used to instruct runner to mark step as **ignored** without executing it | optional
+method-level **[IgnoreScenario]** / **[IgnoreScenarioIf]** | can be used to instruct runner to mark step as **ignored** without executing it | optional
 method-level **[BypassStepIf]** | can be used to instruct runner to mark step as **bypassed** without executing it and continue execution of other steps | optional
 
 See example below:
@@ -115,7 +115,7 @@ The **naming convention** for all names used by **LightBDD** is that the `_` cha
 
 The default steps' behavior is interpreted as follows:
 * if all steps exit without exception, the scenario finishes with **passed** status,
-* if a given step has **[IgnoreScenario]**/**[IgnoreScenarioIf]** attribute or calls **Assert.Ignore()** (NUnit) or **Assert.Inconclusive()** (NUnit/MsTest) or **StepExecution.Current.IgnoreScenario()** (xUnit), other steps are not executed and the scenario finishes with **ignored** status,
+* if a given step has **[IgnoreScenario]** / **[IgnoreScenarioIf]** attribute or calls **Assert.Ignore()** (NUnit) or **Assert.Inconclusive()** (NUnit/MsTest) or **StepExecution.Current.IgnoreScenario()** (xUnit), other steps are not executed and the scenario finishes with **ignored** status,
 * if a given step throws an exception, other steps are not executed and scenario finishes with **failed** status,
 
 Steps can also finish with **bypassed** status if step has **[BypassStepIf]** attribute or **StepExecution.Current.Bypass()** method is called. Such steps, however, would not stop scenario execution. The scenario result would be as follows:
