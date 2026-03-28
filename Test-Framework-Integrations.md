@@ -2,8 +2,10 @@ Page version: **3.x** / [2.x](Test-Framework-Integrations-(v2.x)) / [1.x](Test-F
 
 * [NUnit 3](#lightbddnunit3)
 * [XUnit 2](#lightbddxunit2)
+* [XUnit 3](#lightbddxunit3)
 * [MsTest 3](#lightbddmstest3)
 * [Fixie 3](#lightbddfixie3)
+* [TUnit](#lightbddtunit)
 
 ## LightBDD.NUnit3
 **LightBDD** supports [NUnit](http://www.nunit.org/) series 3.x.
@@ -164,6 +166,46 @@ To see the progress of all scenarios during their execution, please use `xunit.c
 
 Please browse [Example.LightBDD.XUnit2](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit2) project to see it in action and learn more about how to run tests from the console.
 
+## LightBDD.XUnit3
+**LightBDD** supports [xUnit](http://xunit.github.io/) series 3.x.
+
+```c#
+[assembly: TestPipelineStartup(typeof(LightBddScope))]
+
+[FeatureDescription(
+@"In order to buy products
+As a customer
+I want to add products to basket")]
+[Label("Story-4")]
+public partial class Basket_feature
+{
+    [Scenario]
+    [Label("Ticket-6")]
+    [ScenarioCategory(Categories.Sales)]
+    public void No_product_in_stock()
+    {
+        Runner.RunScenario(
+            Given_product_is_out_of_stock,
+            When_customer_adds_it_to_the_basket,
+            Then_the_product_addition_should_be_unsuccessful,
+            Then_the_basket_should_not_contain_the_product);
+    }
+}
+```
+
+The XUnit [Fact]/[Theory] attributes are replaced by [Scenario] attribute, which is required to run the LightBDD scenarios.
+
+The **LightBddScope** is present and has to be used in test assembly in order to support LightBDD: `[assembly: TestPipelineStartup(typeof(LightBddScope))]`
+It is possible to make a subclass of this class and use it instead, which would allow customizing LightBDD configuration.
+
+The **StepExecution.Current.IgnoreScenario()** method is available and it behaves like Assert.Ignore()/Assert.Inconclusive() methods in other frameworks. It stops current test execution, marking it 'Skipped' in xUnit report and 'Ignored' in LightBDD.
+
+The **DefaultProgressNotifier** is used by default to report execution summary for scenarios displayed on VisualStudio Test Explorer output / Resharper output window and console when test output is printed.
+
+The **ParallelProgressNotifier** by default reports immediate execution progress of scenarios and features (it uses `Console.Error.WriteLine` to print progress immediately during test run)
+
+Please browse [Example.LightBDD.XUnit3](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit3) project to see it in action and learn more about how to run tests from the console.
+
 ## LightBDD.Fixie3
 **LightBDD** supports [Fixie](http://fixie.github.io/) series 3.x.
 
@@ -236,5 +278,10 @@ The **ParallelProgressNotifier** is used by default to report execution summary 
 The immediate execution progress of scenarios and features is not available at this moment.
 
 Please browse [Example.LightBDD.Fixie3](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.Fixie3) project to see it in action and learn more about how to run tests from the console.
+
+## LightBDD.TUnit
+**LightBDD** supports [TUnit](https://tunit.dev/).
+
+Please browse [Example.LightBDD.TUnit](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.TUnit) project to see it in action and learn more about how to run tests from the console.
 
 _Continue reading: [LightBDD Configuration](LightBDD-Configuration)_
