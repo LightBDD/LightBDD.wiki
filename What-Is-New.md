@@ -1,4 +1,5 @@
 ### Releases
+* [LightBDD 3.12.0](#lightbdd-3120)
 * [LightBDD 3.11.2](#lightbdd-3112)
 * [LightBDD 3.11.1](#lightbdd-3111)
 * [LightBDD 3.11.0](#lightbdd-3110)
@@ -82,6 +83,15 @@
   * [4. Better async support](#4-better-async-support)
   * [5. More detailed failure reasons](#5-more-detailed-failure-reasons)
   * [6. VSIX templates for Visual Studio 2017](#6-vsix-templates-for-visual-studio-2017)
+
+### LightBDD 3.12.0
+
+I am happy to announce LightBDD 3.12.0 which brings following improvements:
+- [#380](https://github.com/LightBDD/LightBDD/issues/380) brings xunit v3 integration with LightBDD.XUnit3 package. Please see [Example project](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit3) to see Xunit3 integration in action. 
+- [#399](https://github.com/LightBDD/LightBDD/issues/399) Adds BypassStepIfAttribute, IgnoreScenarioIfAttribute for conditional ignore and bypass
+- [#183](https://github.com/LightBDD/LightBDD/issues/183) [PR #402](https://github.com/LightBDD/LightBDD/pull/402) Makes DefaultProgressNotifier Customisable and introduces SimpleIndentedProgressNotifier
+
+Big thanks to [@lemonlion](https://github.com/lemonlion) for implementing all tickets for this release!
 
 ### LightBDD 3.11.2
 
