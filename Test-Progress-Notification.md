@@ -3,6 +3,7 @@ Page version: **3.x** / [2.x](Test-Progress-Notification-(v2.x)) / [1.x](Test-Pr
 * [Progress notifiers](#progress-notifiers)
   * [DefaultProgressNotifier](#defaultprogressnotifier)
   * [ParallelProgressNotifier](#parallelprogressnotifier)
+  * [SimpleIndentedProgressNotifier](#simpleindentedprogressnotifier)
   * [DelegatingFeatureProgressNotifier and DelegatingScenarioProgressNotifier](#delegatingfeatureprogressnotifier-and-delegatingscenarioprogressnotifier)
   * [NoProgressNotifier](#noprogressnotifier)
 * [Customizing progress notification](#customizing-progress-notification)
@@ -109,6 +110,28 @@ Fi=003,Fa=000,Pe=003 #  4>   SCENARIO RESULT: Bypassed after 46ms
 
 Due to the complexity of the notifier, it cannot be instantiated directly, but through `ParallelProgressNotifierProvider.Default` instance.
 By default, **LightBDD.XUnit2** uses this notifier.
+
+### SimpleIndentedProgressNotifier
+Available since LightBDD `3.12.0`.
+
+Example outcome:
+```
+Given an owner with resources (STEP 1)
+    The owner account is loaded (STEP 1.1)
+    The resources are enumerated (STEP 1.2)
+        Active resources are found (STEP 1.2.1)
+        Archived resources are found (STEP 1.2.2)
+And a target user exists (STEP 2)
+When ownership is transferred (STEP 3)
+    Permissions are reassigned (STEP 3.1)
+    Notifications are sent (STEP 3.2)
+Then the target owns all resources (STEP 4)
+    Active resources belong to target (STEP 4.1)
+    Archived resources belong to target (STEP 4.2)
+        Read-only archives are transferred (STEP 4.2.1)
+        Mutable archives are transferred (STEP 4.2.2)
+And the original owner has no resources (STEP 5)
+```
 
 ### DelegatingFeatureProgressNotifier and DelegatingScenarioProgressNotifier
 
