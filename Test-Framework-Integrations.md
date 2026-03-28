@@ -206,6 +206,9 @@ The **ParallelProgressNotifier** by default reports immediate execution progress
 
 Please browse [Example.LightBDD.XUnit3](https://github.com/LightBDD/LightBDD/tree/master/examples/Example.LightBDD.XUnit3) project to see it in action and learn more about how to run tests from the console.
 
+> [!WARNING]
+> Current version of Resharper ignores `[assembly: TestPipelineStartup(typeof(ConfiguredLightBddScope))]` which is necessary to run project. Use Visual Studio Test runner or `dotnet test` instead.
+
 ## LightBDD.Fixie3
 **LightBDD** supports [Fixie](http://fixie.github.io/) series 3.x.
 
